@@ -137,18 +137,18 @@ const menuSearchQuery = ref('')
 
 const getBadgeClass = (badge?: string) => {
   if (!badge) return ''
-  if (badge.includes('TK/PAUD')) return 'bg-amber-100/90 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border-amber-300/70 dark:border-amber-700/60'
-  if (badge.includes('AI')) return 'bg-blue-50/90 text-blue-900 dark:bg-blue-950/70 dark:text-blue-300 border-blue-300/70 dark:border-blue-700/60'
-  if (badge.includes('BK')) return 'bg-rose-100/90 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300 border-rose-300/70 dark:border-rose-700/60'
-  if (badge.includes('Wali Kelas')) return 'bg-blue-100/90 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border-blue-300/70 dark:border-blue-700/60'
-  if (badge.includes('Tahfidz') || badge.includes('Pesantren')) return 'bg-emerald-100/90 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border-emerald-300/70 dark:border-emerald-700/60'
-  if (badge.includes('Care Alert')) return 'bg-orange-100/90 text-orange-700 dark:bg-orange-950/70 dark:text-orange-300 border-orange-300/70 dark:border-orange-700/60'
-  if (badge.includes('Bendahara') || badge.includes('Keuangan')) return 'bg-teal-100/90 text-teal-700 dark:bg-teal-950/70 dark:text-teal-300 border-teal-300/70 dark:border-teal-700/60'
-  if (badge.includes('Mapel')) return 'bg-sky-100/90 text-sky-700 dark:bg-sky-950/70 dark:text-sky-300 border-sky-300/70 dark:border-sky-700/60'
-  if (badge.includes('Kurikulum')) return 'bg-indigo-100/90 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border-indigo-300/70 dark:border-indigo-700/60'
-  if (badge.includes('Kesiswaan')) return 'bg-amber-100/90 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300 border-amber-300/70 dark:border-amber-700/60'
-  if (badge.includes('TU')) return 'bg-cyan-100/90 text-cyan-700 dark:bg-cyan-950/70 dark:text-cyan-300 border-cyan-300/70 dark:border-cyan-700/60'
-  return 'bg-slate-100 text-slate-700 dark:bg-zinc-800 dark:text-zinc-300 border-slate-200 dark:border-zinc-700'
+  if (badge.includes('TK/PAUD')) return 'bg-amber-400/15 text-amber-200 border-amber-400/30'
+  if (badge.includes('AI')) return 'bg-sky-400/15 text-sky-200 border-sky-400/30'
+  if (badge.includes('BK')) return 'bg-rose-400/15 text-rose-200 border-rose-400/30'
+  if (badge.includes('Wali Kelas')) return 'bg-blue-400/15 text-blue-200 border-blue-400/30'
+  if (badge.includes('Tahfidz') || badge.includes('Pesantren')) return 'bg-emerald-400/15 text-emerald-200 border-emerald-400/30'
+  if (badge.includes('Care Alert')) return 'bg-orange-400/15 text-orange-200 border-orange-400/30'
+  if (badge.includes('Bendahara') || badge.includes('Keuangan')) return 'bg-teal-400/15 text-teal-200 border-teal-400/30'
+  if (badge.includes('Mapel')) return 'bg-sky-400/15 text-sky-200 border-sky-400/30'
+  if (badge.includes('Kurikulum')) return 'bg-blue-400/15 text-blue-200 border-blue-400/30'
+  if (badge.includes('Kesiswaan')) return 'bg-amber-400/15 text-amber-200 border-amber-400/30'
+  if (badge.includes('TU')) return 'bg-cyan-400/15 text-cyan-200 border-cyan-400/30'
+  return 'bg-white/10 text-slate-200 border-white/15'
 }
 
 const menuGroups = computed(() => {
@@ -270,7 +270,7 @@ const menuGroups = computed(() => {
           label: isTKSchoolActive.value ? 'Penilaian TK & Anekdot' : 'Input Nilai Mapel', 
           icon: ClipboardCheck, 
           access: '/gradebook', 
-          badge: isTKSchoolActive.value ? '🧸 TK/PAUD' : 'Mapel', 
+          badge: isTKSchoolActive.value ? 'TK/PAUD' : 'Mapel', 
           subtitle: isTKSchoolActive.value ? 'Capaian rapor & jurnal anekdot harian' : 'Nilai formatif, sumatif & PTS/PAS' 
         },
         { to: '/gradebook/analytics', label: 'Analitik & Rekap', icon: BarChart3, access: '/gradebook', badge: 'Kurikulum', subtitle: 'Distribusi nilai, ketuntasan & grafik' },
@@ -321,34 +321,34 @@ const filteredMenuGroups = computed(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-50/50 dark:bg-zinc-950 text-slate-800 dark:text-zinc-100 flex font-sans">
+  <div class="min-h-screen bg-[#F7F6F1] dark:bg-[#0D1117] text-[#0F172A] dark:text-slate-100 flex font-sans">
     
     <!-- Mobile Sidebar Drawer -->
     <div v-if="isMobileMenuOpen" class="lg:hidden fixed inset-0 z-50 flex">
       <!-- Backdrop -->
       <div 
         @click="isMobileMenuOpen = false" 
-        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity duration-300"
+        class="fixed inset-0 bg-[#0F172A]/60 transition-opacity duration-200"
       ></div>
 
       <!-- Drawer Content -->
-      <aside class="relative flex flex-col w-72 max-w-[85vw] h-full bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 p-5 shadow-2xl z-50 border-r border-slate-200 dark:border-slate-800 transition-transform duration-300">
+      <aside class="relative flex flex-col w-72 max-w-[85vw] h-full bg-[#0F2942] text-slate-200 p-5 shadow-2xl z-50 border-r border-[#1E3A5F] transition-transform duration-200">
         <!-- Close Button -->
         <button 
           @click="isMobileMenuOpen = false" 
-          class="absolute top-4 right-4 p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors"
+          class="absolute top-4 right-4 p-2 rounded-md text-blue-200 hover:text-white hover:bg-white/10 transition-colors"
         >
           <X :size="18" />
         </button>
 
         <!-- Logo / School Branding -->
-        <div class="flex items-center gap-3 mb-5 px-1">
-          <div class="w-10 h-10 bg-blue-900 dark:bg-blue-600 rounded-lg flex items-center justify-center shadow-sm shrink-0">
-            <GraduationCap class="text-white" :size="20" />
+        <div class="flex items-center gap-3 mb-5 pb-4 border-b border-white/10 px-1">
+          <div class="w-10 h-10 bg-[#F7F6F1] text-[#0F2942] rounded-md flex items-center justify-center font-serif font-bold text-base shrink-0">
+            ER
           </div>
           <div class="min-w-0">
-            <h1 class="text-base font-bold tracking-tight text-slate-900 dark:text-white leading-tight truncate">EduRaport</h1>
-            <span v-if="!isSoloTeacher" class="text-[9px] uppercase tracking-wider text-amber-500 font-bold block">Portal E-Raport</span>
+            <h1 class="font-serif text-base font-bold tracking-tight text-white leading-tight truncate">EduRaport</h1>
+            <span v-if="!isSoloTeacher" class="text-[9px] uppercase tracking-wider text-amber-300 font-bold block mt-0.5">Portal E-Raport</span>
             <B2cSoloBadge v-if="isSoloTeacher" class="mt-0.5" />
           </div>
         </div>
@@ -356,18 +356,18 @@ const filteredMenuGroups = computed(() => {
         <!-- Quick Menu Search -->
         <div class="mb-3 px-1">
           <div class="relative">
-            <Search :size="13" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 pointer-events-none" />
+            <Search :size="13" class="absolute left-3 top-1/2 -translate-y-1/2 text-blue-200/70 pointer-events-none" />
             <input 
               v-model="menuSearchQuery"
               type="text"
               placeholder="Cari menu & fitur..."
-              class="w-full pl-8 pr-7 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-700 transition-all"
+              class="w-full pl-8 pr-7 py-1.5 text-xs rounded-md bg-[#163656] border border-white/15 text-white placeholder:text-blue-200/60 focus:outline-none focus:ring-2 focus:ring-blue-400/40 focus:border-blue-300 transition-colors"
             />
             <button 
               v-if="menuSearchQuery"
               @click="menuSearchQuery = ''"
               type="button"
-              class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5 rounded"
+              class="absolute right-2 top-1/2 -translate-y-1/2 text-blue-200 hover:text-white p-0.5 rounded"
             >
               <X :size="12" />
             </button>
@@ -377,32 +377,32 @@ const filteredMenuGroups = computed(() => {
         <!-- Navigation Links -->
         <nav class="flex-1 overflow-y-auto pr-1 pb-4">
           <div v-if="filteredMenuGroups.length === 0" class="text-center py-8 px-3">
-            <p class="text-xs text-slate-400 dark:text-slate-500">Tidak ada menu untuk "{{ menuSearchQuery }}"</p>
+            <p class="text-xs text-blue-200/70">Tidak ada menu untuk "{{ menuSearchQuery }}"</p>
             <button 
               @click="menuSearchQuery = ''"
-              class="mt-2 text-xs font-semibold text-blue-800 dark:text-blue-400 hover:underline"
+              class="mt-2 text-xs font-semibold text-amber-300 hover:underline"
             >
               Reset Pencarian
             </button>
           </div>
 
-          <div v-for="(group, gIdx) in filteredMenuGroups" :key="gIdx" class="mb-3.5">
+          <div v-for="(group, gIdx) in filteredMenuGroups" :key="gIdx" class="mb-4">
             <div class="px-2.5 mb-1.5">
-              <h3 class="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ group.title }}</h3>
+              <h3 class="text-[10px] font-bold text-blue-200/65 uppercase tracking-widest">{{ group.title }}</h3>
             </div>
-            <div class="space-y-1">
+            <div class="space-y-0.5">
               <template v-for="(item, iIdx) in group.items" :key="item.to">
                 <NuxtLink 
                   :to="item.to"
                   :target="item.external ? '_blank' : undefined"
                   @click="isMobileMenuOpen = false"
-                  class="group relative flex flex-col gap-0.5 px-3 py-2 rounded-xl transition-all duration-200"
-                  :class="item.customClass || 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/90 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/60'"
-                  active-class="!bg-blue-900 dark:!bg-blue-600 !text-white shadow-sm"
+                  class="group relative flex flex-col gap-0.5 px-3 py-2 rounded-md transition-colors duration-150"
+                  :class="item.customClass || 'text-blue-100/85 hover:text-white hover:bg-white/10'"
+                  active-class="!bg-[#1D4ED8] !text-white"
                 >
                   <div class="flex items-center justify-between w-full gap-1.5">
                     <div class="flex items-center gap-2.5 min-w-0">
-                      <component :is="item.icon" :size="16" class="shrink-0 transition-transform group-hover:scale-110" /> 
+                      <component :is="item.icon" :size="15" class="shrink-0" /> 
                       <span class="text-xs font-semibold tracking-wide truncate">{{ item.label }}</span>
                     </div>
                     <span 
@@ -418,7 +418,7 @@ const filteredMenuGroups = computed(() => {
                   </div>
                   <p 
                     v-if="item.subtitle" 
-                    class="text-[10px] pl-[26px] truncate leading-tight transition-colors text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300 group-[.router-link-active]:!text-blue-100"
+                    class="text-[10px] pl-[25px] truncate leading-tight transition-colors text-blue-200/65 group-hover:text-blue-100 group-[.router-link-active]:!text-blue-100"
                   >
                     {{ item.subtitle }}
                   </p>
@@ -429,13 +429,13 @@ const filteredMenuGroups = computed(() => {
         </nav>
 
         <!-- Sidebar Footer -->
-        <div class="pt-6 border-t border-slate-200 dark:border-slate-800">
-          <div class="flex items-center justify-between mb-4 px-2">
+        <div class="pt-4 border-t border-white/10">
+          <div class="flex items-center justify-between mb-3 px-2">
             <div class="truncate pr-2">
-              <p class="text-xs font-bold text-slate-900 dark:text-white truncate">{{ user?.full_name || 'Guest User' }}</p>
-              <p class="text-[9px] uppercase tracking-wider text-slate-500 font-bold">{{ user?.role || 'Guest' }}</p>
+              <p class="text-xs font-bold text-white truncate">{{ user?.full_name || 'Guest User' }}</p>
+              <p class="text-[9px] uppercase tracking-wider text-blue-200/70 font-bold">{{ user?.role || 'Guest' }}</p>
             </div>
-            <div class="w-8 h-8 rounded-full bg-blue-900/10 dark:bg-blue-400/10 border border-blue-900/20 dark:border-blue-400/20 flex items-center justify-center text-[10px] font-bold text-blue-900 dark:text-blue-400 uppercase">
+            <div class="w-8 h-8 rounded-md bg-white/10 border border-white/20 flex items-center justify-center font-mono text-[10px] font-bold text-white uppercase shrink-0">
               {{ user?.full_name?.substring(0, 2) || 'GU' }}
             </div>
           </div>
@@ -444,40 +444,40 @@ const filteredMenuGroups = computed(() => {
             v-if="canInstall"
             type="button"
             @click="openPwaPrompt(); isMobileMenuOpen = false" 
-            class="flex w-full items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-blue-900 to-indigo-900 text-white hover:from-blue-800 hover:to-indigo-800 transition-all text-xs font-black mb-2 shadow-sm cursor-pointer select-none"
+            class="flex w-full items-center gap-2.5 px-3.5 py-2.5 rounded-md bg-[#1D4ED8] text-white hover:bg-[#2563EB] transition-colors text-xs font-bold mb-2 cursor-pointer select-none"
           >
-            <Smartphone :size="16" class="text-blue-200" />
+            <Smartphone :size="16" class="text-blue-100" />
             <span class="flex-1 text-left">Pasang Aplikasi HP (PWA)</span>
             <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/20 text-white font-extrabold uppercase">Instal</span>
           </button>
           <button 
             @click="showChangePasswordModal = true; isMobileMenuOpen = false" 
-            class="flex w-full items-center gap-3 px-4 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/60 transition-colors text-xs font-bold mb-1"
+            class="flex w-full items-center gap-3 px-3 py-2 rounded-md text-blue-100/80 hover:text-white hover:bg-white/10 transition-colors text-xs font-semibold mb-1"
           >
-            <Key :size="16" />
+            <Key :size="15" />
             <span>Ubah Password</span>
           </button>
           <button 
             @click="logout(); isMobileMenuOpen = false" 
-            class="flex w-full items-center gap-3 px-4 py-2.5 rounded-lg text-slate-600 hover:text-rose-600 hover:bg-rose-50 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-rose-500/10 transition-colors text-xs font-bold"
+            class="flex w-full items-center gap-3 px-3 py-2 rounded-md text-rose-200 hover:text-white hover:bg-rose-600/30 transition-colors text-xs font-semibold"
           >
-            <LogOut :size="16" />
+            <LogOut :size="15" />
             <span>Keluar Portal</span>
           </button>
         </div>
       </aside>
     </div>
 
-    <!-- Sidebar for Desktop -->
-    <aside class="hidden lg:flex fixed left-0 top-0 bottom-0 w-72 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 flex-col p-5 z-50 border-r border-slate-200 dark:border-slate-800">
+    <!-- Sidebar for Desktop (Prussian Ink Academic Binding) -->
+    <aside class="hidden lg:flex fixed left-0 top-0 bottom-0 w-72 bg-[#0F2942] text-slate-200 flex-col p-5 z-50 border-r border-[#1E3A5F]">
       <!-- Logo / School Branding -->
-      <div class="flex items-center gap-3 mb-5 px-1">
-        <div class="w-10 h-10 bg-blue-900 dark:bg-blue-600 rounded-lg flex items-center justify-center shadow-sm shrink-0">
-          <GraduationCap class="text-white" :size="20" />
+      <div class="flex items-center gap-3 mb-5 pb-4 border-b border-white/10 px-1">
+        <div class="w-10 h-10 bg-[#F7F6F1] text-[#0F2942] rounded-md flex items-center justify-center font-serif font-bold text-base shrink-0">
+          ER
         </div>
         <div class="min-w-0">
-          <h1 class="text-base font-bold tracking-tight text-slate-900 dark:text-white leading-tight truncate">EduRaport</h1>
-          <span v-if="!isSoloTeacher" class="text-[9px] uppercase tracking-wider text-amber-500 font-bold block">Portal E-Raport</span>
+          <h1 class="font-serif text-base font-bold tracking-tight text-white leading-tight truncate">EduRaport</h1>
+          <span v-if="!isSoloTeacher" class="text-[9px] uppercase tracking-wider text-amber-300 font-bold block mt-0.5">Portal E-Raport</span>
           <B2cSoloBadge v-if="isSoloTeacher" class="mt-0.5" />
         </div>
       </div>
@@ -485,18 +485,18 @@ const filteredMenuGroups = computed(() => {
       <!-- Quick Menu Search -->
       <div class="mb-3 px-1">
         <div class="relative">
-          <Search :size="13" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 pointer-events-none" />
+          <Search :size="13" class="absolute left-3 top-1/2 -translate-y-1/2 text-blue-200/70 pointer-events-none" />
           <input 
             v-model="menuSearchQuery"
             type="text"
             placeholder="Cari menu & fitur..."
-            class="w-full pl-8 pr-7 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-700 transition-all"
+            class="w-full pl-8 pr-7 py-1.5 text-xs rounded-md bg-[#163656] border border-white/15 text-white placeholder:text-blue-200/60 focus:outline-none focus:ring-2 focus:ring-blue-400/40 focus:border-blue-300 transition-colors"
           />
           <button 
             v-if="menuSearchQuery"
             @click="menuSearchQuery = ''"
             type="button"
-            class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5 rounded"
+            class="absolute right-2 top-1/2 -translate-y-1/2 text-blue-200 hover:text-white p-0.5 rounded"
             title="Hapus pencarian"
           >
             <X :size="12" />
@@ -507,31 +507,31 @@ const filteredMenuGroups = computed(() => {
       <!-- Navigation Links -->
       <nav class="flex-1 overflow-y-auto pr-1 pb-4">
         <div v-if="filteredMenuGroups.length === 0" class="text-center py-8 px-3">
-          <p class="text-xs text-slate-400 dark:text-slate-500">Tidak ada menu untuk "{{ menuSearchQuery }}"</p>
+          <p class="text-xs text-blue-200/70">Tidak ada menu untuk "{{ menuSearchQuery }}"</p>
           <button 
             @click="menuSearchQuery = ''"
-            class="mt-2 text-xs font-semibold text-blue-800 dark:text-blue-400 hover:underline"
+            class="mt-2 text-xs font-semibold text-amber-300 hover:underline"
           >
             Reset Pencarian
           </button>
         </div>
 
-        <div v-for="(group, gIdx) in filteredMenuGroups" :key="gIdx" class="mb-3.5">
+        <div v-for="(group, gIdx) in filteredMenuGroups" :key="gIdx" class="mb-4">
           <div class="px-2.5 mb-1.5">
-            <h3 class="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ group.title }}</h3>
+            <h3 class="text-[10px] font-bold text-blue-200/65 uppercase tracking-widest">{{ group.title }}</h3>
           </div>
-          <div class="space-y-1">
+          <div class="space-y-0.5">
             <template v-for="(item, iIdx) in group.items" :key="item.to">
               <NuxtLink 
                 :to="item.to"
                 :target="item.external ? '_blank' : undefined"
-                class="group relative flex flex-col gap-0.5 px-3 py-2 rounded-xl transition-all duration-200"
-                :class="item.customClass || 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/90 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/60'"
-                active-class="!bg-blue-900 dark:!bg-blue-600 !text-white shadow-sm"
+                class="group relative flex flex-col gap-0.5 px-3 py-2 rounded-md transition-colors duration-150"
+                :class="item.customClass || 'text-blue-100/85 hover:text-white hover:bg-white/10'"
+                active-class="!bg-[#1D4ED8] !text-white"
               >
                 <div class="flex items-center justify-between w-full gap-1.5">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <component :is="item.icon" :size="16" class="shrink-0 transition-transform group-hover:scale-110" /> 
+                    <component :is="item.icon" :size="15" class="shrink-0" /> 
                     <span class="text-xs font-semibold tracking-wide truncate">{{ item.label }}</span>
                   </div>
                   <span 
@@ -547,7 +547,7 @@ const filteredMenuGroups = computed(() => {
                 </div>
                 <p 
                   v-if="item.subtitle" 
-                  class="text-[10px] pl-[26px] truncate leading-tight transition-colors text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300 group-[.router-link-active]:!text-blue-100"
+                  class="text-[10px] pl-[25px] truncate leading-tight transition-colors text-blue-200/65 group-hover:text-blue-100 group-[.router-link-active]:!text-blue-100"
                 >
                   {{ item.subtitle }}
                 </p>
@@ -558,28 +558,28 @@ const filteredMenuGroups = computed(() => {
       </nav>
 
       <!-- Sidebar Footer (User Info & Logout) -->
-      <div class="pt-6 border-t border-slate-200 dark:border-slate-800">
-        <div class="flex items-center justify-between mb-4 px-2">
+      <div class="pt-4 border-t border-white/10">
+        <div class="flex items-center justify-between mb-3 px-2">
           <div class="truncate pr-2">
-            <p class="text-xs font-bold text-slate-900 dark:text-white truncate">{{ user?.full_name || 'Guest User' }}</p>
-            <p class="text-[9px] uppercase tracking-wider text-slate-500 font-bold">{{ user?.role || 'Guest' }}</p>
+            <p class="text-xs font-bold text-white truncate">{{ user?.full_name || 'Guest User' }}</p>
+            <p class="text-[9px] uppercase tracking-wider text-blue-200/70 font-bold">{{ user?.role || 'Guest' }}</p>
           </div>
-          <div class="w-8 h-8 rounded-full bg-blue-900/10 dark:bg-blue-400/10 border border-blue-900/20 dark:border-blue-400/20 flex items-center justify-center text-[10px] font-bold text-blue-900 dark:text-blue-400 uppercase">
+          <div class="w-8 h-8 rounded-md bg-white/10 border border-white/20 flex items-center justify-center font-mono text-[10px] font-bold text-white uppercase shrink-0">
             {{ user?.full_name?.substring(0, 2) || 'GU' }}
           </div>
         </div>
         <button 
           @click="showChangePasswordModal = true" 
-          class="flex w-full items-center gap-3 px-4 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/60 transition-colors text-xs font-bold mb-1"
+          class="flex w-full items-center gap-3 px-3 py-2 rounded-md text-blue-100/80 hover:text-white hover:bg-white/10 transition-colors text-xs font-semibold mb-1"
         >
-          <Key :size="16" />
+          <Key :size="15" />
           <span>Ubah Password</span>
         </button>
         <button 
           @click="logout" 
-          class="flex w-full items-center gap-3 px-4 py-2.5 rounded-lg text-slate-600 hover:text-rose-600 hover:bg-rose-50 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-rose-500/10 transition-colors text-xs font-bold"
+          class="flex w-full items-center gap-3 px-3 py-2 rounded-md text-rose-200 hover:text-white hover:bg-rose-600/30 transition-colors text-xs font-semibold"
         >
-          <LogOut :size="16" />
+          <LogOut :size="15" />
           <span>Keluar Portal</span>
         </button>
       </div>
@@ -588,35 +588,35 @@ const filteredMenuGroups = computed(() => {
     <!-- Main Workspace -->
     <div class="flex-1 lg:pl-72 flex flex-col min-w-0">
       
-      <!-- Top header bar for desktop/mobile (thin bottom border, glassmorphism) -->
-      <header class="sticky top-0 z-40 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-md border-b border-slate-200/50 dark:border-zinc-900/80 px-6 py-4 flex items-center justify-between">
+      <!-- Top header bar -->
+      <header class="sticky top-0 z-40 bg-[#FDFCF9]/95 dark:bg-[#131820]/95 backdrop-blur-sm border-b border-[#DEDAD0] dark:border-[#252D3D] px-6 py-3.5 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <button 
             type="button" 
             @click="isMobileMenuOpen = true" 
-            class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+            class="lg:hidden p-1.5 rounded-md text-[#475569] hover:bg-[#EFECE4] dark:text-slate-300 dark:hover:bg-[#1F2736] transition-colors"
           >
             <Menu :size="20" />
           </button>
-          <h2 class="text-xs font-bold tracking-widest text-slate-400 dark:text-zinc-500 uppercase">EduRaport Terintegrasi</h2>
+          <h2 class="font-mono text-[11px] font-bold tracking-widest text-[#475569] dark:text-slate-400 uppercase">EduRaport Terintegrasi</h2>
         </div>
         <div class="flex items-center gap-3">
           <ClientOnly>
             <button 
               @click="toggleTheme" 
-              class="p-2 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors border border-slate-200 dark:border-zinc-700"
+              class="p-2 rounded-md bg-[#F7F6F1] dark:bg-[#1A202B] text-[#475569] dark:text-slate-300 hover:bg-[#EFECE4] dark:hover:bg-[#252D3D] transition-colors border border-[#DEDAD0] dark:border-[#2C3545]"
               title="Toggle Tema"
             >
-              <Sun v-if="colorMode === 'dark'" :size="16" />
-              <Moon v-else :size="16" />
+              <Sun v-if="colorMode === 'dark'" :size="15" />
+              <Moon v-else :size="15" />
             </button>
           </ClientOnly>
           
-          <span v-if="activeAcademicYear" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 border border-amber-500/20">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+          <span v-if="activeAcademicYear" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded font-mono text-[11px] font-semibold bg-[#FFFBEB] dark:bg-amber-950/30 text-[#92400E] dark:text-amber-300 border border-[#F59E0B]/40 dark:border-amber-700/50">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#B45309] dark:bg-amber-400"></span>
             Tahun Ajaran {{ activeAcademicYear.name }}
           </span>
-          <span v-else class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200">
+          <span v-else class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded font-mono text-[11px] font-semibold bg-[#EFECE4] dark:bg-[#1A202B] text-[#475569] dark:text-slate-400 border border-[#DEDAD0] dark:border-[#2C3545]">
             Tidak Ada Tahun Ajaran Aktif
           </span>
         </div>

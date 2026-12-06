@@ -623,16 +623,16 @@ const handleDeleteEkskul = async (id: string) => {
     </div>
 
     <!-- Tabs: Daftar Ekskul vs Monitoring Berangkat & Pulang -->
-    <div class="flex items-center gap-2 border-b border-slate-200 dark:border-zinc-800 pb-1">
+    <div class="flex items-center gap-2 border-b border-[#DEDAD0] dark:border-[#252D3D]">
       <button
         type="button"
         data-testid="ekstra-tab-master"
         @click="activeTab = 'master'"
         :class="[
-          'px-4 py-2 text-xs font-bold rounded-t-lg border-b-2 transition cursor-pointer flex items-center gap-1.5',
+          'px-4 py-2.5 text-xs font-bold border-b-2 -mb-px transition-colors cursor-pointer flex items-center gap-1.5',
           activeTab === 'master'
-            ? 'border-blue-900 text-blue-900 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-950/20'
-            : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-zinc-400'
+            ? 'border-[#0F2942] text-[#0F2942] dark:border-blue-400 dark:text-blue-400 bg-[#EFF6FF]/60 dark:bg-blue-950/20'
+            : 'border-transparent text-[#475569] hover:text-[#0F172A] dark:text-slate-400'
         ]"
       >
         <Trophy :size="14" />
@@ -643,10 +643,10 @@ const handleDeleteEkskul = async (id: string) => {
         data-testid="ekstra-tab-monitoring"
         @click="activeTab = 'monitoring'"
         :class="[
-          'px-4 py-2 text-xs font-bold rounded-t-lg border-b-2 transition cursor-pointer flex items-center gap-1.5',
+          'px-4 py-2.5 text-xs font-bold border-b-2 -mb-px transition-colors cursor-pointer flex items-center gap-1.5',
           activeTab === 'monitoring'
-            ? 'border-blue-900 text-blue-900 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-950/20'
-            : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-zinc-400'
+            ? 'border-[#0F2942] text-[#0F2942] dark:border-blue-400 dark:text-blue-400 bg-[#EFF6FF]/60 dark:bg-blue-950/20'
+            : 'border-transparent text-[#475569] hover:text-[#0F172A] dark:text-slate-400'
         ]"
       >
         <Activity :size="14" />

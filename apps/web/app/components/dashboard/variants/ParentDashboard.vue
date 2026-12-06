@@ -98,47 +98,47 @@ const quickActions = [
   { label: 'Kehadiran', to: '/parent/attendance', icon: CalendarCheck, color: 'text-emerald-500 bg-emerald-50 dark:bg-emerald-950/40' },
   { label: 'Nilai & Sikap', to: '/parent/grades', icon: Award, color: 'text-blue-900 bg-blue-50/60 dark:bg-blue-950/40' },
   { label: 'Tagihan SPP', to: '/parent/bills', icon: DollarSign, color: 'text-rose-500 bg-rose-50 dark:bg-rose-950/40' },
-  { label: 'Jadwal Pelajaran', to: '/parent/schedule', icon: Clock, color: 'text-indigo-500 bg-indigo-50 dark:bg-indigo-950/40' },
-  { label: 'Pesan Guru', to: '/parent/messages', icon: MessageSquare, color: 'text-blue-500 bg-blue-50 dark:bg-blue-950/40' },
-  { label: 'Ajukan Izin', to: '/parent/leave', icon: FileEdit, color: 'text-amber-500 bg-amber-50 dark:bg-amber-950/40' },
-  { label: 'Dompet Kantin', to: '/parent/wallet', icon: Wallet, color: 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40' },
-  { label: 'Tahfidz Pesantren', to: '/parent/pesantren', icon: BookMarked, color: 'text-teal-600 bg-teal-50 dark:bg-teal-950/40' },
-  { label: 'Janji Temu PTM', to: '/parent/meetings', icon: CalendarCheck, color: 'text-blue-600 bg-blue-50/60 dark:bg-blue-950/40' },
-  { label: 'Pengumuman', to: '/parent/announcements', icon: Bell, color: 'text-orange-500 bg-orange-50 dark:bg-orange-950/40' },
-  { label: 'Notifikasi', to: '/parent/notification-preferences', icon: Bell, color: 'text-slate-600 bg-slate-100 dark:bg-zinc-800' },
-  { label: 'Log Keamanan', to: '/parent/security-log', icon: ShieldCheck, color: 'text-slate-600 bg-slate-100 dark:bg-zinc-800' }
+  { label: 'Jadwal Pelajaran', to: '/parent/schedule', icon: Clock, color: 'text-[#0F2942] dark:text-blue-400 bg-[#EFECE4] dark:bg-[#1A202B]' },
+  { label: 'Pesan Guru', to: '/parent/messages', icon: MessageSquare, color: 'text-[#1D4ED8] dark:text-blue-400 bg-[#EFF6FF] dark:bg-blue-950/40' },
+  { label: 'Ajukan Izin', to: '/parent/leave', icon: FileEdit, color: 'text-[#B45309] dark:text-amber-400 bg-[#FFFBEB] dark:bg-amber-950/40' },
+  { label: 'Dompet Kantin', to: '/parent/wallet', icon: Wallet, color: 'text-[#047857] dark:text-emerald-400 bg-[#ECFDF5] dark:bg-emerald-950/40' },
+  { label: 'Tahfidz Pesantren', to: '/parent/pesantren', icon: BookMarked, color: 'text-[#0F2942] dark:text-blue-300 bg-[#EFECE4] dark:bg-[#1A202B]' },
+  { label: 'Janji Temu PTM', to: '/parent/meetings', icon: CalendarCheck, color: 'text-[#1D4ED8] dark:text-blue-400 bg-[#EFF6FF] dark:bg-blue-950/40' },
+  { label: 'Pengumuman', to: '/parent/announcements', icon: Bell, color: 'text-[#B45309] dark:text-amber-400 bg-[#FFFBEB] dark:bg-amber-950/40' },
+  { label: 'Notifikasi', to: '/parent/notification-preferences', icon: Bell, color: 'text-[#475569] dark:text-slate-300 bg-[#EFECE4] dark:bg-[#1A202B]' },
+  { label: 'Log Keamanan', to: '/parent/security-log', icon: ShieldCheck, color: 'text-[#475569] dark:text-slate-300 bg-[#EFECE4] dark:bg-[#1A202B]' }
 ]
 </script>
 
 <template>
   <div class="space-y-6">
     <div v-if="loading" class="flex justify-center py-20">
-      <div class="w-10 h-10 border-4 border-blue-900 dark:border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+      <div class="w-10 h-10 border-4 border-[#0F2942] dark:border-blue-600 border-t-transparent rounded-full animate-spin"></div>
     </div>
 
-    <div v-else-if="!dashboardData || !dashboardData.students?.length" class="text-center py-12 bg-white/50 dark:bg-zinc-900/50 rounded-xl border border-dashed border-slate-200 dark:border-zinc-800">
-      <Users class="mx-auto text-slate-300 dark:text-zinc-700 mb-3" :size="40" />
-      <p class="text-sm font-semibold text-slate-700 dark:text-zinc-300">Belum ada data anak yang terhubung</p>
-      <p class="text-xs text-slate-500 mt-1">Silakan hubungi pihak sekolah untuk menghubungkan akun Anda.</p>
+    <div v-else-if="!dashboardData || !dashboardData.students?.length" class="text-center py-12 bg-[#FDFCF9] dark:bg-[#131820] rounded-lg border border-dashed border-[#DEDAD0] dark:border-[#252D3D]">
+      <Users class="mx-auto text-[#94A3B8] dark:text-slate-600 mb-3" :size="40" />
+      <p class="text-sm font-semibold text-[#0F2942] dark:text-slate-200">Belum ada data anak yang terhubung</p>
+      <p class="text-xs text-[#64748B] mt-1">Silakan hubungi pihak sekolah untuk menghubungkan akun Anda.</p>
     </div>
 
     <div v-else class="space-y-6">
-      <!-- Child Switcher Pills (FE-02) -->
+      <!-- Child Switcher Tabs -->
       <div class="space-y-2">
-        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest pl-1">Pilih Profil Putra/Putri Anda</label>
+        <label class="text-[11px] font-bold text-[#475569] dark:text-slate-400 uppercase tracking-wider pl-1">Pilih Profil Putra/Putri Anda</label>
         <div class="flex gap-2 overflow-x-auto scrollbar-none pb-1">
           <button
             v-for="student in studentsList"
             :key="student.id"
             @click="selectChild(student.id)"
             :class="[
-              'px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 border shrink-0',
+              'px-4 py-2 rounded-md text-xs font-bold transition flex items-center gap-2 border shrink-0 min-h-[38px]',
               selectedChildId === student.id
-                ? 'bg-blue-900 dark:bg-blue-600 text-white border-blue-900 dark:border-blue-600 shadow-sm'
-                : 'bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-zinc-800 hover:border-blue-300'
+                ? 'bg-blue-900 dark:bg-blue-600 text-white border-blue-900 dark:border-blue-600'
+                : 'bg-[#FDFCF9] dark:bg-[#131820] text-[#0F2942] dark:text-slate-300 border-[#DEDAD0] dark:border-[#252D3D] hover:border-[#0F2942]'
             ]"
           >
-            <div class="w-2 h-2 rounded-full" :class="selectedChildId === student.id ? 'bg-amber-300' : 'bg-slate-300'"></div>
+            <div class="w-2 h-2 rounded-full" :class="selectedChildId === student.id ? 'bg-amber-300' : 'bg-[#CBD5E1]'"></div>
             <span>{{ student.name }}</span>
             <span v-if="student.class_name" class="text-[10px] opacity-75 font-normal">({{ student.class_name }})</span>
           </button>
@@ -147,18 +147,18 @@ const quickActions = [
 
       <!-- Quick Action Bar -->
       <div class="space-y-2">
-        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest pl-1">Menu & Akses Cepat</label>
-        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
+        <label class="text-[11px] font-bold text-[#475569] dark:text-slate-400 uppercase tracking-wider pl-1">Menu &amp; Akses Cepat</label>
+        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
           <NuxtLink
             v-for="action in quickActions"
             :key="action.to"
             :to="action.to"
-            class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-blue-600/60 p-3 rounded-xl flex flex-col items-center justify-center text-center group hover:shadow-sm transition-all"
+            class="bg-[#FDFCF9] dark:bg-[#131820] border border-[#DEDAD0] dark:border-[#252D3D] hover:border-[#0F2942] dark:hover:border-blue-500 p-3 rounded-lg flex flex-col items-center justify-center text-center group transition-colors"
           >
-            <div :class="['p-2.5 rounded-xl mb-2 group-hover:scale-105 transition-transform', action.color]">
-              <component :is="action.icon" :size="20" />
+            <div :class="['p-2 rounded-md mb-2', action.color]">
+              <component :is="action.icon" :size="18" />
             </div>
-            <span class="text-[11px] font-bold text-slate-800 dark:text-zinc-200 line-clamp-1 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition">
+            <span class="text-[11px] font-bold text-[#0F2942] dark:text-slate-200 line-clamp-1 group-hover:text-[#1D4ED8] dark:group-hover:text-blue-400 transition-colors">
               {{ action.label }}
             </span>
           </NuxtLink>
@@ -166,72 +166,74 @@ const quickActions = [
       </div>
 
       <!-- Widgets Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <!-- Attendance Summary -->
-        <BaseCard stripe class="border-t-4 border-t-emerald-500">
+        <BaseCard>
           <div class="flex items-center justify-between mb-4">
-            <div class="flex items-center gap-3">
-              <div class="p-2 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-lg">
-                <CalendarCheck :size="20" />
+            <div class="flex items-center gap-2.5">
+              <div class="p-2 bg-[#ECFDF5] dark:bg-emerald-500/10 text-[#047857] dark:text-emerald-400 rounded-md">
+                <CalendarCheck :size="18" />
               </div>
-              <h3 class="font-bold text-slate-900 dark:text-zinc-100">Kehadiran (30 Hari)</h3>
+              <h3 class="font-bold text-[#0F2942] dark:text-slate-100 text-sm">Kehadiran (30 Hari)</h3>
             </div>
-            <NuxtLink to="/parent/attendance" class="text-xs font-bold text-emerald-600 hover:underline">
+            <NuxtLink to="/parent/attendance" class="text-xs font-bold text-[#1D4ED8] dark:text-blue-400 hover:underline">
               Detail &rarr;
             </NuxtLink>
           </div>
-          <div v-if="attendance" class="grid grid-cols-2 gap-4 text-center">
-            <div class="bg-slate-50 dark:bg-zinc-900 p-3 rounded-xl border border-slate-100 dark:border-zinc-800">
-              <p class="text-[10px] font-bold text-slate-500 uppercase">Hadir</p>
-              <p class="text-2xl font-black text-emerald-600 mt-1">{{ attendance.present || 0 }}</p>
+          <div v-if="attendance" class="grid grid-cols-2 border border-[#DEDAD0] dark:border-[#252D3D] rounded-md divide-x divide-[#DEDAD0] dark:divide-[#252D3D] bg-[#F7F6F1] dark:bg-[#0D1117] text-center">
+            <div class="p-3">
+              <p class="text-[10px] font-bold text-[#64748B] uppercase">Hadir</p>
+              <p class="font-mono tabular-nums text-2xl font-bold text-[#047857] dark:text-emerald-400 mt-1">{{ attendance.present || 0 }}</p>
             </div>
-            <div class="bg-slate-50 dark:bg-zinc-900 p-3 rounded-xl border border-slate-100 dark:border-zinc-800">
-              <p class="text-[10px] font-bold text-slate-500 uppercase">Absen</p>
-              <p class="text-2xl font-black text-rose-600 mt-1">{{ attendance.absent || 0 }}</p>
+            <div class="p-3">
+              <p class="text-[10px] font-bold text-[#64748B] uppercase">Absen</p>
+              <p class="font-mono tabular-nums text-2xl font-bold text-[#B91C1C] dark:text-rose-400 mt-1">{{ attendance.absent || 0 }}</p>
             </div>
           </div>
-          <div v-else class="text-xs text-slate-500">Data belum tersedia.</div>
+          <div v-else class="text-xs text-[#64748B]">Data belum tersedia.</div>
         </BaseCard>
 
         <!-- Mood Check-in -->
-        <BaseCard stripe class="border-t-4 border-t-amber-500">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="p-2 bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-lg">
-              <Smile :size="20" />
+        <BaseCard>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="p-2 bg-[#FFFBEB] dark:bg-amber-500/10 text-[#B45309] dark:text-amber-400 rounded-md">
+              <Smile :size="18" />
             </div>
-            <h3 class="font-bold text-slate-900 dark:text-zinc-100">Mood Terakhir</h3>
+            <h3 class="font-bold text-[#0F2942] dark:text-slate-100 text-sm">Mood Terakhir</h3>
           </div>
           <div v-if="mood" class="text-center py-2">
-            <div class="text-4xl mb-2">{{ mood.emoji || '😊' }}</div>
-            <p class="text-sm font-semibold text-slate-800 dark:text-zinc-200">{{ mood.label || 'Senang' }}</p>
-            <p class="text-[10px] text-slate-500 mt-1">Dicatat pada {{ new Date(mood.created_at).toLocaleDateString('id-ID') }}</p>
+            <div class="inline-block px-3 py-1 rounded bg-[#FFFBEB] dark:bg-amber-950/30 border border-[#FDE68A] dark:border-amber-900/50 text-xs font-mono font-bold uppercase text-[#B45309] dark:text-amber-400 mb-2">
+              Kondisi Terkini
+            </div>
+            <p class="font-serif text-base font-bold text-[#0F2942] dark:text-slate-200">{{ mood.label || 'Senang' }}</p>
+            <p class="text-[11px] font-mono text-[#64748B] mt-1">Dicatat pada {{ new Date(mood.created_at).toLocaleDateString('id-ID') }}</p>
           </div>
-          <div v-else class="text-xs text-slate-500">Belum ada check-in mood.</div>
+          <div v-else class="text-xs text-[#64748B]">Belum ada check-in mood.</div>
         </BaseCard>
 
         <!-- Outstanding Bills -->
-        <BaseCard stripe class="border-t-4 border-t-rose-500">
+        <BaseCard>
           <div class="flex items-center justify-between mb-4">
-            <div class="flex items-center gap-3">
-              <div class="p-2 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 rounded-lg">
-                <DollarSign :size="20" />
+            <div class="flex items-center gap-2.5">
+              <div class="p-2 bg-[#FEF2F2] dark:bg-rose-500/10 text-[#B91C1C] dark:text-rose-400 rounded-md">
+                <DollarSign :size="18" />
               </div>
-              <h3 class="font-bold text-slate-900 dark:text-zinc-100">Tagihan Aktif</h3>
+              <h3 class="font-bold text-[#0F2942] dark:text-slate-100 text-sm">Tagihan Aktif</h3>
             </div>
-            <NuxtLink to="/parent/bills" class="text-xs font-bold text-rose-600 hover:underline">
+            <NuxtLink to="/parent/bills" class="text-xs font-bold text-[#B91C1C] dark:text-rose-400 hover:underline">
               Bayar &rarr;
             </NuxtLink>
           </div>
           <div v-if="bills.length > 0" class="space-y-3">
-            <div v-for="bill in bills" :key="bill.id" class="flex items-center justify-between border-b border-slate-100 dark:border-zinc-800 pb-2 last:border-0 last:pb-0">
+            <div v-for="bill in bills" :key="bill.id" class="flex items-center justify-between border-b border-[#EBE8DF] dark:border-[#1F2736] pb-2 last:border-0 last:pb-0">
               <div>
-                <p class="text-xs font-bold text-slate-800 dark:text-zinc-200">{{ bill.title || bill.description || bill.name || 'Tagihan Sekolah' }}</p>
-                <p class="text-[9px] text-rose-500 mt-0.5">Jatuh Tempo: {{ bill.due_date ? new Date(bill.due_date).toLocaleDateString('id-ID') : '-' }}</p>
+                <p class="text-xs font-bold text-[#0F2942] dark:text-slate-200">{{ bill.title || bill.description || bill.name || 'Tagihan Sekolah' }}</p>
+                <p class="text-[10px] font-mono text-[#B91C1C] dark:text-rose-400 mt-0.5">Jatuh Tempo: {{ bill.due_date ? new Date(bill.due_date).toLocaleDateString('id-ID') : '-' }}</p>
               </div>
-              <p class="text-sm font-black text-rose-600">Rp {{ Number(bill.amount || bill.remaining_amount || 0).toLocaleString('id-ID') }}</p>
+              <p class="font-mono tabular-nums text-sm font-bold text-[#B91C1C] dark:text-rose-400">Rp {{ Number(bill.amount || bill.remaining_amount || 0).toLocaleString('id-ID') }}</p>
             </div>
           </div>
-          <div v-else class="flex items-center gap-2 text-emerald-600 bg-emerald-50 dark:bg-emerald-500/10 p-3 rounded-lg text-xs font-semibold">
+          <div v-else class="flex items-center gap-2 text-[#047857] dark:text-emerald-400 bg-[#ECFDF5] dark:bg-emerald-500/10 border border-[#A7F3D0] dark:border-emerald-900/40 p-3 rounded-md text-xs font-semibold">
             <AlertCircle :size="16" />
             Tidak ada tagihan tertunggak.
           </div>
@@ -240,38 +242,38 @@ const quickActions = [
 
       <!-- Latest Reports List -->
       <div class="mt-8">
-        <h3 class="text-lg font-bold text-slate-900 dark:text-zinc-100 mb-4 flex items-center gap-2">
-          <FileText class="text-blue-900 dark:text-blue-400" :size="20" />
+        <h3 class="font-serif text-lg font-bold text-[#0F2942] dark:text-slate-100 mb-4 flex items-center gap-2">
+          <FileText class="text-[#1D4ED8] dark:text-blue-400" :size="20" />
           Rapor Digital Terbaru
         </h3>
         
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <BaseCard v-for="report in reports" :key="report.id" class="hover:border-blue-600 hover:shadow-md transition-all group">
+          <BaseCard v-for="report in reports" :key="report.id" class="hover:border-[#0F2942] dark:hover:border-blue-500 transition-colors group">
             <div class="flex justify-between items-start">
               <div>
-                <h4 class="font-bold text-slate-900 dark:text-zinc-100 text-base">{{ report.title || `Rapor Semester ${report.semester || ''}` }}</h4>
-                <p class="text-xs text-slate-500 mt-1">Semester {{ report.semester }} &bull; {{ report.academic_year || report.academic_year_id || '' }}</p>
+                <h4 class="font-bold text-[#0F2942] dark:text-slate-100 text-base">{{ report.title || `Rapor Semester ${report.semester || ''}` }}</h4>
+                <p class="text-xs text-[#64748B] mt-1">Semester {{ report.semester }} &bull; {{ report.academic_year || report.academic_year_id || '' }}</p>
                 
                 <div class="mt-3">
-                  <span class="inline-flex px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider"
+                  <span class="inline-flex px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider border"
                     :class="[
                       report.status === 'APPROVED_BY_PARENT' 
-                        ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-800'
-                        : 'bg-amber-50 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400 border border-amber-100 dark:border-amber-800'
+                        ? 'bg-[#ECFDF5] text-[#047857] dark:bg-emerald-900/30 dark:text-emerald-400 border-[#A7F3D0] dark:border-emerald-800'
+                        : 'bg-[#FFFBEB] text-[#B45309] dark:bg-amber-900/30 dark:text-amber-400 border-[#FDE68A] dark:border-amber-800'
                     ]"
                   >
                     {{ report.status === 'APPROVED_BY_PARENT' ? 'Ditandatangani' : 'Menunggu TTD Anda' }}
                   </span>
                 </div>
               </div>
-              <NuxtLink :to="`/parent/report/${report.id}?studentId=${selectedChildId}`" class="p-2 bg-slate-50 dark:bg-zinc-900 text-slate-400 group-hover:text-blue-900 group-hover:bg-blue-50/60 dark:group-hover:bg-blue-950/40 rounded-lg transition-colors">
-                <ArrowRight :size="20" />
+              <NuxtLink :to="`/parent/report/${report.id}?studentId=${selectedChildId}`" class="p-2 bg-[#F7F6F1] dark:bg-[#1A202B] text-[#64748B] group-hover:text-[#0F2942] dark:group-hover:text-blue-400 rounded-md transition-colors">
+                <ArrowRight :size="18" />
               </NuxtLink>
             </div>
           </BaseCard>
 
-          <div v-if="reports.length === 0" class="col-span-full py-8 text-center border-2 border-dashed border-slate-200 dark:border-zinc-800 rounded-xl">
-            <p class="text-sm font-semibold text-slate-500 dark:text-zinc-400">Belum ada rapor digital yang diterbitkan.</p>
+          <div v-if="reports.length === 0" class="col-span-full py-8 text-center border border-dashed border-[#DEDAD0] dark:border-[#252D3D] bg-[#FDFCF9] dark:bg-[#131820] rounded-lg">
+            <p class="text-sm font-semibold text-[#64748B] dark:text-slate-400">Belum ada rapor digital yang diterbitkan.</p>
           </div>
         </div>
       </div>

@@ -56,14 +56,14 @@ const saveEdit = () => {
 </script>
 
 <template>
-  <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-sm space-y-4 animate-in fade-in duration-300">
-    <div class="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-zinc-800">
-      <ShieldAlert class="text-rose-500" :size="20" />
+  <div class="bg-[#FDFCF9] dark:bg-[#131820] border border-[#DEDAD0] dark:border-[#252D3D] rounded-lg p-5 space-y-4">
+    <div class="flex items-center gap-2 pb-3 border-b border-[#EBE8DF] dark:border-[#1F2736]">
+      <ShieldAlert class="text-[#B91C1C] dark:text-rose-400" :size="20" />
       <div>
-        <h3 class="text-sm font-bold text-slate-800 dark:text-zinc-100">
+        <h3 class="text-sm font-bold text-[#0F2942] dark:text-slate-100">
           Ambang Alarm & Alarm Kritis
         </h3>
-        <p class="text-[10px] text-slate-400 font-semibold">
+        <p class="text-[11px] text-[#64748B] dark:text-slate-400">
           Konfigurasi nilai toleransi batas bawah/atas performa metrik sekolah.
         </p>
       </div>
@@ -74,10 +74,10 @@ const saveEdit = () => {
       <div
         v-for="t in thresholds"
         :key="t.metric_key"
-        class="flex items-center justify-between p-3 rounded-lg border border-slate-100 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-950/20 text-xs transition-all"
+        class="flex items-center justify-between p-3 rounded-md border border-[#EBE8DF] dark:border-[#1F2736] bg-[#F7F6F1] dark:bg-[#0D1117] text-xs transition-colors"
       >
         <div class="space-y-1 pr-4">
-          <p class="font-bold text-slate-700 dark:text-zinc-200">
+          <p class="font-bold text-[#0F2942] dark:text-slate-200">
             {{ getMetricName(t.metric_key) }}
           </p>
           
@@ -85,7 +85,7 @@ const saveEdit = () => {
           <div v-if="editingId === t.metric_key" class="flex flex-wrap items-center gap-2 mt-2">
             <select
               v-model="editForm.operator"
-              class="border border-slate-200 dark:border-zinc-800 rounded bg-white dark:bg-zinc-900 p-1 text-[10px] font-bold outline-none"
+              class="border border-[#D6D2C7] dark:border-[#2C3545] rounded bg-[#FDFCF9] dark:bg-[#131820] p-1 text-[11px] font-mono font-bold outline-none"
             >
               <option value="lt">&lt; (Kurang dari)</option>
               <option value="lte">&le; (Kurang dari/Sama dengan)</option>
@@ -95,14 +95,14 @@ const saveEdit = () => {
             <input
               v-model.number="editForm.threshold_value"
               type="number"
-              class="border border-slate-200 dark:border-zinc-800 rounded bg-white dark:bg-zinc-900 p-1 text-[10px] w-20 font-bold outline-none"
+              class="border border-[#D6D2C7] dark:border-[#2C3545] rounded bg-[#FDFCF9] dark:bg-[#131820] p-1 text-[11px] w-20 font-mono font-bold outline-none"
             />
-            <label class="flex items-center gap-1 text-[10px] font-bold text-slate-500">
-              <input type="checkbox" v-model="editForm.is_active" class="rounded border-slate-200" />
+            <label class="flex items-center gap-1 text-[10px] font-bold text-[#64748B]">
+              <input type="checkbox" v-model="editForm.is_active" class="rounded border-[#D6D2C7]" />
               Aktif
             </label>
           </div>
-          <p v-else class="text-[10px] text-slate-400 font-bold uppercase">
+          <p v-else class="font-mono text-[10px] text-[#64748B] dark:text-slate-400 font-semibold uppercase">
             Formula: {{ t.operator.toUpperCase() }} {{ t.threshold_value }} ({{ t.is_active ? 'AKTIF' : 'NONAKTIF' }})
           </p>
         </div>
@@ -113,13 +113,13 @@ const saveEdit = () => {
             <button
               @click="saveEdit"
               :disabled="saving"
-              class="w-6 h-6 rounded bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-sm disabled:opacity-50"
+              class="w-7 h-7 rounded bg-[#047857] hover:bg-[#065F46] text-white flex items-center justify-center disabled:opacity-50"
             >
               <Check :size="12" />
             </button>
             <button
               @click="cancelEdit"
-              class="w-6 h-6 rounded bg-slate-200 dark:bg-zinc-800 text-slate-500 hover:bg-slate-300 flex items-center justify-center"
+              class="w-7 h-7 rounded bg-[#EFECE4] dark:bg-[#1A202B] text-[#475569] hover:bg-[#DEDAD0] flex items-center justify-center"
             >
               <X :size="12" />
             </button>
@@ -127,7 +127,7 @@ const saveEdit = () => {
           <button
             v-else
             @click="startEdit(t)"
-            class="w-6 h-6 rounded bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-600 dark:text-zinc-300 flex items-center justify-center transition-all"
+            class="w-7 h-7 rounded bg-[#FDFCF9] dark:bg-[#131820] border border-[#DEDAD0] dark:border-[#252D3D] hover:bg-[#EFECE4] dark:hover:bg-[#1A202B] text-[#475569] dark:text-slate-300 flex items-center justify-center transition-colors"
           >
             <Edit2 :size="11" />
           </button>

@@ -1,32 +1,32 @@
 export const tokens = {
   colors: {
     primary: {
-      DEFAULT: '#1E3A8A', // Deep Academic Navy
-      hover: '#172554',
+      DEFAULT: '#0F2942', // Prussian Academic Ink
+      hover: '#163A5C',
       light: '#EFF6FF',
       subtle: '#DBEAFE',
       ring: '#93C5FD'
     },
     accent: {
-      DEFAULT: '#2563EB', // Sapphire Blue for active interactive CTA
-      hover: '#1D4ED8',
+      DEFAULT: '#1D4ED8', // Institutional Cobalt
+      hover: '#1E40AF',
       light: '#EFF6FF'
     },
     surface: {
-      canvas: '#F8FAFC',
-      card: '#FFFFFF',
-      panel: '#F1F5F9',
-      hover: '#F8FAFC',
-      border: '#E2E8F0',
-      borderSubtle: '#F1F5F9'
+      canvas: '#F7F6F1', // Warm Uncoated Archival Paper
+      card: '#FDFCF9',
+      panel: '#EFECE4',
+      hover: '#F2EFE7',
+      border: '#DEDAD0',
+      borderSubtle: '#EBE8DF'
     },
     darkSurface: {
-      canvas: '#0B0F19',
-      card: '#111827',
-      panel: '#1F2937',
-      hover: '#1E293B',
-      border: '#1F2937',
-      borderSubtle: '#111827'
+      canvas: '#0D1117', // Ink Graphite
+      card: '#131820',
+      panel: '#1A202B',
+      hover: '#1F2633',
+      border: '#252D3D',
+      borderSubtle: '#181F2B'
     },
     text: {
       primary: '#0F172A',
@@ -40,25 +40,25 @@ export const tokens = {
         bg: '#ECFDF5',
         border: '#A7F3D0',
         text: '#065F46',
-        solid: '#059669'
+        solid: '#047857'
       },
       warning: {
         bg: '#FFFBEB',
         border: '#FDE68A',
         text: '#92400E',
-        solid: '#D97706'
+        solid: '#B45309'
       },
       danger: {
         bg: '#FEF2F2',
         border: '#FECACA',
         text: '#991B1B',
-        solid: '#DC2626'
+        solid: '#B91C1C'
       },
       info: {
         bg: '#F0F9FF',
         border: '#BAE6FD',
         text: '#075985',
-        solid: '#0284C7'
+        solid: '#0369A1'
       }
     }
   },
@@ -68,8 +68,8 @@ export const tokens = {
   },
   radius: {
     sm: '4px',
-    md: '8px',
-    lg: '12px',
+    md: '6px',
+    lg: '8px',
     full: '9999px'
   }
 } as const

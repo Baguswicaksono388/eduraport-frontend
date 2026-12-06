@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T03:46:42Z",
+  "title": "Design System: EduRaport Web",
+  "extensions": {
+    "colorMeta": {
+      "prussian-ink": {
+        "role": "primary",
+        "displayName": "Prussian Ink",
+        "canonical": "#0F2942",
+        "tonalRamp": ["#06111C", "#0B1D2F", "#0F2942", "#163A5C", "#24527A", "#4A789E", "#8FB2CE", "#E5EEF5"]
+      },
+      "cobalt-accent": {
+        "role": "primary",
+        "displayName": "Institutional Cobalt",
+        "canonical": "#1D4ED8",
+        "tonalRamp": ["#0F2466", "#163699", "#1D4ED8", "#3B82F6", "#60A5FA", "#93C5FD", "#BFDBFE", "#EFF6FF"]
+      },
+      "archival-paper": {
+        "role": "neutral",
+        "displayName": "Archival Paper",
+        "canonical": "#F7F6F1",
+        "tonalRamp": ["#3B3932", "#59564C", "#7A766B", "#9E998D", "#C2BDB0", "#DEDAD0", "#EFECE4", "#F7F6F1"]
+      },
+      "vellum-card": {
+        "role": "neutral",
+        "displayName": "Vellum Card",
+        "canonical": "#FDFCF9",
+        "tonalRamp": ["#3D3B36", "#5E5B53", "#827E74", "#A6A297", "#C9C5BA", "#EBE8DF", "#F7F5EE", "#FDFCF9"]
+      },
+      "ink-graphite": {
+        "role": "neutral",
+        "displayName": "Ink Graphite",
+        "canonical": "#0D1117",
+        "tonalRamp": ["#0D1117", "#131820", "#1A202B", "#252D3D", "#364154", "#55647D", "#8B9AB0", "#E2E8F0"]
+      },
+      "ink-text": {
+        "role": "neutral",
+        "displayName": "Ink Text",
+        "canonical": "#0F172A",
+        "tonalRamp": ["#0F172A", "#1E293B", "#334155", "#475569", "#64748B", "#94A3B8", "#CBD5E1", "#F1F5F9"]
+      },
+      "emerald-stamp": {
+        "role": "secondary",
+        "displayName": "Emerald Stamp",
+        "canonical": "#047857",
+        "tonalRamp": ["#022C22", "#064E3B", "#065F46", "#047857", "#10B981", "#34D399", "#A7F3D0", "#ECFDF5"]
+      },
+      "amber-stamp": {
+        "role": "secondary",
+        "displayName": "Amber Stamp",
+        "canonical": "#B45309",
+        "tonalRamp": ["#451A03", "#78350F", "#92400E", "#B45309", "#D97706", "#F59E0B", "#FDE68A", "#FFFBEB"]
+      },
+      "crimson-stamp": {
+        "role": "tertiary",
+        "displayName": "Crimson Stamp",
+        "canonical": "#B91C1C",
+        "tonalRamp": ["#450A0A", "#7F1D1D", "#991B1B", "#B91C1C", "#DC2626", "#EF4444", "#FECACA", "#FEF2F2"]
+      },
+      "cerulean-stamp": {
+        "role": "tertiary",
+        "displayName": "Cerulean Stamp",
+        "canonical": "#0369A1",
+        "tonalRamp": ["#082F49", "#0C4A6E", "#075985", "#0369A1", "#0284C7", "#38BDF8", "#BAE6FD", "#F0F9FF"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display (Bitter)", "purpose": "Public hero headlines on landing, niche, and comparison pages." },
+      "headline": { "displayName": "Headline (Bitter)", "purpose": "Authenticated portal page headers and section headings." },
+      "title": { "displayName": "Title (Bitter)", "purpose": "Card, modal, drawer, and ledger directory titles." },
+      "body": { "displayName": "Body (Public Sans)", "purpose": "Operational prose, table rows, and form control text." },
+      "label": { "displayName": "Label (Public Sans)", "purpose": "11px uppercase form field labels and KPI strip headers." },
+      "mono": { "displayName": "Mono (JetBrains Mono)", "purpose": "Tabular KPI numerals, currency amounts, NIS/codes, and official stamps." }
+    },
+    "shadows": [
+      { "name": "card-rest", "value": "0 1px 2px rgba(15, 23, 42, 0.04)", "purpose": "Subtle light-mode surface separation on BaseCard (omitted in dark mode)." },
+      { "name": "button-primary", "value": "0 1px 2px rgba(15, 41, 66, 0.16)", "purpose": "Crisp tactile definition under solid Prussian primary buttons." },
+      { "name": "button-semantic", "value": "0 1px 2px rgba(185, 28, 28, 0.18)", "purpose": "Subtle tactile lift for danger and success action buttons." },
+      { "name": "bottom-nav", "value": "0 -2px 8px rgba(15, 23, 42, 0.04)", "purpose": "Upward separation for the fixed mobile AppBottomNav bar." },
+      { "name": "showcase-window", "value": "0 20px 44px rgba(15, 23, 42, 0.12)", "purpose": "Marketing hero executive window preview elevation on landing page." }
+    ],
+    "motion": [
+      { "name": "transition-standard", "value": "150ms cubic-bezier(0, 0, 0.2, 1)", "purpose": "Default color, border, and hover transition across buttons, cards, inputs, and links." },
+      { "name": "overlay-enter", "value": "200ms cubic-bezier(0, 0, 0.2, 1)", "purpose": "Backdrop and panel entrance for BaseModal and BaseDrawer." },
+      { "name": "sheet-enter", "value": "250ms cubic-bezier(0, 0, 0.2, 1)", "purpose": "Slide-up mobile entrance for AppBottomSheet." },
+      { "name": "press-feedback", "value": "scale(0.99)", "purpose": "Subtle tactile active press feedback on BaseButton." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "480px" },
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main Prussian Ink CTA and form submission button with 44px ergonomic height.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Simpan Nilai Rapor</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: none; border-radius: var(--r, 6px); background: var(--color-primary, #0F2942); color: #FFFFFF; font-family: 'Public Sans', system-ui, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: -0.015em; box-shadow: 0 1px 2px rgba(15, 41, 66, 0.16); cursor: pointer; transition: background-color 150ms ease-out, transform 150ms ease-out; } .ds-btn-primary:hover { background: var(--color-primary-hover, #163A5C); } .ds-btn-primary:active { transform: scale(0.99); } .ds-btn-primary:focus-visible { outline: 2px solid rgba(29, 78, 216, 0.4); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary & Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Vellum-surfaced bordered button for secondary and cancel actions.",
+      "html": "<button type=\"button\" class=\"ds-btn-outline\">Konfigurasi Alarm</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 1px solid #D6D2C7; border-radius: var(--r, 6px); background: var(--panel, #FDFCF9); color: var(--text, #0F172A); font-family: 'Public Sans', system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease-out; } .ds-btn-outline:hover { background: #F2EFE7; } .ds-btn-outline:active { transform: scale(0.99); } .ds-btn-outline:focus-visible { outline: 2px solid rgba(29, 78, 216, 0.4); outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Crimson semantic action button for destructive confirmations.",
+      "html": "<button type=\"button\" class=\"ds-btn-danger\">Hapus Data Siswa</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: none; border-radius: var(--r, 6px); background: var(--red, #B91C1C); color: #FFFFFF; font-family: 'Public Sans', system-ui, sans-serif; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(185, 28, 28, 0.18); cursor: pointer; transition: background-color 150ms ease-out; } .ds-btn-danger:hover { background: #991B1B; } .ds-btn-danger:active { transform: scale(0.99); } .ds-btn-danger:focus-visible { outline: 2px solid rgba(29, 78, 216, 0.4); outline-offset: 2px; }"
+    },
+    {
+      "name": "Archival Input Field",
+      "kind": "input",
+      "refersTo": "input-default",
+      "description": "Uppercase-labeled form field with 44px touch height and Cobalt focus ring.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-nisn\">NOMOR INDUK SISWA (NISN)</label><input id=\"ds-nisn\" class=\"ds-input\" type=\"text\" placeholder=\"0091827364\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; width: 100%; } .ds-label { font-family: 'Public Sans', system-ui, sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted, #475569); padding: 0 2px; } .ds-input { width: 100%; min-height: 44px; padding: 8px 14px; background: var(--panel, #FDFCF9); color: var(--text, #0F172A); border: 1px solid #D6D2C7; border-radius: var(--r, 6px); font-family: 'Public Sans', system-ui, sans-serif; font-size: 14px; font-weight: 500; outline: none; transition: border-color 150ms ease-out, box-shadow 150ms ease-out; } .ds-input::placeholder { color: #94A3B8; } .ds-input:focus { border-color: var(--color-primary, #0F2942); box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.2); }"
+    },
+    {
+      "name": "Semantic Status Badge",
+      "kind": "chip",
+      "refersTo": "badge-success",
+      "description": "4px-radius status stamp with leading indicator dot for academic and financial states.",
+      "html": "<div style=\"display:flex;gap:8px;flex-wrap:wrap;\"><span class=\"ds-badge ds-badge-success\"><span class=\"ds-badge-dot\"></span>Finalisasi Lunas</span><span class=\"ds-badge ds-badge-warning\"><span class=\"ds-badge-dot\"></span>Perlu Perhatian</span><span class=\"ds-badge ds-badge-danger\"><span class=\"ds-badge-dot\"></span>SPP Lock Aktif</span></div>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 4px; font-family: 'Public Sans', system-ui, sans-serif; font-size: 12px; font-weight: 600; border: 1px solid transparent; } .ds-badge-dot { width: 6px; height: 6px; border-radius: 9999px; flex-shrink: 0; } .ds-badge-success { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; } .ds-badge-success .ds-badge-dot { background: #047857; } .ds-badge-warning { background: #FFFBEB; color: #92400E; border-color: #FDE68A; } .ds-badge-warning .ds-badge-dot { background: #B45309; } .ds-badge-danger { background: #FEF2F2; color: #991B1B; border-color: #FECACA; } .ds-badge-danger .ds-badge-dot { background: #B91C1C; }"
+    },
+    {
+      "name": "Archival Ledger Card",
+      "kind": "card",
+      "refersTo": "card-default",
+      "description": "1px hairline vellum container with tinted header band and tabular mono figures.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-header\"><span>Rekapitulasi Kelas VII-A</span><span class=\"ds-card-meta\">SEMESTER GENAP</span></div><div class=\"ds-card-body\"><div class=\"ds-card-kpi\">94.2%</div><p class=\"ds-card-desc\">Kesiapan finalisasi nilai E-Raport Kurikulum Merdeka.</p></div></div>",
+      "css": ".ds-card { background: var(--panel, #FDFCF9); border: 1px solid var(--line, #DEDAD0); border-radius: 8px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); overflow: hidden; } .ds-card-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; background: rgba(247, 245, 238, 0.7); border-bottom: 1px solid #EBE8DF; font-family: 'Bitter', Georgia, serif; font-size: 15px; font-weight: 700; color: var(--color-primary, #0F2942); } .ds-card-meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #64748B; letter-spacing: 0.05em; } .ds-card-body { padding: 20px 24px; } .ds-card-kpi { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; font-size: 28px; font-weight: 700; color: var(--color-primary, #0F2942); line-height: 1.1; } .ds-card-desc { margin-top: 6px; font-family: 'Public Sans', system-ui, sans-serif; font-size: 13px; color: var(--muted, #475569); line-height: 1.5; }"
+    },
+    {
+      "name": "Prussian Sidebar Navigation Item",
+      "kind": "nav",
+      "description": "Dark Prussian institutional rail item with Cobalt active fill and role tag.",
+      "html": "<nav class=\"ds-rail\"><div class=\"ds-rail-brand\"><div class=\"ds-seal\">ER</div><div><div class=\"ds-brand-name\">EduRaport</div><div class=\"ds-brand-sub\">PORTAL E-RAPORT</div></div></div><a href=\"#\" class=\"ds-nav-item ds-nav-active\"><div class=\"ds-nav-row\"><span class=\"ds-nav-left\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/></svg>Dashboard</span><span class=\"ds-nav-badge\">UMUM</span></div><span class=\"ds-nav-subtitle\">Ringkasan operasional & statistik</span></a><a href=\"#\" class=\"ds-nav-item\"><div class=\"ds-nav-row\"><span class=\"ds-nav-left\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20\"/></svg>Input Nilai Mapel</span><span class=\"ds-nav-badge\">MAPEL</span></div><span class=\"ds-nav-subtitle\">Nilai formatif, sumatif & PTS/PAS</span></a></nav>",
+      "css": ".ds-rail { width: 288px; background: var(--color-primary, #0F2942); color: #E2E8F0; padding: 20px; border-right: 1px solid #1E3A5F; display: flex; flex-direction: column; gap: 6px; font-family: 'Public Sans', system-ui, sans-serif; } .ds-rail-brand { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; margin-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); } .ds-seal { width: 40px; height: 40px; border-radius: 6px; background: #F7F6F1; color: #0F2942; font-family: 'Bitter', Georgia, serif; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; } .ds-brand-name { font-family: 'Bitter', Georgia, serif; font-size: 16px; font-weight: 700; color: #FFFFFF; line-height: 1.2; } .ds-brand-sub { font-size: 9px; font-weight: 700; letter-spacing: 0.08em; color: #FCD34D; margin-top: 2px; } .ds-nav-item { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 6px; text-decoration: none; color: rgba(219, 234, 254, 0.85); transition: background-color 150ms ease-out, color 150ms ease-out; } .ds-nav-item:hover { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; } .ds-nav-active { background: var(--color-accent, #1D4ED8); color: #FFFFFF; } .ds-nav-active:hover { background: var(--color-accent, #1D4ED8); } .ds-nav-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; } .ds-nav-left { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; } .ds-nav-badge { font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.12); color: #FFFFFF; letter-spacing: 0.05em; } .ds-nav-subtitle { font-size: 10px; padding-left: 25px; color: rgba(191, 219, 254, 0.7); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Prospektus & Buku Induk Akademik",
+    "overview": "EduRaport Web treats school administration, grading, attendance, and foundation finance like an authoritative Indonesian academic ledger rather than a decorative SaaS dashboard. Uncoated archival paper surfaces, crisp 1px warm-stone hairlines, and deep Prussian ink binding create calm legibility across both dense desktop ledgers and field-ready mobile PWA screens.\n\nThe system operates identically across authenticated ERP workspaces, parent portals, and public prospectus pages (`/landing`, `/solusi/*`, `/vs/*`) in both light and dark modes. Rather than relying on ambient gradients, neon glows, or floating card stacks, hierarchy is established through serif institutional headings, tabular monospaced figures, and disciplined semantic stamps reserved strictly for real operational states.",
+    "keyCharacteristics": [
+      "Warm uncoated archival paper canvas paired with deep Prussian ink structural binding in light mode, inverting cleanly to ink graphite and slate panels in dark mode.",
+      "Editorial serif display (`Bitter`) paired with utilitarian UI sans (`Public Sans`) and tabular monospaced numerals (`JetBrains Mono`).",
+      "Hairline 1px ledger grids and divided strips replacing heavy drop shadows and multi-layer elevation.",
+      "Strict 44px minimum touch ergonomics on primary interactive controls and mobile PWA navigation."
+    ],
+    "rules": [
+      {
+        "name": "The Prussian Authority Rule",
+        "body": "Structural anchors (navigation rail, seal, table headers, primary light-mode CTAs) belong to Prussian Ink (`#0F2942`), while Institutional Cobalt (`#1D4ED8`) is reserved strictly for active navigation states, focus indicators, links, and dark-mode primary buttons.",
+        "section": "colors"
+      },
+      {
+        "name": "The Semantic Discipline Rule",
+        "body": "Emerald, Amber, Crimson, and Cerulean appear only to communicate genuine academic, attendance, or financial status—never as decorative card stripes or background washes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Ledger Rule",
+        "body": "All numeric KPIs, currency amounts (`Rp`), percentages, dates, and code identifiers (`LVL-01`, `01`, academic year stamps) must render in `JetBrains Mono` with `tabular-nums` so vertical columns align cleanly.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Ledger Rule",
+        "body": "Group related summary metrics and directory cells inside a single bordered container divided by `1px` hairline rules rather than scattering disconnected floating cards across the canvas.",
+        "section": "layout"
+      },
+      {
+        "name": "The Dual-Device Touch Rule",
+        "body": "Dense tables and multi-column strips collapse cleanly to single-column vertical lists below `768px`, while primary interactive controls and mobile bottom navigation maintain a minimum `44px` hit area.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Standard workspace panels and ledger cards sit flush inside `1px` `#DEDAD0` (`#252D3D` dark) hairlines; shadows are omitted in dark mode and reserved for active overlays and solid action buttons.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use Archival Paper (`#F7F6F1`) and Vellum Card (`#FDFCF9`) surfaces with `1px` `#DEDAD0` hairlines (`#0D1117` / `#131820` / `#252D3D` in dark mode) for all workspace containers.",
+      "Do enforce `JetBrains Mono` with `tabular-nums` on every KPI value, currency column, percentage, and reference stamp.",
+      "Do preserve `min-h-[44px]` (`44px`) touch targets on primary buttons, form inputs, bottom navigation items, and mobile sheet close controls.",
+      "Do pair `Bitter` bold serif headings with `Public Sans` UI copy and `11px` uppercase field labels.",
+      "Do reserve Emerald (`#047857`), Amber (`#B45309`), Crimson (`#B91C1C`), and Cerulean (`#0369A1`) strictly for semantic statuses, alerts, and official seals."
+    ],
+    "donts": [
+      "Don't introduce gradient text, neon glows, or decorative top/side accent stripes on standard cards.",
+      "Don't stack heavy ambient drop shadows onto resting workspace cards when a `1px` hairline border and tonal surface step already establish separation.",
+      "Don't use pill-shaped (`9999px`) action buttons; reserve `rounded-full` for status dots, progress tracks, and notification counters.",
+      "Don't place cool Tailwind gray/zinc borders (`slate-100`, `zinc-800`) inside archival paper or ink graphite containers."
+    ]
+  }
+}

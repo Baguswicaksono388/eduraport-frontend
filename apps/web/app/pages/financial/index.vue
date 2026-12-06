@@ -50,6 +50,10 @@ definePageMeta({
 })
 
 const { isSchoolLocked, selectedFoundationId, selectedSchoolId, foundations, schools, initContext, onFoundationChange } = useSchoolContext()
+const reportSubTabClass = (isActive: boolean) =>
+  isActive
+    ? 'bg-[#0F2942] text-white dark:bg-[#1D4ED8]'
+    : 'text-[#475569] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white'
 const { academicYears, fetchAcademicYears } = useAcademicYear()
 const { classes, fetchClasses } = useClass()
 const { 
@@ -1476,29 +1480,29 @@ const exportReport = (format: 'pdf' | 'xlsx') => {
             <div class="flex gap-1.5 flex-wrap">
               <button 
                 @click="activeReportSubTab = 'balance-sheet'" 
-                class="px-4 py-2 text-xs font-bold rounded-lg transition-all"
-                :class="activeReportSubTab === 'balance-sheet' ? 'bg-blue-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200'"
+                class="px-4 py-2 text-xs font-bold rounded-md transition-colors"
+                :class="reportSubTabClass(activeReportSubTab === 'balance-sheet')"
               >
                 Neraca (Balance Sheet)
               </button>
               <button 
                 @click="activeReportSubTab = 'income-statement'" 
-                class="px-4 py-2 text-xs font-bold rounded-lg transition-all"
-                :class="activeReportSubTab === 'income-statement' ? 'bg-blue-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200'"
+                class="px-4 py-2 text-xs font-bold rounded-md transition-colors"
+                :class="reportSubTabClass(activeReportSubTab === 'income-statement')"
               >
                 Laba / Rugi
               </button>
               <button 
                 @click="activeReportSubTab = 'bos'" 
-                class="px-4 py-2 text-xs font-bold rounded-lg transition-all"
-                :class="activeReportSubTab === 'bos' ? 'bg-blue-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200'"
+                class="px-4 py-2 text-xs font-bold rounded-md transition-colors"
+                :class="reportSubTabClass(activeReportSubTab === 'bos')"
               >
                 Laporan BOS (K7a)
               </button>
               <button 
                 @click="activeReportSubTab = 'foundation'" 
-                class="px-4 py-2 text-xs font-bold rounded-lg transition-all"
-                :class="activeReportSubTab === 'foundation' ? 'bg-blue-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200'"
+                class="px-4 py-2 text-xs font-bold rounded-md transition-colors"
+                :class="reportSubTabClass(activeReportSubTab === 'foundation')"
               >
                 Laporan Yayasan
               </button>

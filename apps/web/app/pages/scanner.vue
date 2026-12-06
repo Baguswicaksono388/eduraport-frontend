@@ -78,7 +78,7 @@
     <!-- Top Navigation Bar -->
     <nav class="bg-slate-900 border-b border-slate-800 flex items-center justify-between px-4 py-2">
       <div class="flex items-center gap-2">
-        <span class="px-3 py-1 font-bold text-xs sm:text-sm text-blue-400 border-b-2 border-blue-400 bg-blue-600/10 rounded-t-lg flex items-center gap-2">
+        <span class="px-3 py-1 font-bold text-xs sm:text-sm text-blue-300 border-b-2 border-blue-400 bg-blue-600/10 flex items-center gap-2">
           <span>📷 Kamera QR</span>
           <span class="text-slate-600">/</span>
           <span class="flex items-center gap-1.5 text-emerald-400 font-semibold text-[11px] sm:text-xs">
@@ -107,8 +107,8 @@
           type="button"
           data-testid="kiosk-mode-school"
           @click="activityMode = 'school'"
-          class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all border"
-          :class="activityMode === 'school' ? 'bg-blue-900 text-white border-blue-600 shadow-sm' : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'"
+          class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors border"
+          :class="kioskModeBtnClass('school')"
         >
           🏫 Sekolah
         </button>
@@ -116,8 +116,8 @@
           type="button"
           data-testid="kiosk-mode-shalat"
           @click="activityMode = 'shalat'"
-          class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all border"
-          :class="activityMode === 'shalat' ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm' : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'"
+          class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors border"
+          :class="kioskModeBtnClass('shalat')"
         >
           🕌 Shalat
         </button>
@@ -125,8 +125,8 @@
           type="button"
           data-testid="kiosk-mode-ekstra"
           @click="activityMode = 'extracurricular'"
-          class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all border"
-          :class="activityMode === 'extracurricular' ? 'bg-sky-600 text-white border-sky-500 shadow-sm' : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'"
+          class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors border"
+          :class="kioskModeBtnClass('extracurricular')"
         >
           ⚽ Ekstra
         </button>
@@ -169,13 +169,13 @@
         </template>
 
         <!-- Direction Toggle (Sekolah & Ekstra) -->
-        <div v-if="activityMode !== 'shalat'" class="flex items-center bg-slate-800 border border-slate-700 rounded-xl p-0.5 text-xs font-bold">
+        <div v-if="activityMode !== 'shalat'" class="flex items-center bg-slate-800 border border-slate-700 rounded-lg p-0.5 text-xs font-bold">
           <button
             type="button"
             data-testid="kiosk-dir-in"
             @click="scanDirection = 'in'"
-            class="px-2.5 py-1 rounded-lg transition-all"
-            :class="scanDirection === 'in' ? 'bg-emerald-600 text-white shadow' : 'text-slate-400 hover:text-white'"
+            class="px-2.5 py-1 rounded-md transition-colors"
+            :class="kioskDirBtnClass('in')"
           >
             {{ activityMode === 'school' ? '☀️ Berangkat' : '➡️ Berangkat Ekstra' }}
           </button>
@@ -183,8 +183,8 @@
             type="button"
             data-testid="kiosk-dir-out"
             @click="scanDirection = 'out'"
-            class="px-2.5 py-1 rounded-lg transition-all"
-            :class="scanDirection === 'out' ? 'bg-amber-600 text-white shadow' : 'text-slate-400 hover:text-white'"
+            class="px-2.5 py-1 rounded-md transition-colors"
+            :class="kioskDirBtnClass('out')"
           >
             {{ activityMode === 'school' ? '🏠 Pulang' : '⬅️ Pulang Ekstra' }}
           </button>
@@ -515,6 +515,20 @@ const { selectedSchoolId: currentSchoolId, initContext, isSchoolLocked, schools 
 // Scanner State
 const scanning = ref(false)
 const currentTab = ref('scan')
+const kioskModeBtnClass = (mode) => {
+  if (activityMode.value === mode) {
+    if (mode === 'shalat') return 'bg-emerald-700 text-white border-emerald-500'
+    if (mode === 'extracurricular') return 'bg-sky-700 text-white border-sky-500'
+    return 'bg-[#1D4ED8] text-white border-blue-400'
+  }
+  return 'bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700'
+}
+const kioskDirBtnClass = (dir) => {
+  if (scanDirection.value === dir) {
+    return dir === 'in' ? 'bg-emerald-700 text-white' : 'bg-amber-700 text-white'
+  }
+  return 'text-slate-300 hover:text-white'
+}
 const cameraConstraints = ref({ facingMode: 'environment' })
 const cameraError = ref(null)
 const lastResult = ref(null)

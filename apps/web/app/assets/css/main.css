@@ -4,39 +4,42 @@
 
 @layer base {
   :root {
-    /* Swiss Modernism 2.0 / Academic SaaS Tokens */
-    --color-primary: #1E3A8A;
-    --color-primary-hover: #172554;
-    --color-accent: #2563EB;
-    
-    --bg: #F8FAFC;
-    --panel: #FFFFFF;
-    --panel2: #F1F5F9;
-    --line: #E2E8F0;
+    /* Prospektus & Buku Induk Akademik Tokens */
+    --color-primary: #0F2942;
+    --color-primary-hover: #163A5C;
+    --color-accent: #1D4ED8;
+
+    --bg: #F7F6F1;
+    --panel: #FDFCF9;
+    --panel2: #EFECE4;
+    --line: #DEDAD0;
     --text: #0F172A;
     --muted: #475569;
-    --muted2: #94A3B8;
+    --muted2: #64748B;
 
-    --blue: #2563EB;
-    --green: #059669;
-    --green-soft: rgba(5, 150, 105, 0.1);
-    --amber: #D97706;
-    --amber-soft: rgba(217, 119, 6, 0.1);
-    --red: #DC2626;
-    --red-soft: rgba(220, 38, 38, 0.1);
-    --r: 8px;
+    --blue: #1D4ED8;
+    --green: #047857;
+    --green-soft: rgba(4, 120, 87, 0.1);
+    --amber: #B45309;
+    --amber-soft: rgba(180, 83, 9, 0.1);
+    --red: #B91C1C;
+    --red-soft: rgba(185, 28, 28, 0.1);
+    --r: 6px;
+
+    color-scheme: light;
+    caret-color: #1D4ED8;
   }
-  
+
   .dark {
     --color-primary: #3B82F6;
     --color-primary-hover: #60A5FA;
     --color-accent: #60A5FA;
 
-    --bg: #0B0F19;
-    --panel: #111827;
-    --panel2: #1F2937;
-    --line: #1F2937;
-    --text: #F8FAFC;
+    --bg: #0D1117;
+    --panel: #131820;
+    --panel2: #1A202B;
+    --line: #252D3D;
+    --text: #F1F5F9;
     --muted: #94A3B8;
     --muted2: #64748B;
 
@@ -47,14 +50,56 @@
     --amber-soft: rgba(245, 158, 11, 0.15);
     --red: #EF4444;
     --red-soft: rgba(239, 68, 68, 0.15);
-    --r: 8px;
+    --r: 6px;
+
+    color-scheme: dark;
+    caret-color: #60A5FA;
+  }
+
+  ::selection {
+    background-color: rgba(29, 78, 216, 0.16);
+    color: #0F2942;
+  }
+
+  .dark ::selection {
+    background-color: rgba(96, 165, 250, 0.28);
+    color: #F8FAFC;
   }
 
   body {
-    @apply antialiased font-sans transition-colors duration-200;
+    @apply antialiased font-sans transition-colors duration-150;
     background-color: var(--bg);
     color: var(--text);
     -webkit-tap-highlight-color: transparent;
+  }
+
+  a, button {
+    text-underline-offset: 3px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Custom subtle archival scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(100, 116, 139, 0.28);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(100, 116, 139, 0.45);
   }
 }
 
@@ -69,6 +114,9 @@
   .touch-target {
     min-height: 44px;
     min-width: 44px;
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
   .scrollbar-hide::-webkit-scrollbar {
     display: none;

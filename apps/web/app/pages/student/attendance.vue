@@ -51,6 +51,18 @@ const saving = ref(false)
 
 // Tabs & UF-3 Pending State
 const currentViewTab = ref<'regular' | 'pending' | 'ekstra'>('regular')
+const attendanceViewTabClass = (tab: 'regular' | 'pending' | 'ekstra') => {
+  if (currentViewTab.value === tab) {
+    if (tab === 'pending') return 'bg-[#B45309] text-white'
+    if (tab === 'ekstra') return 'bg-[#0369A1] text-white'
+    return 'bg-[#0F2942] text-white dark:bg-[#1D4ED8]'
+  }
+  return 'bg-[#FDFCF9] dark:bg-[#131820] text-[#475569] dark:text-slate-300 hover:bg-[#EFECE4] dark:hover:bg-[#1A202B] border border-[#DEDAD0] dark:border-[#252D3D]'
+}
+const ekstraStatusPillClass = (isActive: boolean) =>
+  isActive
+    ? 'bg-[#0369A1] border-[#0369A1] text-white'
+    : 'bg-[#FDFCF9] dark:bg-[#131820] border-[#DEDAD0] dark:border-[#252D3D] text-[#475569] dark:text-slate-300'
 const pendingStudents = ref<any[]>([])
 const loadingPending = ref(false)
 const pendingConfirmMap = ref<Record<string, { status: string; note: string }>>({})
@@ -642,25 +654,25 @@ const handleSave = async () => {
     </div>
 
     <!-- View Mode Tabs (Regular Grid vs UF-3 Pending Homeroom Confirmation) -->
-    <div class="flex items-center gap-2 border-b border-slate-200 dark:border-zinc-800 pb-3">
+    <div class="flex items-center gap-2 border-b border-[#DEDAD0] dark:border-[#252D3D] pb-3">
       <button 
         @click="currentViewTab = 'regular'" 
-        class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2"
-        :class="currentViewTab === 'regular' ? 'bg-blue-900 text-white shadow-sm' : 'bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-400 hover:bg-slate-50 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800'"
+        class="px-4 py-2 rounded-md text-xs font-bold transition-colors flex items-center gap-2"
+        :class="attendanceViewTabClass('regular')"
       >
         <span>📋 Rekap Presensi Kelas</span>
-        <span class="px-2 py-0.5 rounded-full text-[10px] font-black" :class="currentViewTab === 'regular' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300'">
+        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold" :class="currentViewTab === 'regular' ? 'bg-white/20 text-white' : 'bg-[#EFECE4] dark:bg-[#1A202B] text-[#475569] dark:text-slate-300'">
           {{ classStudents.length }}
         </span>
       </button>
 
       <button 
         @click="currentViewTab = 'pending'" 
-        class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2"
-        :class="currentViewTab === 'pending' ? 'bg-amber-600 text-white shadow-sm' : 'bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-400 hover:bg-slate-50 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800'"
+        class="px-4 py-2 rounded-md text-xs font-bold transition-colors flex items-center gap-2"
+        :class="attendanceViewTabClass('pending')"
       >
         <span>⚠️ Siswa Belum Hadir / Pagi (UF-3)</span>
-        <span v-if="pendingStudents.length > 0" class="px-2 py-0.5 rounded-full text-[10px] font-black" :class="currentViewTab === 'pending' ? 'bg-white/20 text-white' : 'bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400'">
+        <span v-if="pendingStudents.length > 0" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold" :class="currentViewTab === 'pending' ? 'bg-white/20 text-white' : 'bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300'">
           {{ pendingStudents.length }}
         </span>
       </button>
@@ -669,8 +681,8 @@ const handleSave = async () => {
         type="button"
         data-testid="tab-presensi-ekstra"
         @click="currentViewTab = 'ekstra'"
-        class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2"
-        :class="currentViewTab === 'ekstra' ? 'bg-sky-600 text-white shadow-sm' : 'bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-400 hover:bg-slate-50 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800'"
+        class="px-4 py-2 rounded-md text-xs font-bold transition-colors flex items-center gap-2"
+        :class="attendanceViewTabClass('ekstra')"
       >
         <span>⚽ Presensi Ekstra</span>
       </button>
@@ -1166,7 +1178,7 @@ const handleSave = async () => {
               type="button"
               @click="setEkstraStatus(m.student_id, st)"
               class="px-2.5 py-1 rounded text-[10px] font-bold capitalize border transition"
-              :class="ekstraAttendancesMap[m.student_id]?.status === st ? 'bg-sky-600 border-sky-600 text-white' : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 text-slate-500'"
+              :class="ekstraStatusPillClass(ekstraAttendancesMap[m.student_id]?.status === st)"
             >
               {{ st }}
             </button>

@@ -2341,22 +2341,22 @@ const handleSaveBulkIbadah = async () => {
               </span>
             </div>
             <div
-              class="absolute bottom-0 left-0 right-0 h-1"
-              :class="hasUnsavedChanges ? 'bg-gradient-to-r from-amber-500 to-orange-400' : 'bg-gradient-to-r from-indigo-500 to-purple-400'"
+              class="mt-2 h-1 rounded-full"
+              :class="hasUnsavedChanges ? 'bg-[#B45309]' : 'bg-[#047857]'"
             ></div>
           </div>
         </div>
 
         <!-- Section 2: Main Checklist Card & Interactive Controls -->
-        <BaseCard stripe class="border-t-4 border-t-indigo-600 space-y-4">
+        <BaseCard class="space-y-4">
           <!-- Action Toolbar Header -->
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-3 border-b border-slate-100 dark:border-zinc-800">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-3 border-b border-[#EBE8DF] dark:border-[#1F2736]">
             <div>
               <div class="flex items-center gap-2">
-                <span class="p-1.5 rounded-lg bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">
+                <span class="p-1.5 rounded-md bg-[#EFF6FF] dark:bg-blue-950/60 text-[#0F2942] dark:text-blue-400">
                   <Clock :size="18" />
                 </span>
-                <h3 class="font-black text-base text-slate-900 dark:text-zinc-100">
+                <h3 class="font-bold text-base text-[#0F2942] dark:text-slate-100">
                   Checklist Mutaaba'ah Sholat & Ibadah Massal
                 </h3>
               </div>

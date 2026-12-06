@@ -153,7 +153,7 @@ export const useReportRenderer = () => {
         // Use ref_id for narasi lookup if available
         const narRow = (it: any) => { 
           const key = it.ref_id || it.name;
-          return `<tr>${cols[0] && (cols[0].k || cols[0].key) === "no" ? '<td></td>' : ''}<td colspan="${cols.length - (cols[0] && (cols[0].k || cols[0].key) === "no" ? 1 : 0)}"><b style="font-family:'Plus Jakarta Sans';font-size:9.5px">Narasi&nbsp;|</b> ${esc(getNarrative(key))}</td></tr>`;
+          return `<tr>${cols[0] && (cols[0].k || cols[0].key) === "no" ? '<td></td>' : ''}<td colspan="${cols.length - (cols[0] && (cols[0].k || cols[0].key) === "no" ? 1 : 0)}"><b style="font-family:'Public Sans',sans-serif;font-size:9.5px">Narasi&nbsp;|</b> ${esc(getNarrative(key))}</td></tr>`;
         };
         
         return `<div class="pad"><table><tr>${cols.map((c: any) => `<th${(c.k || c.key) === "no" ? ' style="width:34px"' : (c.k || c.key) === "val" ? ' style="width:90px"' : ''}>${esc(c.label)}${(c.k || c.key) === "val" && !p.showNarasi ? ` (${esc(p.scale)})` : ``}</th>`).join("")}</tr>

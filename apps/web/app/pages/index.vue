@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { GraduationCap, School, Users, ArrowRight, Clock } from 'lucide-vue-next'
-import { BaseCard } from '@eduraport/ui'
+import { GraduationCap, School, Users, Layers, ArrowRight } from 'lucide-vue-next'
 import { useAuth } from '../composables/useAuth'
 import SoloDashboard from '../components/dashboard/variants/SoloDashboard.vue'
 import ParentDashboard from '../components/dashboard/variants/ParentDashboard.vue'
@@ -21,9 +20,24 @@ definePageMeta({
 
 const { user, isSoloTeacher } = useAuth()
 const { isAdmin } = useRbac()
-const { isSchoolLocked, selectedFoundationId, selectedSchoolId, foundations, schools, initContext, onFoundationChange } = useSchoolContext()
+const { foundations, schools, initContext } = useSchoolContext()
 const { totalStudents, fetchStudents } = useStudent()
-const { myChildren, fetchMyChildren } = useParent()
+const { fetchMyChildren } = useParent()
+
+const quickActions = computed(() => {
+  const items = [
+    { to: '/school', label: 'Kelola Unit Sekolah', desc: 'Konfigurasi jenjang sekolah, akreditasi, kurikulum aktif, dan yayasan pengampu.', adminOnly: true },
+    { to: '/academic-year', label: 'Tahun Ajaran', desc: 'Atur tahun ajaran aktif, batas tanggal pendaftaran, dan kelola histori periode akademik.', adminOnly: true },
+    { to: '/class', label: 'Data Kelas', desc: 'Konfigurasi rombel, wali kelas, serta pantau kapasitas dan detail murid per kelas.', adminOnly: true },
+    { to: '/student', label: 'Data Siswa', desc: 'Kelola profil murid, hubungkan wali murid, serta update berat/tinggi badan raport.', adminOnly: false },
+    { to: '/homeroom', label: 'Rapor Wali Kelas', desc: 'Input absensi kehadiran, nilai ekstrakurikuler, dan catatan rapor wali kelas per rombel.', adminOnly: false },
+    { to: '/teacher', label: 'Guru & Staf', desc: 'Atur profil guru pengajar, kepala sekolah, bendahara, dan staf administrasi sekolah.', adminOnly: false },
+    { to: '/subject', label: 'Mata Pelajaran', desc: 'Kelola daftar mata pelajaran intrakurikuler, kokurikuler (P5), dan ekskul sekolah.', adminOnly: false },
+    { to: '/schedule', label: 'Jadwal Pelajaran', desc: 'Konfigurasi jadwal mata pelajaran mingguan per kelas dengan deteksi bentrok.', adminOnly: false },
+    { to: '/extracurricular', label: 'Ekstrakurikuler', desc: 'Daftar kegiatan pengembangan diri murid, jadwal latihan, dan instruktur/pelatih.', adminOnly: false },
+  ]
+  return items.filter(i => !i.adminOnly || isAdmin.value)
+})
 
 onMounted(async () => {
   if (user.value?.role === 'parent') {
@@ -38,193 +52,98 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="space-y-8 animate-in fade-in duration-500">
+  <div class="space-y-8">
     <SoloDashboard v-if="isSoloTeacher" />
-    
+
     <template v-else>
-      <!-- Greet User -->
-      <div class="bg-slate-900 text-white rounded-xl p-6 md:p-10 border border-slate-800 shadow-sm relative overflow-hidden">
-      <div class="relative z-10 space-y-3">
-        <span v-if="user?.role === 'parent'" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-bold bg-white/10 text-amber-300 border border-white/10 uppercase tracking-widest">
-          Portal Orang Tua
+      <!-- Buku Induk Institutional Header -->
+      <section class="border-b-2 border-[#0F2942] dark:border-[#252D3D] pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <h2 class="font-serif text-2xl md:text-3xl font-bold tracking-tight text-[#0F2942] dark:text-slate-100 leading-tight">
+            Selamat Datang, {{ user?.full_name || 'Pengguna' }}
+          </h2>
+          <p v-if="user?.role === 'parent'" class="text-[#475569] dark:text-slate-400 text-sm max-w-2xl leading-relaxed">
+            Pantau perkembangan akademik, kehadiran, dan ekstrakurikuler putra/putri Anda dengan mudah melalui portal terintegrasi.
+          </p>
+          <p v-else class="text-[#475569] dark:text-slate-400 text-sm max-w-2xl leading-relaxed">
+            Kelola administrasi unit sekolah, konfigurasi data siswa, dan akses rekapitulasi nilai E-Raport melalui buku induk operasional.
+          </p>
+        </div>
+
+        <span class="self-start md:self-auto font-mono text-[11px] font-semibold uppercase tracking-wider px-3 py-1.5 rounded border border-[#D6D2C7] dark:border-[#2C3545] bg-[#FDFCF9] dark:bg-[#131820] text-[#0F2942] dark:text-blue-300 shrink-0">
+          {{ user?.role === 'parent' ? 'Portal Orang Tua' : 'Sistem Informasi Akademik' }}
         </span>
-        <span v-else class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-bold bg-white/10 text-amber-300 border border-white/10 uppercase tracking-widest">
-          Sistem Informasi Akademik
-        </span>
-        
-        <h2 class="text-2xl md:text-3xl font-bold tracking-tight leading-tight">
-          Selamat Datang, {{ user?.full_name || 'Pengguna' }}!
-        </h2>
-        
-        <p v-if="user?.role === 'parent'" class="text-slate-300 text-sm max-w-xl font-medium leading-relaxed">
-          Pantau perkembangan akademik, kehadiran, dan ekstrakurikuler putra/putri Anda dengan mudah melalui portal terintegrasi.
-        </p>
-        <p v-else class="text-slate-300 text-sm max-w-xl font-medium leading-relaxed">
-          Kelola administrasi unit sekolah, konfigurasi data siswa, dan akses rekapitulasi nilai E-Raport dengan mudah melalui portal terintegrasi.
-        </p>
-      </div>
-    </div>
+      </section>
 
-    <!-- Parent View -->
-    <div v-if="user?.role === 'parent'" class="space-y-6">
-      <ParentDashboard />
-    </div>
-
-    <!-- Admin View -->
-    <div v-else class="space-y-8 animate-in fade-in duration-500">
-      <!-- Stats Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <BaseCard stripe>
-          <div class="flex items-center justify-between">
-            <div>
-              <p class="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest">Yayasan Pengampu</p>
-              <h3 class="text-2xl font-bold mt-1 text-slate-900 dark:text-zinc-100">{{ foundations.length }}</h3>
-            </div>
-            <div class="w-10 h-10 bg-blue-50 dark:bg-blue-950/40 rounded-lg flex items-center justify-center text-blue-900 dark:text-blue-400">
-              <GraduationCap :size="20" />
-            </div>
-          </div>
-        </BaseCard>
-
-        <BaseCard stripe>
-          <div class="flex items-center justify-between">
-            <div>
-              <p class="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest">Unit Sekolah</p>
-              <h3 class="text-2xl font-bold mt-1 text-slate-900 dark:text-zinc-100">{{ schools.length }}</h3>
-            </div>
-            <div class="w-10 h-10 bg-blue-50 dark:bg-blue-950/40 rounded-lg flex items-center justify-center text-blue-900 dark:text-blue-400">
-              <School :size="20" />
-            </div>
-          </div>
-        </BaseCard>
-
-        <BaseCard stripe>
-          <div class="flex items-center justify-between">
-            <div>
-              <p class="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest">Total Siswa Terdaftar</p>
-              <h3 class="text-2xl font-bold mt-1 text-slate-900 dark:text-zinc-100">{{ totalStudents }}</h3>
-            </div>
-            <div class="w-10 h-10 bg-blue-50 dark:bg-blue-950/40 rounded-lg flex items-center justify-center text-blue-900 dark:text-blue-400">
-              <Users :size="20" />
-            </div>
-          </div>
-        </BaseCard>
+      <!-- Parent View -->
+      <div v-if="user?.role === 'parent'" class="space-y-6">
+        <ParentDashboard />
       </div>
 
-      <!-- Quick Actions -->
-      <div class="space-y-4">
-        <h3 class="text-base font-bold tracking-tight text-slate-900 dark:text-zinc-100">Akses Cepat Portal</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <NuxtLink v-if="isAdmin" to="/school" class="group block">
-            <BaseCard class="hover:border-blue-600/60 dark:hover:border-blue-500/50 hover:shadow-sm transition-all duration-200">
-              <div class="flex items-center justify-between h-full">
-                <div class="pr-4">
-                  <h4 class="font-bold text-slate-900 dark:text-zinc-100 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors">Kelola Unit Sekolah</h4>
-                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1.5 leading-relaxed">Konfigurasi jenjang sekolah, akreditasi, kurikulum aktif, dan yayasan pengampu.</p>
-                </div>
-                <ArrowRight class="text-slate-300 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-all group-hover:translate-x-1 flex-shrink-0" :size="18" />
-              </div>
-            </BaseCard>
-          </NuxtLink>
+      <!-- Admin / Staff Ledger View -->
+      <div v-else class="space-y-8">
+        <!-- Ledger Summary Strip (4-column hairline book-of-record strip) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#DEDAD0] dark:border-[#252D3D] bg-[#FDFCF9] dark:bg-[#131820] rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-[#DEDAD0] dark:divide-[#252D3D]">
+          <div class="p-5 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-[11px] font-bold text-[#475569] dark:text-slate-400 uppercase tracking-wider">Yayasan Pengampu</p>
+              <h3 class="font-mono tabular-nums text-2xl md:text-3xl font-bold mt-2 text-[#0F2942] dark:text-slate-100">{{ foundations.length }}</h3>
+            </div>
+            <GraduationCap class="text-[#0F2942]/40 dark:text-blue-400/50 shrink-0 mt-1" :size="20" />
+          </div>
 
-          <NuxtLink v-if="isAdmin" to="/academic-year" class="group block">
-            <BaseCard class="hover:border-blue-600/60 dark:hover:border-blue-500/50 hover:shadow-sm transition-all duration-200">
-              <div class="flex items-center justify-between h-full">
-                <div class="pr-4">
-                  <h4 class="font-bold text-slate-900 dark:text-zinc-100 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors">Tahun Ajaran</h4>
-                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1.5 leading-relaxed">Atur tahun ajaran aktif, batas tanggal pendaftaran, dan kelola histori periode akademik.</p>
-                </div>
-                <ArrowRight class="text-slate-300 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-all group-hover:translate-x-1 flex-shrink-0" :size="18" />
-              </div>
-            </BaseCard>
-          </NuxtLink>
+          <div class="p-5 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-[11px] font-bold text-[#475569] dark:text-slate-400 uppercase tracking-wider">Unit Sekolah</p>
+              <h3 class="font-mono tabular-nums text-2xl md:text-3xl font-bold mt-2 text-[#0F2942] dark:text-slate-100">{{ schools.length }}</h3>
+            </div>
+            <School class="text-[#0F2942]/40 dark:text-blue-400/50 shrink-0 mt-1" :size="20" />
+          </div>
 
-          <NuxtLink v-if="isAdmin" to="/class" class="group block">
-            <BaseCard class="hover:border-blue-600/60 dark:hover:border-blue-500/50 hover:shadow-sm transition-all duration-200">
-              <div class="flex items-center justify-between h-full">
-                <div class="pr-4">
-                  <h4 class="font-bold text-slate-900 dark:text-zinc-100 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors">Data Kelas</h4>
-                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1.5 leading-relaxed">Konfigurasi rombel, wali kelas, serta pantau kapasitas dan detail murid per kelas.</p>
-                </div>
-                <ArrowRight class="text-slate-300 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-all group-hover:translate-x-1 flex-shrink-0" :size="18" />
-              </div>
-            </BaseCard>
-          </NuxtLink>
+          <div class="p-5 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-[11px] font-bold text-[#475569] dark:text-slate-400 uppercase tracking-wider">Total Siswa Terdaftar</p>
+              <h3 class="font-mono tabular-nums text-2xl md:text-3xl font-bold mt-2 text-[#0F2942] dark:text-slate-100">{{ totalStudents }}</h3>
+            </div>
+            <Users class="text-[#0F2942]/40 dark:text-blue-400/50 shrink-0 mt-1" :size="20" />
+          </div>
 
-          <NuxtLink to="/student" class="group block">
-            <BaseCard class="hover:border-blue-600/60 dark:hover:border-blue-500/50 hover:shadow-sm transition-all duration-200">
-              <div class="flex items-center justify-between h-full">
-                <div class="pr-4">
-                  <h4 class="font-bold text-slate-900 dark:text-zinc-100 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors">Data Siswa</h4>
-                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1.5 leading-relaxed">Kelola profil murid, hubungkan wali murid, serta update berat/tinggi badan raport.</p>
-                </div>
-                <ArrowRight class="text-slate-300 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-all group-hover:translate-x-1 flex-shrink-0" :size="18" />
-              </div>
-            </BaseCard>
-          </NuxtLink>
+          <div class="p-5 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-[11px] font-bold text-[#475569] dark:text-slate-400 uppercase tracking-wider">Modul Portal Aktif</p>
+              <h3 class="font-mono tabular-nums text-2xl md:text-3xl font-bold mt-2 text-[#0F2942] dark:text-slate-100">{{ quickActions.length }}</h3>
+            </div>
+            <Layers class="text-[#0F2942]/40 dark:text-blue-400/50 shrink-0 mt-1" :size="20" />
+          </div>
+        </div>
 
-          <NuxtLink to="/homeroom" class="group block">
-            <BaseCard class="hover:border-blue-600/60 dark:hover:border-blue-500/50 hover:shadow-sm transition-all duration-200">
-              <div class="flex items-center justify-between h-full">
-                <div class="pr-4">
-                  <h4 class="font-bold text-slate-900 dark:text-zinc-100 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors">Rapor Wali Kelas</h4>
-                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1.5 leading-relaxed">Input absensi kehadiran, nilai ekstrakurikuler, dan catatan rapor wali kelas per rombel.</p>
-                </div>
-                <ArrowRight class="text-slate-300 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-all group-hover:translate-x-1 flex-shrink-0" :size="18" />
-              </div>
-            </BaseCard>
-          </NuxtLink>
+        <!-- Quick Actions Ledger Directory -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-[#DEDAD0] dark:border-[#252D3D] pb-2">
+            <h3 class="font-serif text-lg font-bold tracking-tight text-[#0F2942] dark:text-slate-100">Akses Cepat Portal</h3>
+            <span class="font-mono text-xs text-[#64748B] dark:text-slate-400">{{ quickActions.length }} modul</span>
+          </div>
 
-          <NuxtLink to="/teacher" class="group block">
-            <BaseCard class="hover:border-blue-600 dark:hover:border-blue-600/50 hover:shadow-lg transition-all duration-300">
-              <div class="flex items-center justify-between h-full">
-                <div class="pr-4">
-                  <h4 class="font-bold text-slate-900 dark:text-zinc-100 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors">Guru & Staf</h4>
-                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1.5 leading-relaxed">Atur profil guru pengajar, kepala sekolah, bendahara, dan staf administrasi sekolah.</p>
-                </div>
-                <ArrowRight class="text-slate-300 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-all group-hover:translate-x-1 flex-shrink-0" :size="18" />
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border border-[#DEDAD0] dark:border-[#252D3D] bg-[#FDFCF9] dark:bg-[#131820] rounded-lg overflow-hidden divide-y md:divide-y-0 md:gap-px md:bg-[#DEDAD0] md:dark:bg-[#252D3D]">
+            <NuxtLink
+              v-for="item in quickActions"
+              :key="item.to"
+              :to="item.to"
+              class="group bg-[#FDFCF9] dark:bg-[#131820] hover:bg-[#F2EFE7] dark:hover:bg-[#1A202B] p-5 flex items-start justify-between gap-4 transition-colors duration-150"
+            >
+              <div class="min-w-0">
+                <h4 class="font-bold text-sm text-[#0F2942] dark:text-slate-100 group-hover:text-[#1D4ED8] dark:group-hover:text-blue-400 transition-colors">
+                  {{ item.label }}
+                </h4>
+                <p class="text-xs text-[#475569] dark:text-slate-400 mt-1.5 leading-relaxed">
+                  {{ item.desc }}
+                </p>
               </div>
-            </BaseCard>
-          </NuxtLink>
-
-          <NuxtLink to="/subject" class="group block">
-            <BaseCard class="hover:border-blue-600 dark:hover:border-blue-600/50 hover:shadow-lg transition-all duration-300">
-              <div class="flex items-center justify-between h-full">
-                <div class="pr-4">
-                  <h4 class="font-bold text-slate-900 dark:text-zinc-100 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors">Mata Pelajaran</h4>
-                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1.5 leading-relaxed">Kelola daftar mata pelajaran intrakurikuler, kokurikuler (P5), dan ekskul sekolah.</p>
-                </div>
-                <ArrowRight class="text-slate-300 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-all group-hover:translate-x-1 flex-shrink-0" :size="18" />
-              </div>
-            </BaseCard>
-          </NuxtLink>
-
-          <NuxtLink to="/schedule" class="group block">
-            <BaseCard class="hover:border-blue-600 dark:hover:border-blue-600/50 hover:shadow-lg transition-all duration-300">
-              <div class="flex items-center justify-between h-full">
-                <div class="pr-4">
-                  <h4 class="font-bold text-slate-900 dark:text-zinc-100 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors">Jadwal Pelajaran</h4>
-                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1.5 leading-relaxed">Konfigurasi jadwal mata pelajaran mingguan per kelas dengan deteksi bentrok.</p>
-                </div>
-                <ArrowRight class="text-slate-300 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-all group-hover:translate-x-1 flex-shrink-0" :size="18" />
-              </div>
-            </BaseCard>
-          </NuxtLink>
-
-          <NuxtLink to="/extracurricular" class="group block">
-            <BaseCard class="hover:border-blue-600 dark:hover:border-blue-600/50 hover:shadow-lg transition-all duration-300">
-              <div class="flex items-center justify-between h-full">
-                <div class="pr-4">
-                  <h4 class="font-bold text-slate-900 dark:text-zinc-100 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors">Ekstrakurikuler</h4>
-                  <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1.5 leading-relaxed">Daftar kegiatan pengembangan diri murid, jadwal latihan, dan instruktur/pelatih.</p>
-                </div>
-                <ArrowRight class="text-slate-300 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-all group-hover:translate-x-1 flex-shrink-0" :size="18" />
-              </div>
-            </BaseCard>
-          </NuxtLink>
+              <ArrowRight class="text-[#94A3B8] group-hover:text-[#1D4ED8] dark:group-hover:text-blue-400 transition-transform duration-150 group-hover:translate-x-0.5 shrink-0 mt-0.5" :size="16" />
+            </NuxtLink>
+          </div>
         </div>
       </div>
-    </div>
     </template>
   </div>
 </template>

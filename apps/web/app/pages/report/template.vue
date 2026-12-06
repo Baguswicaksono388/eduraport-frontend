@@ -941,10 +941,10 @@ const selectedTemplateId = computed({
 </template>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
 
 .builder-root {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Public Sans', sans-serif;
 }
 .builder-btn {
   font: inherit; font-weight: 600; border: 1px solid #dde5e4; background: #fff; color: #1c2b2d;

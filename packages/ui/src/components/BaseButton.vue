@@ -20,20 +20,20 @@ withDefaults(defineProps<Props>(), {
   <button
     :type="type"
     :disabled="disabled || loading"
-    class="inline-flex items-center justify-center rounded-lg font-semibold tracking-wide transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none"
+    class="inline-flex items-center justify-center rounded-md font-semibold tracking-tight transition-colors duration-150 ease-out active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/40"
     :class="[
       {
-        'bg-blue-900 text-white hover:bg-blue-950 shadow-sm dark:bg-blue-600 dark:hover:bg-blue-700': variant === 'primary',
-        'bg-slate-100 text-slate-800 hover:bg-slate-200/80 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700/80': variant === 'secondary',
-        'border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800': variant === 'outline',
-        'bg-transparent hover:bg-slate-100/80 dark:hover:bg-slate-800 dark:text-slate-300': variant === 'ghost',
-        'bg-rose-600 text-white hover:bg-rose-700 shadow-sm dark:bg-rose-600 dark:hover:bg-rose-700': variant === 'danger',
-        'bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm dark:bg-emerald-600 dark:hover:bg-emerald-700': variant === 'success',
+        'bg-[#0F2942] text-white hover:bg-[#163A5C] shadow-[0_1px_2px_rgba(15,41,66,0.16)] dark:bg-[#1D4ED8] dark:hover:bg-[#1E40AF]': variant === 'primary',
+        'bg-[#EFECE4] text-[#0F172A] hover:bg-[#E5E0D5] dark:bg-[#1A202B] dark:text-slate-100 dark:hover:bg-[#252D3D]': variant === 'secondary',
+        'border border-[#D6D2C7] dark:border-[#2C3545] bg-[#FDFCF9] dark:bg-[#131820] text-[#0F172A] dark:text-slate-200 hover:bg-[#F2EFE7] dark:hover:bg-[#1A202B]': variant === 'outline',
+        'bg-transparent hover:bg-[#EFECE4]/80 dark:hover:bg-[#1A202B] text-[#334155] dark:text-slate-300': variant === 'ghost',
+        'bg-[#B91C1C] text-white hover:bg-[#991B1B] shadow-[0_1px_2px_rgba(185,28,28,0.18)] dark:bg-rose-700 dark:hover:bg-rose-800': variant === 'danger',
+        'bg-[#047857] text-white hover:bg-[#065F46] shadow-[0_1px_2px_rgba(4,120,87,0.18)] dark:bg-emerald-700 dark:hover:bg-emerald-800': variant === 'success',
       },
       {
-        'px-3 py-1.5 text-xs min-h-[32px]': size === 'sm',
-        'px-4 py-2.5 text-sm min-h-[44px]': size === 'md',
-        'px-6 py-3 text-base min-h-[48px]': size === 'lg',
+        'px-3 py-1.5 text-xs min-h-[34px]': size === 'sm',
+        'px-4 py-2 text-sm min-h-[44px]': size === 'md',
+        'px-6 py-2.5 text-base min-h-[48px]': size === 'lg',
         'p-2.5 min-h-[44px] min-w-[44px]': size === 'icon',
       }
     ]"

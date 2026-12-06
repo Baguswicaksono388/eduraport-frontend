@@ -58,28 +58,28 @@ const handleRemind = (teacher: any) => {
 </script>
 
 <template>
-  <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-sm space-y-4 flex flex-col justify-between h-full">
+  <div class="bg-[#FDFCF9] dark:bg-[#131820] border border-[#DEDAD0] dark:border-[#252D3D] rounded-lg p-5 space-y-4 flex flex-col justify-between h-full">
     <div class="space-y-4">
       <div>
-        <h3 class="text-xs font-black uppercase text-slate-400 dark:text-zinc-500 tracking-wider">
+        <h3 class="text-[11px] font-bold uppercase text-[#475569] dark:text-slate-400 tracking-wider">
           Guru Terlambat Input Nilai
         </h3>
-        <p class="text-[10px] text-slate-400 font-semibold mt-0.5">
+        <p class="text-[11px] text-[#64748B] dark:text-slate-400 mt-0.5">
           Gunakan tombol di bawah untuk mengirim pengingat manual via WhatsApp.
         </p>
       </div>
 
-      <div class="divide-y divide-slate-100 dark:divide-zinc-800 max-h-96 overflow-y-auto pr-1">
+      <div class="divide-y divide-[#EBE8DF] dark:divide-[#1F2736] max-h-96 overflow-y-auto pr-1">
         <div
           v-for="t in laggingTeachers"
           :key="t.user_id"
-          class="py-3 flex items-center justify-between gap-4 text-xs animate-in fade-in duration-200"
+          class="py-3 flex items-center justify-between gap-4 text-xs"
         >
           <div class="space-y-1">
-            <p class="font-bold text-slate-700 dark:text-zinc-200">
+            <p class="font-bold text-[#0F2942] dark:text-slate-200">
               {{ t.name }}
             </p>
-            <p class="text-[10px] text-slate-400 line-clamp-2 max-w-[200px]" :title="t.gap">
+            <p class="text-[11px] text-[#64748B] line-clamp-2 max-w-[200px]" :title="t.gap">
               Tertunda: {{ t.gap }}
             </p>
           </div>
@@ -88,7 +88,7 @@ const handleRemind = (teacher: any) => {
             <!-- Cooldown State Check -->
             <template v-if="getCooldownState(t.user_id).active">
               <span 
-                class="inline-flex items-center gap-1 px-2.5 py-1.5 bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 rounded-lg text-[10px] font-bold cursor-not-allowed border border-slate-200/50 dark:border-zinc-700/50"
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#EFECE4] dark:bg-[#1A202B] text-[#64748B] dark:text-slate-400 rounded-md text-[10px] font-mono font-bold cursor-not-allowed border border-[#DEDAD0] dark:border-[#252D3D]"
                 :title="`Bisa diingatkan lagi dalam ${getCooldownState(t.user_id).timeStr}`"
               >
                 <Clock :size="10" />
@@ -100,7 +100,7 @@ const handleRemind = (teacher: any) => {
               <button
                 @click="handleRemind(t)"
                 :disabled="sending"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-white rounded-lg text-[10px] font-extrabold shadow-sm hover:shadow transition-all"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#047857] hover:bg-[#065F46] disabled:opacity-50 text-white rounded-md text-[11px] font-bold transition-colors"
               >
                 <MessageSquare :size="11" />
                 <span>Ingatkan WA</span>

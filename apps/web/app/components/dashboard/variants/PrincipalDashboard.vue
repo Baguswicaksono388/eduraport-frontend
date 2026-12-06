@@ -52,22 +52,22 @@ const gridMetrics = computed(() => {
 <template>
   <div class="space-y-6">
     <!-- Quick Config Strip -->
-    <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50/50 dark:bg-zinc-950/20 border border-slate-200/60 dark:border-zinc-800 p-4 rounded-2xl shadow-sm">
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-[#FDFCF9] dark:bg-[#131820] border border-[#DEDAD0] dark:border-[#252D3D] p-4 rounded-lg">
       <div class="space-y-0.5">
-        <h4 class="text-xs font-bold text-slate-700 dark:text-zinc-200">Panel Kontrol Konfigurasi</h4>
-        <p class="text-[10px] text-slate-400 font-semibold">Atur ambang batas toleransi data dan penjadwalan laporan otomatis.</p>
+        <h4 class="text-xs font-bold text-[#0F2942] dark:text-slate-100">Panel Kontrol Konfigurasi</h4>
+        <p class="text-[11px] text-[#64748B] dark:text-slate-400">Atur ambang batas toleransi data dan penjadwalan laporan otomatis.</p>
       </div>
       <div class="flex items-center gap-2">
         <button
           @click="isThresholdModalOpen = true"
-          class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-850 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 transition-all shadow-sm"
+          class="flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold bg-[#F7F6F1] dark:bg-[#1A202B] border border-[#D6D2C7] dark:border-[#2C3545] hover:bg-[#EFECE4] dark:hover:bg-[#252D3D] text-[#0F2942] dark:text-slate-200 transition-colors min-h-[38px]"
         >
-          <Settings :size="13" class="text-slate-400" />
+          <Settings :size="13" class="text-[#64748B]" />
           Konfigurasi Alarm
         </button>
         <button
           @click="isDigestModalOpen = true"
-          class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-900 hover:bg-blue-800 text-white transition-all shadow-md shadow-sm"
+          class="flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-bold bg-[#0F2942] dark:bg-[#1D4ED8] hover:bg-[#163A5C] dark:hover:bg-[#1E40AF] text-white transition-colors min-h-[38px]"
         >
           <Mail :size="13" />
           Jadwalkan Laporan (Digest)
@@ -83,26 +83,26 @@ const gridMetrics = computed(() => {
       @action="emit('action', $event)"
     />
 
-    <!-- Highlight Gauges -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Highlight Gauges (Ledger Divider Pair) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 border border-[#DEDAD0] dark:border-[#252D3D] bg-[#FDFCF9] dark:bg-[#131820] rounded-lg divide-y md:divide-y-0 md:divide-x divide-[#DEDAD0] dark:divide-[#252D3D]">
       <!-- Academics readiness gauge -->
-      <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-sm flex flex-col items-center justify-between">
-        <h3 class="text-xs font-black uppercase text-slate-400 dark:text-zinc-500 tracking-wider mb-2">
+      <div class="p-6 flex flex-col items-center justify-between">
+        <h3 class="text-[11px] font-bold uppercase text-[#475569] dark:text-slate-400 tracking-wider mb-3">
           Kesiapan Kelengkapan Nilai Rapor
         </h3>
         <GaugeChart :value="acadReadinessVal" label="Progress Pengisian" />
-        <p class="text-[10px] text-slate-400 font-semibold text-center mt-3 max-w-xs">
+        <p class="text-[11px] text-[#64748B] dark:text-slate-400 text-center mt-3 max-w-xs leading-relaxed">
           Rata-rata persentase input dan finalisasi nilai oleh guru mata pelajaran di seluruh kelas.
         </p>
       </div>
 
       <!-- School Occupancy gauge -->
-      <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-sm flex flex-col items-center justify-between">
-        <h3 class="text-xs font-black uppercase text-slate-400 dark:text-zinc-500 tracking-wider mb-2">
+      <div class="p-6 flex flex-col items-center justify-between">
+        <h3 class="text-[11px] font-bold uppercase text-[#475569] dark:text-slate-400 tracking-wider mb-3">
           Okupansi / Kapasitas Daya Tampung Siswa
         </h3>
         <GaugeChart :value="occupancyVal" label="Kapasitas Terisi" />
-        <p class="text-[10px] text-slate-400 font-semibold text-center mt-3 max-w-xs">
+        <p class="text-[11px] text-[#64748B] dark:text-slate-400 text-center mt-3 max-w-xs leading-relaxed">
           Rasio perbandingan jumlah siswa aktif terhadap kuota daya tampung maksimum kelas.
         </p>
       </div>
@@ -111,10 +111,10 @@ const gridMetrics = computed(() => {
     <!-- Main Operational Metric Cards Grid & Sidebar layout -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
       <div class="lg:col-span-2 space-y-4">
-        <h3 class="text-sm font-black tracking-tight text-slate-800 dark:text-zinc-200">
+        <h3 class="font-serif text-base font-bold tracking-tight text-[#0F2942] dark:text-slate-100">
           Metrik Operasional Utama
         </h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div v-for="m in gridMetrics" :key="m.metric_key">
             <MetricCard
               :metric="m"
@@ -129,7 +129,7 @@ const gridMetrics = computed(() => {
 
       <!-- Alarm limits config side panel -->
       <div class="space-y-4">
-        <h3 class="text-sm font-black tracking-tight text-slate-800 dark:text-zinc-200">
+        <h3 class="font-serif text-base font-bold tracking-tight text-[#0F2942] dark:text-slate-100">
           Aturan Alarm
         </h3>
         <AlarmCard

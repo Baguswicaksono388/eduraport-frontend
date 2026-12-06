@@ -22,22 +22,18 @@ onMounted(() => {
   <div class="space-y-6">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       
-      <!-- Welcome Card -->
-      <div class="col-span-1 md:col-span-2 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-xl p-8 relative overflow-hidden shadow-lg">
-        <div class="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
-        <div class="relative z-10">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-4 border border-white/20 shadow-sm backdrop-blur-sm">
-            Solo Teacher Edition
-          </div>
-          <h2 class="text-2xl font-bold mb-2">Halo, {{ user?.full_name }}! 👋</h2>
-          <p class="text-blue-100 text-sm max-w-md">
-            Selamat datang di EduRaport Solo. Anda mengelola data kelas, mata pelajaran, dan siswa secara independen.
+      <!-- Welcome Ledger Banner -->
+      <div class="col-span-1 md:col-span-2 bg-[#0F2942] text-white rounded-lg p-7 border border-[#1E3A5F]">
+        <div>
+          <h2 class="font-serif text-2xl font-bold mb-2">Halo, {{ user?.full_name }}</h2>
+          <p class="text-slate-200 text-sm max-w-md leading-relaxed">
+            Selamat datang di EduRaport Solo. Kelola data kelas, mata pelajaran, dan siswa secara independen dalam satu buku induk.
           </p>
           <div class="mt-6 flex flex-wrap gap-3">
-            <NuxtLink to="/class" class="px-4 py-2 bg-white text-blue-900 rounded-lg text-sm font-bold shadow-sm hover:bg-slate-50 transition-colors">
+            <NuxtLink to="/class" class="px-4 py-2 bg-[#F7F6F1] text-[#0F2942] rounded-md text-sm font-bold hover:bg-white transition-colors min-h-[38px] inline-flex items-center">
               Mulai Setup Kelas
             </NuxtLink>
-            <NuxtLink to="/student" class="px-4 py-2 bg-blue-950/50 text-white border border-blue-600/50 rounded-lg text-sm font-bold hover:bg-blue-900 transition-colors">
+            <NuxtLink to="/student" class="px-4 py-2 bg-white/10 text-white border border-white/25 rounded-md text-sm font-bold hover:bg-white/20 transition-colors min-h-[38px] inline-flex items-center">
               Tambah Siswa
             </NuxtLink>
           </div>
@@ -51,33 +47,33 @@ onMounted(() => {
 
     </div>
 
-    <!-- Quick Stats for Solo Teacher -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-      <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-sm flex items-center gap-4">
-        <div class="w-12 h-12 rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center">
-          <LayoutGrid :size="24" />
+    <!-- Quick Stats Ledger Strip for Solo Teacher -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 border border-[#DEDAD0] dark:border-[#252D3D] bg-[#FDFCF9] dark:bg-[#131820] rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-[#DEDAD0] dark:divide-[#252D3D]">
+      <div class="p-5 flex items-center gap-4">
+        <div class="w-11 h-11 rounded-md bg-[#F7F6F1] dark:bg-[#1A202B] border border-[#DEDAD0] dark:border-[#252D3D] text-[#0F2942] dark:text-blue-400 flex items-center justify-center">
+          <LayoutGrid :size="20" />
         </div>
         <div>
-          <p class="text-sm font-medium text-slate-500">Total Kelas</p>
-          <p class="text-2xl font-bold text-slate-900 dark:text-white">{{ totalClasses }}</p>
+          <p class="text-xs font-semibold text-[#64748B] dark:text-slate-400 uppercase tracking-wider">Total Kelas</p>
+          <p class="font-mono tabular-nums text-2xl font-bold text-[#0F2942] dark:text-slate-100">{{ totalClasses }}</p>
         </div>
       </div>
-      <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-sm flex items-center gap-4">
-        <div class="w-12 h-12 rounded-lg bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 flex items-center justify-center">
-          <Users :size="24" />
+      <div class="p-5 flex items-center gap-4">
+        <div class="w-11 h-11 rounded-md bg-[#F7F6F1] dark:bg-[#1A202B] border border-[#DEDAD0] dark:border-[#252D3D] text-[#047857] dark:text-emerald-400 flex items-center justify-center">
+          <Users :size="20" />
         </div>
         <div>
-          <p class="text-sm font-medium text-slate-500">Total Siswa</p>
-          <p class="text-2xl font-bold text-slate-900 dark:text-white">{{ totalStudents }}</p>
+          <p class="text-xs font-semibold text-[#64748B] dark:text-slate-400 uppercase tracking-wider">Total Siswa</p>
+          <p class="font-mono tabular-nums text-2xl font-bold text-[#0F2942] dark:text-slate-100">{{ totalStudents }}</p>
         </div>
       </div>
-      <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-sm flex items-center gap-4">
-        <div class="w-12 h-12 rounded-lg bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 flex items-center justify-center">
-          <FileText :size="24" />
+      <div class="p-5 flex items-center gap-4">
+        <div class="w-11 h-11 rounded-md bg-[#F7F6F1] dark:bg-[#1A202B] border border-[#DEDAD0] dark:border-[#252D3D] text-[#B45309] dark:text-amber-400 flex items-center justify-center">
+          <FileText :size="20" />
         </div>
         <div>
-          <p class="text-sm font-medium text-slate-500">Langganan B2C</p>
-          <p class="text-2xl font-bold text-slate-900 dark:text-white text-sm mt-1">Status Aktif</p>
+          <p class="text-xs font-semibold text-[#64748B] dark:text-slate-400 uppercase tracking-wider">Langganan B2C</p>
+          <p class="font-bold text-[#0F2942] dark:text-slate-100 text-sm mt-0.5">Status Aktif</p>
         </div>
       </div>
     </div>

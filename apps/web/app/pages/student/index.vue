@@ -230,7 +230,7 @@ const printQrCard = () => {
         <style>
           * { box-sizing: border-box; margin: 0; padding: 0; }
           body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #f8fafc; }
-          .card { width: 360px; padding: 28px; border-radius: 24px; background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%); color: white; box-shadow: 0 20px 30px rgba(79, 70, 229, 0.2); text-align: center; }
+          .card { width: 360px; padding: 28px; border-radius: 14px; background: #0F2942; border: 1px solid #1E3A5F; color: white; box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16); text-align: center; }
           .header { border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 16px; margin-bottom: 20px; }
           .school { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.8; font-weight: 700; margin-bottom: 6px; }
           .name { font-size: 20px; font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
@@ -605,7 +605,7 @@ const studentsWithoutClass = computed(() => students.value.filter(s => !s.class_
           <label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-400 pl-1">Filter Kelas</label>
           <select v-model="selectedClassFilter" class="bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 py-2 text-xs font-semibold outline-none transition-all focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10 text-slate-900 dark:text-zinc-100">
             <option value="">Semua Kelas</option>
-            <option value="__none__">— Belum di Kelas —</option>
+            <option value="__none__">Belum di Kelas</option>
             <option v-for="c in filteredClasses" :key="c.id" :value="c.id">{{ c.class_name }} ({{ c.level }})</option>
           </select>
         </div>
@@ -750,7 +750,7 @@ const studentsWithoutClass = computed(() => students.value.filter(s => !s.class_
             Masukkan ke Kelas
           </label>
           <select v-model="studentForm.class_id" class="w-full bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm font-medium outline-none transition-all focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10 text-slate-900 dark:text-zinc-100">
-            <option value="">— Belum di Kelas —</option>
+            <option value="">Belum di Kelas</option>
             <option v-for="c in filteredClasses" :key="c.id" :value="c.id">
               {{ c.class_name }} · {{ c.level }}
             </option>
@@ -815,7 +815,7 @@ const studentsWithoutClass = computed(() => students.value.filter(s => !s.class_
             </span>
           </label>
           <select v-model="editForm.class_id" class="w-full bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm font-medium outline-none transition-all focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10 text-slate-900 dark:text-zinc-100">
-            <option value="">— Belum di Kelas —</option>
+            <option value="">Belum di Kelas</option>
             <option v-for="c in classes" :key="c.id" :value="c.id">
               {{ c.class_name }} · {{ c.level }}
             </option>
@@ -864,9 +864,9 @@ const studentsWithoutClass = computed(() => students.value.filter(s => !s.class_
             <p class="font-bold mb-1">Panduan Import</p>
             <ol class="list-decimal ml-4 space-y-0.5 text-blue-900 dark:text-blue-400">
               <li>Unduh template Excel terlebih dahulu melalui tombol <strong>Unduh Template</strong>.</li>
-              <li>Buka sheet <strong>DATA KELAS</strong> — salin <strong>ID Kelas</strong> yang ingin di-assign.</li>
+              <li>Buka sheet <strong>DATA KELAS</strong>, lalu salin <strong>ID Kelas</strong> yang ingin dituju.</li>
               <li>Isi data siswa di sheet <strong>PENGISIAN DATA</strong> mulai baris ke-10.</li>
-              <li>Kolom <strong>Nama Lengkap</strong> wajib diisi. Kolom <strong>ID Kelas</strong> opsional — kosongkan jika belum assign kelas.</li>
+              <li>Kolom <strong>Nama Lengkap</strong> wajib diisi. Kolom <strong>ID Kelas</strong> bersifat opsional (kosongkan jika belum ada kelas).</li>
               <li>Upload file yang telah diisi kembali di sini.</li>
             </ol>
           </div>
@@ -970,7 +970,7 @@ const studentsWithoutClass = computed(() => students.value.filter(s => !s.class_
           <div class="flex flex-col gap-1.5">
             <label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-400 pl-1">Pilih Kelas Asal</label>
             <select v-model="massPromotionSourceClassId" class="bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 py-2 text-xs font-semibold outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10 text-slate-900 dark:text-zinc-100">
-              <option value="">— Belum di Kelas —</option>
+              <option value="">Belum di Kelas</option>
               <option v-for="c in formattedAllClasses" :key="c.id" :value="c.id">{{ c.display_name }}</option>
             </select>
           </div>

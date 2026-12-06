@@ -17,39 +17,39 @@
     <div class="flex flex-wrap items-center gap-2">
       <button 
         @click="activeView = 'class'" 
-        :class="activeView === 'class' ? 'bg-blue-900 text-white shadow-md shadow-sm ring-2 ring-blue-600/30' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'"
-        class="px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer"
+        :class="moodViewPillClass('class')"
+        class="px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer"
       >
         Heatmap Kelas
       </button>
       <button 
         @click="activeView = 'student'" 
-        :class="activeView === 'student' ? 'bg-blue-900 text-white shadow-md shadow-sm ring-2 ring-blue-600/30' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'"
-        class="px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer"
+        :class="moodViewPillClass('student')"
+        class="px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer"
       >
         Tren Individu
       </button>
       <button 
         @click="activeView = 'school'" 
-        :class="activeView === 'school' ? 'bg-blue-900 text-white shadow-md shadow-sm ring-2 ring-blue-600/30' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'"
-        class="px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer"
+        :class="moodViewPillClass('school')"
+        class="px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer"
       >
         Ringkas Sekolah
       </button>
       <button 
         @click="activeView = 'arrival'" 
-        :class="activeView === 'arrival' ? 'bg-blue-900 text-white shadow-md shadow-sm ring-2 ring-blue-600/30' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'"
-        class="px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer"
+        :class="moodViewPillClass('arrival')"
+        class="px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer"
       >
         Jam Kedatangan
       </button>
       <button 
         @click="activeView = 'alerts'" 
-        :class="activeView === 'alerts' ? 'bg-rose-600 text-white shadow-md shadow-rose-600/25 ring-2 ring-rose-500/20' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'"
-        class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+        :class="moodViewPillClass('alerts')"
+        class="px-4 py-2 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
       >
-        <span>🚨 Alert Kepedulian</span>
-        <span v-if="openAlertsCount > 0" class="px-2 py-0.5 rounded-full bg-white text-rose-600 text-[10px] font-black shadow-xs">
+        <span>Alert Kepedulian</span>
+        <span v-if="openAlertsCount > 0" class="px-2 py-0.5 rounded-full bg-white text-[#B91C1C] text-[10px] font-black">
           {{ openAlertsCount }}
         </span>
       </button>
@@ -781,6 +781,14 @@ const { selectedSchoolId } = useSchoolContext()
 const activeSchoolId = computed(() => props.schoolId || selectedSchoolId.value)
 
 const activeView = ref<'class' | 'student' | 'school' | 'arrival' | 'alerts'>('class')
+const moodViewPillClass = (view: 'class' | 'student' | 'school' | 'arrival' | 'alerts') => {
+  if (activeView.value === view) {
+    return view === 'alerts'
+      ? 'bg-[#B91C1C] text-white'
+      : 'bg-[#0F2942] text-white dark:bg-[#1D4ED8]'
+  }
+  return 'bg-[#EFECE4] hover:bg-[#E5E0D5] dark:bg-[#1A202B] dark:hover:bg-[#252D3D] text-[#334155] dark:text-slate-200 border border-[#DEDAD0] dark:border-[#2C3545]'
+}
 const loadingHeatmap = ref(true)
 const loadingSummary = ref(false)
 const heatmapData = ref<{ records: any[]; classes: any[]; startDate: string; endDate: string }>({

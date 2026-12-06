@@ -28,7 +28,7 @@ const handleClick = (item: NavItem) => {
 
 <template>
   <nav
-    class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200/90 dark:border-slate-800/90 shadow-[0_-2px_10px_rgba(0,0,0,0.03)] pb-[env(safe-area-inset-bottom,0px)]"
+    class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-[#FDFCF9] dark:bg-[#131820] border-t border-[#DEDAD0] dark:border-[#252D3D] shadow-[0_-2px_8px_rgba(15,23,42,0.04)] pb-[env(safe-area-inset-bottom,0px)]"
     aria-label="Mobile Bottom Navigation"
   >
     <div class="flex items-center justify-around h-16 max-w-lg mx-auto px-2">
@@ -37,36 +37,37 @@ const handleClick = (item: NavItem) => {
         :key="item.id"
         type="button"
         @click="handleClick(item)"
-        class="relative flex flex-col items-center justify-center flex-1 h-full min-h-[44px] min-w-[44px] px-1 py-1 rounded-xl transition-all duration-150 active:scale-95 group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+        class="relative flex flex-col items-center justify-center flex-1 h-full min-h-[44px] min-w-[44px] px-1 py-1 rounded-lg transition-colors duration-150 active:scale-95 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
         :class="[
           (modelValue === item.id || item.active)
-            ? 'text-blue-900 dark:text-blue-400 font-semibold'
-            : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 font-normal'
+            ? 'text-[#0F2942] dark:text-blue-400 font-bold'
+            : 'text-[#64748B] hover:text-[#0F172A] dark:text-slate-400 dark:hover:text-slate-200 font-medium'
         ]"
       >
         <!-- Icon & Badge Container -->
-        <div class="relative flex items-center justify-center w-8 h-8 rounded-lg transition-colors"
+        <div
+          class="relative flex items-center justify-center w-8 h-7 rounded-md transition-colors"
           :class="[
             (modelValue === item.id || item.active)
-              ? 'bg-blue-50 dark:bg-blue-950/60'
-              : 'group-hover:bg-slate-100 dark:group-hover:bg-slate-800/60'
+              ? 'bg-[#0F2942]/10 dark:bg-blue-950/60'
+              : 'group-hover:bg-[#EFECE4] dark:group-hover:bg-slate-800/60'
           ]"
         >
           <component
             :is="item.icon"
-            :size="19"
+            :size="18"
             class="transition-transform group-active:scale-90"
             :class="[
               (modelValue === item.id || item.active)
-                ? 'stroke-[2.2]'
-                : 'stroke-[1.8]'
+                ? 'stroke-[2.25]'
+                : 'stroke-[1.75]'
             ]"
           />
 
           <!-- Notification / Counter Badge -->
           <span
             v-if="item.badge"
-            class="absolute -top-1 -right-1 flex items-center justify-center min-w-[16px] h-4 px-1 text-[9px] font-bold text-white bg-rose-600 rounded-full border-2 border-white dark:border-slate-900 leading-none"
+            class="absolute -top-1 -right-1 flex items-center justify-center min-w-[16px] h-4 px-1 text-[9px] font-bold text-white bg-[#B91C1C] rounded-full border-2 border-[#FDFCF9] dark:border-[#131820] leading-none"
           >
             {{ item.badge }}
           </span>

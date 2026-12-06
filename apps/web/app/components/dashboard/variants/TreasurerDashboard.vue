@@ -83,44 +83,44 @@ const handleWaReminder = (student: any) => {
       <!-- Left side: Sparkline Inflow Trend & Aging Brackets -->
       <div class="lg:col-span-2 space-y-6">
         <!-- Cash inflow trend -->
-        <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-sm space-y-4">
+        <div class="bg-[#FDFCF9] dark:bg-[#131820] border border-[#DEDAD0] dark:border-[#252D3D] rounded-lg p-5 space-y-4">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="text-xs font-black uppercase text-slate-400 dark:text-zinc-500 tracking-wider">
+              <h3 class="text-[11px] font-bold uppercase text-[#475569] dark:text-slate-400 tracking-wider">
                 Tren Kolektibilitas Bulanan
               </h3>
-              <p class="text-lg font-bold text-slate-800 dark:text-zinc-100 mt-0.5">
+              <p class="font-serif text-lg font-bold text-[#0F2942] dark:text-slate-100 mt-0.5">
                 Grafik Kolektibilitas SPP (Tagihan Bulan Berjalan)
               </p>
             </div>
-            <TrendingUp class="text-blue-600" :size="20" />
+            <TrendingUp class="text-[#1D4ED8] dark:text-blue-400" :size="20" />
           </div>
 
           <!-- Sparkline rendering -->
-          <div class="flex items-center justify-center py-4 bg-slate-50/50 dark:bg-zinc-950/20 rounded-lg border border-slate-100 dark:border-zinc-900/60">
-            <SparkLine :data="trendData" :width="380" :height="80" strokeColor="#2563EB" fillColor="#93C5FD" />
+          <div class="flex items-center justify-center py-4 bg-[#F7F6F1] dark:bg-[#0D1117] rounded-md border border-[#EBE8DF] dark:border-[#1F2736]">
+            <SparkLine :data="trendData" :width="380" :height="80" strokeColor="#1D4ED8" fillColor="#93C5FD" />
           </div>
         </div>
 
         <!-- Aging Brackets -->
-        <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-sm space-y-4">
-          <h3 class="text-xs font-black uppercase text-slate-400 dark:text-zinc-500 tracking-wider">
+        <div class="bg-[#FDFCF9] dark:bg-[#131820] border border-[#DEDAD0] dark:border-[#252D3D] rounded-lg p-5 space-y-4">
+          <h3 class="text-[11px] font-bold uppercase text-[#475569] dark:text-slate-400 tracking-wider">
             Umur Piutang Tagihan (Aging Brackets)
           </h3>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 border border-[#DEDAD0] dark:border-[#252D3D] rounded-md divide-y md:divide-y-0 md:divide-x divide-[#DEDAD0] dark:divide-[#252D3D] bg-[#F7F6F1] dark:bg-[#0D1117]">
             <div
               v-for="b in agingBuckets"
               :key="b.key"
-              class="border border-slate-100 dark:border-zinc-800 p-4 rounded-xl bg-slate-50/50 dark:bg-zinc-950/20 space-y-2"
+              class="p-4 space-y-1.5"
             >
-              <span class="text-[10px] font-extrabold text-slate-400 dark:text-zinc-500 uppercase tracking-widest block">
+              <span class="text-[10px] font-bold text-[#475569] dark:text-slate-400 uppercase tracking-wider block">
                 Tunggakan {{ b.label }}
               </span>
-              <h4 class="text-lg font-black text-slate-800 dark:text-zinc-100">
+              <h4 class="font-mono tabular-nums text-lg font-bold text-[#0F2942] dark:text-slate-100">
                 Rp {{ b.amount.toLocaleString('id-ID') }}
               </h4>
-              <p class="text-[10px] font-bold text-slate-500">
+              <p class="text-[11px] font-semibold text-[#64748B]">
                 Tersebar di {{ b.students }} siswa
               </p>
             </div>
@@ -129,40 +129,40 @@ const handleWaReminder = (student: any) => {
       </div>
 
       <!-- Right side: Top Arrears List -->
-      <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-sm space-y-4 flex flex-col justify-between">
+      <div class="bg-[#FDFCF9] dark:bg-[#131820] border border-[#DEDAD0] dark:border-[#252D3D] rounded-lg p-5 space-y-4 flex flex-col justify-between">
         <div class="space-y-4">
           <div>
-            <h3 class="text-xs font-black uppercase text-slate-400 dark:text-zinc-500 tracking-wider">
+            <h3 class="text-[11px] font-bold uppercase text-[#475569] dark:text-slate-400 tracking-wider">
               10 Siswa Tunggakan Terbesar
             </h3>
-            <p class="text-[10px] text-slate-400 font-semibold mt-0.5">
+            <p class="text-[11px] text-[#64748B] dark:text-slate-400 mt-0.5">
               Gunakan pengingat manual untuk menghubungi orang tua siswa via WhatsApp.
             </p>
           </div>
 
           <!-- Arrears Table -->
-          <div class="divide-y divide-slate-100 dark:divide-zinc-800 max-h-96 overflow-y-auto pr-1">
+          <div class="divide-y divide-[#EBE8DF] dark:divide-[#1F2736] max-h-96 overflow-y-auto pr-1">
             <div
               v-for="s in topArrears"
               :key="s.student_id"
               class="py-3 flex items-center justify-between gap-4 text-xs"
             >
               <div>
-                <p class="font-bold text-slate-700 dark:text-zinc-200">
+                <p class="font-bold text-[#0F2942] dark:text-slate-200">
                   {{ s.name }}
                 </p>
-                <p class="text-[10px] text-slate-400">Kelas: {{ s.class }}</p>
+                <p class="text-[11px] text-[#64748B]">Kelas: {{ s.class }}</p>
               </div>
 
               <div class="text-right space-y-1">
-                <p class="font-extrabold text-slate-900 dark:text-zinc-100">
+                <p class="font-mono tabular-nums font-bold text-[#0F2942] dark:text-slate-100">
                   Rp {{ s.outstanding.toLocaleString('id-ID') }}
                 </p>
                 
                 <button
                   @click="handleWaReminder(s)"
                   :disabled="sendingReminder"
-                  class="inline-flex items-center gap-1 px-2 py-1 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-white rounded text-[10px] font-bold shadow-sm"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 bg-[#047857] hover:bg-[#065F46] disabled:opacity-50 text-white rounded text-[10px] font-bold"
                 >
                   <MessageSquare :size="10" />
                   <span>Ingatkan WA</span>

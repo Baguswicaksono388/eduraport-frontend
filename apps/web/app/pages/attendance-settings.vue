@@ -701,14 +701,14 @@ const deleteCustomHoliday = async (item: any) => {
 
     <div v-else class="space-y-6">
       <!-- Tabs Navigation -->
-      <div class="flex border-b border-slate-800 gap-2 pb-px overflow-x-auto">
+      <div class="flex border-b border-[#DEDAD0] dark:border-[#252D3D] gap-2 pb-px overflow-x-auto">
         <button
           @click="activeTab = 'time_rules'"
           :class="[
-            'px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-all flex items-center gap-2 border-b-2 -mb-px whitespace-nowrap',
+            'px-4 py-2.5 text-sm font-semibold transition-colors flex items-center gap-2 border-b-2 -mb-px whitespace-nowrap',
             activeTab === 'time_rules'
-              ? 'border-blue-600 text-blue-400 bg-blue-600/10'
-              : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+              ? 'border-[#1D4ED8] text-[#0F2942] dark:text-blue-400 bg-[#EFF6FF]/60 dark:bg-blue-950/30'
+              : 'border-transparent text-[#475569] dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-slate-200 hover:bg-[#EFECE4]/60 dark:hover:bg-slate-800/40'
           ]"
         >
           <Clock :size="16" />
@@ -718,10 +718,10 @@ const deleteCustomHoliday = async (item: any) => {
         <button
           @click="activeTab = 'notifications'"
           :class="[
-            'px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-all flex items-center gap-2 border-b-2 -mb-px whitespace-nowrap',
+            'px-4 py-2.5 text-sm font-semibold transition-colors flex items-center gap-2 border-b-2 -mb-px whitespace-nowrap',
             activeTab === 'notifications'
-              ? 'border-blue-600 text-blue-400 bg-blue-600/10'
-              : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+              ? 'border-[#1D4ED8] text-[#0F2942] dark:text-blue-400 bg-[#EFF6FF]/60 dark:bg-blue-950/30'
+              : 'border-transparent text-[#475569] dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-slate-200 hover:bg-[#EFECE4]/60 dark:hover:bg-slate-800/40'
           ]"
         >
           <MessageSquare :size="16" />
@@ -731,10 +731,10 @@ const deleteCustomHoliday = async (item: any) => {
         <button
           @click="activeTab = 'holidays'"
           :class="[
-            'px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-all flex items-center gap-2 border-b-2 -mb-px whitespace-nowrap',
+            'px-4 py-2.5 text-sm font-semibold transition-colors flex items-center gap-2 border-b-2 -mb-px whitespace-nowrap',
             activeTab === 'holidays'
-              ? 'border-blue-600 text-blue-400 bg-blue-600/10'
-              : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+              ? 'border-[#1D4ED8] text-[#0F2942] dark:text-blue-400 bg-[#EFF6FF]/60 dark:bg-blue-950/30'
+              : 'border-transparent text-[#475569] dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-slate-200 hover:bg-[#EFECE4]/60 dark:hover:bg-slate-800/40'
           ]"
         >
           <Calendar :size="16" />
@@ -744,10 +744,10 @@ const deleteCustomHoliday = async (item: any) => {
         <button
           @click="activeTab = 'discipline'"
           :class="[
-            'px-4 py-2.5 text-sm font-semibold rounded-t-lg transition-all flex items-center gap-2 border-b-2 -mb-px whitespace-nowrap',
+            'px-4 py-2.5 text-sm font-semibold transition-colors flex items-center gap-2 border-b-2 -mb-px whitespace-nowrap',
             activeTab === 'discipline'
-              ? 'border-blue-600 text-blue-400 bg-blue-600/10'
-              : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+              ? 'border-[#1D4ED8] text-[#0F2942] dark:text-blue-400 bg-[#EFF6FF]/60 dark:bg-blue-950/30'
+              : 'border-transparent text-[#475569] dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-slate-200 hover:bg-[#EFECE4]/60 dark:hover:bg-slate-800/40'
           ]"
         >
           <ShieldAlert :size="16" />

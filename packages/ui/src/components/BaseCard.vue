@@ -16,18 +16,19 @@ withDefaults(defineProps<Props>(), {
 
 <template>
   <div
-    class="rounded-xl border transition-all duration-300 relative"
+    class="rounded-lg border transition-colors duration-150 relative"
     :class="[
       overflow === 'hidden' ? 'overflow-hidden' : 'overflow-visible',
-      gradient 
-        ? 'bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 border-transparent text-white' 
-        : 'bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 shadow-[0_1px_3px_rgba(0,0,0,0.05)] dark:shadow-none',
+      gradient
+        ? 'bg-[#0F2942] border-[#1E3A5F] text-white shadow-sm'
+        : 'bg-[#FDFCF9] dark:bg-[#131820] border-[#DEDAD0] dark:border-[#252D3D] shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:shadow-none',
     ]"
   >
-    <!-- Top Stripe Accent -->
-    <div v-if="stripe && !gradient" class="absolute top-0 left-0 right-0 h-1 bg-blue-800 dark:bg-blue-600 rounded-t-xl"></div>
     <!-- Header Slot -->
-    <div v-if="$slots.header" class="px-6 py-4 border-b border-slate-200/50 dark:border-zinc-800/80 bg-slate-50/40 dark:bg-zinc-900/30">
+    <div
+      v-if="$slots.header"
+      class="px-5 py-3.5 border-b border-[#EBE8DF] dark:border-[#1F2736] bg-[#F7F5EE]/70 dark:bg-[#181E29]/60"
+    >
       <slot name="header" />
     </div>
 
@@ -36,8 +37,8 @@ withDefaults(defineProps<Props>(), {
       {
         'p-0': padding === 'none',
         'p-4': padding === 'sm',
-        'p-6': padding === 'md',
-        'p-8': padding === 'lg',
+        'p-5 sm:p-6': padding === 'md',
+        'p-6 sm:p-8': padding === 'lg',
       }
     ]">
       <slot />

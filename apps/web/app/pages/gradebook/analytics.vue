@@ -351,10 +351,10 @@ const getTKGradeLabel = (grade: string) => {
     </div>
 
     <!-- Main Content Area -->
-    <div v-if="!selectedClassId" class="flex flex-col items-center justify-center py-20 bg-white dark:bg-zinc-900 border border-slate-200/60 dark:border-zinc-800/80 rounded-2xl shadow-sm text-center">
-      <Users class="text-slate-350 dark:text-zinc-700 mb-3 animate-bounce" :size="48" />
-      <p class="text-sm font-bold text-slate-700 dark:text-zinc-200">Pilih Kelas Terlebih Dahulu</p>
-      <p class="text-xs text-slate-400 max-w-sm mt-1">
+    <div v-if="!selectedClassId" class="flex flex-col items-center justify-center py-20 bg-[#FDFCF9] dark:bg-[#131820] border border-[#DEDAD0] dark:border-[#252D3D] rounded-lg text-center">
+      <Users class="text-[#94A3B8] dark:text-slate-600 mb-3" :size="40" />
+      <p class="font-serif text-base font-bold text-[#0F2942] dark:text-slate-200">Pilih Kelas Terlebih Dahulu</p>
+      <p class="text-xs text-[#475569] dark:text-slate-400 max-w-sm mt-1">
         Silakan pilih Unit Sekolah dan Kelas pada filter di atas untuk melihat visualisasi dan statistik rekapitulasi nilai.
       </p>
     </div>

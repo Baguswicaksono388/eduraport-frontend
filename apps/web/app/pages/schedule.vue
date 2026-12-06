@@ -1290,22 +1290,22 @@ const handleDeclineSubstitution = async (substitutionId: string) => {
     <!-- Conflict Alert Banner (Global) -->
     <div 
       v-if="Object.keys(scheduleConflicts).length > 0 && selectedSchoolId && viewMode !== 'list'" 
-      class="bg-amber-500/10 border border-amber-500/20 dark:border-amber-500/30 text-amber-600 dark:text-amber-400 rounded-xl p-4 flex items-start gap-3 text-xs shadow-sm animate-in slide-in-from-top duration-300"
+      class="bg-[#FFFBEB] dark:bg-amber-950/30 border border-[#FDE68A] dark:border-amber-800/50 text-[#92400E] dark:text-amber-300 rounded-lg p-4 flex items-start gap-3 text-xs"
     >
-      <AlertTriangle :size="18" class="flex-shrink-0 mt-0.5 animate-bounce" />
+      <AlertTriangle :size="18" class="flex-shrink-0 mt-0.5 text-[#B45309] dark:text-amber-400" />
       <div>
         <p class="font-bold text-sm">Terdeteksi {{ Object.keys(scheduleConflicts).length }} Konflik Jadwal (Double Booking)!</p>
-        <p class="mt-1 font-medium text-slate-650 dark:text-zinc-350">Silakan klik atau arahkan kursor ke kartu jadwal dengan border oranye untuk melihat detail dan memperbaiki bentrokan mengajar guru atau penggunaan kelas.</p>
+        <p class="mt-1 font-medium text-[#78350F] dark:text-amber-200/90">Silakan klik atau arahkan kursor ke kartu jadwal dengan border oranye untuk melihat detail dan memperbaiki bentrokan mengajar guru atau penggunaan kelas.</p>
       </div>
     </div>
 
-    <!-- Weekly Holiday Alert Banner (ui-ux-pro style) -->
+    <!-- Weekly Holiday Alert Banner -->
     <div 
       v-if="activeWeekHolidays.length > 0 && selectedSchoolId" 
-      class="bg-gradient-to-r from-rose-500/10 via-amber-500/5 to-transparent border border-rose-500/20 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 rounded-2xl p-4 flex items-start justify-between gap-3 text-xs shadow-sm backdrop-blur-md animate-in slide-in-from-top duration-300"
+      class="bg-[#FEF2F2] dark:bg-rose-950/30 border border-[#FECACA] dark:border-rose-800/50 text-[#991B1B] dark:text-rose-200 rounded-lg p-4 flex items-start justify-between gap-3 text-xs"
     >
       <div class="flex items-start gap-3">
-        <div class="p-2 bg-rose-500/15 dark:bg-rose-500/25 rounded-xl text-rose-600 dark:text-rose-300 flex-shrink-0 shadow-sm">
+        <div class="p-2 bg-[#FEE2E2] dark:bg-rose-900/40 rounded-md text-[#B91C1C] dark:text-rose-300 flex-shrink-0">
           <Calendar :size="18" />
         </div>
         <div>
