@@ -1683,6 +1683,36 @@ const handleDeclineSubstitution = async (substitutionId: string) => {
       v-else-if="viewMode === 'list'" 
       class="bg-white dark:bg-zinc-900/60 border border-slate-200/60 dark:border-zinc-800/80 rounded-2xl overflow-hidden shadow-sm"
     >
+      <!-- Mobile Schedule Card List -->
+      <div class="md:hidden divide-y divide-slate-100 dark:divide-zinc-800/60">
+        <div v-for="item in filteredSchedules" :key="'ms-' + item.id" class="p-4 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-xs text-slate-900 dark:text-zinc-100">{{ item.day_of_week }}</span>
+                <span class="text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums">{{ formatTimeDisplay(item.start_time) }} - {{ formatTimeDisplay(item.end_time) }}</span>
+              </div>
+              <p class="font-bold text-sm text-slate-900 dark:text-zinc-100 mt-1 truncate">{{ item.subject_name }}</p>
+              <p class="text-[11px] text-slate-500 dark:text-zinc-400 truncate">{{ item.teacher_name }}<span v-if="item.room"> · R. {{ item.room }}</span></p>
+            </div>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-600/10 text-blue-900 dark:text-blue-400 border border-blue-500/20 shrink-0">
+              {{ item.class_name }}
+            </span>
+          </div>
+          <div class="flex items-center justify-end gap-1 pt-1">
+            <button type="button" @click="openEditModal(item)" aria-label="Edit jadwal" class="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-zinc-800">
+              <Edit2 :size="16" />
+            </button>
+            <button type="button" @click="handleDeleteSchedule(item.id)" aria-label="Hapus jadwal" class="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30">
+              <Trash2 :size="16" />
+            </button>
+          </div>
+        </div>
+        <div v-if="filteredSchedules.length === 0" class="p-10 text-center text-slate-400 text-xs font-semibold">Tidak ada jadwal untuk filter ini.</div>
+      </div>
+
+      <!-- Desktop Schedule Table -->
+      <div class="hidden md:block overflow-x-auto">
       <table class="w-full text-left border-collapse">
         <thead>
           <tr class="border-b border-slate-100 dark:border-zinc-800 bg-slate-50/40 dark:bg-zinc-900/30 text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-400">
@@ -1750,6 +1780,7 @@ const handleDeclineSubstitution = async (substitutionId: string) => {
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
 
     <!-- Empty Selection State (when no school is loaded) -->

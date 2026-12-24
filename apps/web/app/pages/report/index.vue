@@ -365,7 +365,61 @@ const getStatusLabel = (status: string) => {
       </div>
 
       <div v-else class="bg-white dark:bg-zinc-900 border border-slate-200/60 dark:border-zinc-800/80 rounded-2xl overflow-hidden shadow-sm">
-        <div class="overflow-x-auto">
+        <!-- Mobile Report Card List -->
+        <div class="md:hidden divide-y divide-slate-100 dark:divide-zinc-800">
+          <div v-for="rep in reportsList" :key="'mr-' + rep.student_id" class="p-4 space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-bold text-sm text-slate-900 dark:text-zinc-100 truncate">{{ rep.full_name }}</p>
+                <p class="text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums mt-0.5">
+                  {{ rep.student_number || '-' }} / {{ rep.national_student_number || '-' }}
+                </p>
+              </div>
+              <span v-if="rep.report_id" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0" :class="getStatusBadgeClass(rep.status)">
+                {{ getStatusLabel(rep.status) }}
+              </span>
+              <span v-else class="text-[10px] font-bold text-rose-500 shrink-0">Belum Ada</span>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+              <NuxtLink
+                v-if="rep.report_id"
+                :to="'/report/' + rep.report_id + '?school_id=' + selectedSchoolId"
+                target="_blank"
+                class="flex-1 min-h-[40px] px-3 rounded-xl bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-zinc-200 text-xs font-bold flex items-center justify-center gap-1.5"
+              >
+                <Eye :size="14" /> Lihat
+              </NuxtLink>
+              <button
+                v-if="rep.report_id && rep.status === 'draft' && ['teacher', 'super_admin', 'user'].includes(currentUser?.role)"
+                type="button"
+                @click="handleStatusChange(rep.report_id, 'submitted')"
+                class="flex-1 min-h-[40px] px-3 rounded-xl bg-amber-500 text-white text-xs font-bold flex items-center justify-center gap-1"
+              >
+                <ArrowUpRight :size="14" /> Submit
+              </button>
+              <button
+                v-if="rep.report_id && rep.status === 'submitted' && ['principal', 'super_admin', 'user'].includes(currentUser?.role)"
+                type="button"
+                @click="handleStatusChange(rep.report_id, 'approved')"
+                class="flex-1 min-h-[40px] px-3 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center justify-center gap-1"
+              >
+                <ShieldCheck :size="14" /> Approve
+              </button>
+              <button
+                v-if="rep.report_id && rep.status === 'approved' && ['principal', 'super_admin', 'user'].includes(currentUser?.role)"
+                type="button"
+                @click="handleStatusChange(rep.report_id, 'published')"
+                class="flex-1 min-h-[40px] px-3 rounded-xl bg-blue-900 text-white text-xs font-bold flex items-center justify-center gap-1"
+              >
+                Publish
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Report Table -->
+        <div class="hidden md:block overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="border-b border-slate-100 dark:border-zinc-800/80 bg-slate-50/30 dark:bg-zinc-900/20 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500">
