@@ -253,8 +253,49 @@ const confirmDeleteParent = async () => {
         </button>
       </div>
 
-      <!-- Table View -->
-      <div class="overflow-x-auto">
+      <!-- Mobile Card List -->
+      <div class="md:hidden divide-y divide-slate-100 dark:divide-zinc-800">
+        <div v-for="parent in allParents" :key="'mp-' + parent.id" class="p-4 space-y-2.5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-900 dark:text-blue-300 flex items-center justify-center font-bold text-sm shrink-0">
+                {{ parent.name[0] }}
+              </div>
+              <div class="min-w-0">
+                <p class="font-bold text-sm text-slate-900 dark:text-zinc-100 truncate">{{ parent.name }}</p>
+                <p class="text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums truncate">{{ parent.phone || '-' }}</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-blue-50 text-blue-900 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-100 dark:border-blue-900 shrink-0">
+              {{ ['Father', 'Ayah'].includes(parent.relationship) ? 'Ayah' : ['Mother', 'Ibu'].includes(parent.relationship) ? 'Ibu' : 'Wali' }}
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <div class="min-w-0">
+              <span v-if="parent.data_type === 'unlinked'" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-400 text-[10px] font-bold border border-amber-200 dark:border-amber-900">
+                <UserMinus :size="11" /> Belum Terhubung
+              </span>
+              <p v-else class="text-xs font-semibold text-slate-700 dark:text-zinc-300 truncate">
+                Anak: {{ parent.student_name || '-' }} <span v-if="parent.class_name" class="text-slate-400 font-normal">({{ parent.class_name }})</span>
+              </p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" @click="handleEditParentClick(parent)" :aria-label="parent.data_type === 'unlinked' ? 'Hubungkan siswa' : 'Edit orang tua'" class="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-500 hover:text-blue-900 hover:bg-slate-100 dark:hover:bg-zinc-800">
+                <Edit2 :size="16" v-if="parent.data_type !== 'unlinked'" />
+                <Link2 :size="16" v-else />
+              </button>
+              <button v-if="parent.data_type !== 'unlinked'" type="button" @click="handleDeleteParent(parent.id)" aria-label="Putus relasi" class="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30">
+                <UserMinus :size="16" />
+              </button>
+            </div>
+          </div>
+        </div>
+        <div v-if="allParents.length === 0" class="py-12 text-center text-xs text-slate-400 font-medium">Tidak ada data orang tua ditemukan.</div>
+      </div>
+
+      <!-- Desktop Table View -->
+      <div class="hidden md:block overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="border-b border-slate-200/50 dark:border-zinc-850 bg-slate-50/60 dark:bg-zinc-900/60 text-[10px] font-bold uppercase tracking-wider text-slate-500">

@@ -219,8 +219,36 @@ const handleDeleteSubject = async (id: string) => {
       </div>
     </div>
 
-    <!-- Subjects Table -->
-    <div class="bg-white dark:bg-zinc-900/60 border border-slate-200/60 dark:border-zinc-800/80 rounded-xl overflow-hidden shadow-sm">
+    <!-- Subjects List (Mobile Cards) & Table (Desktop) -->
+    <div class="bg-white dark:bg-zinc-900/60 border border-slate-200/60 dark:border-zinc-800/80 rounded-2xl overflow-hidden shadow-sm">
+      <div class="md:hidden divide-y divide-slate-100 dark:divide-zinc-800/80">
+        <div v-for="sub in subjects" :key="'ms-' + sub.id" class="p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-900 dark:text-blue-400 flex items-center justify-center shrink-0">
+              <Bookmark :size="18" />
+            </div>
+            <div class="min-w-0">
+              <p class="font-bold text-sm text-slate-900 dark:text-zinc-100 truncate">{{ sub.name }}</p>
+              <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
+                <span class="font-mono text-[10px] font-bold text-slate-500 uppercase">{{ sub.code }}</span>
+                <span class="text-[10px] text-slate-400">· {{ sub.category_name || sub.type }}</span>
+                <span v-if="sub.level" class="text-[10px] text-slate-400">· Tk. {{ sub.level }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" @click="openEditModal(sub)" aria-label="Edit mapel" class="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-zinc-800">
+              <Edit2 :size="16" />
+            </button>
+            <button type="button" @click="handleDeleteSubject(sub.id)" aria-label="Hapus mapel" class="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30">
+              <Trash2 :size="16" />
+            </button>
+          </div>
+        </div>
+        <div v-if="subjects.length === 0" class="p-10 text-center text-slate-400 text-xs font-semibold">Belum ada data Mata Pelajaran.</div>
+      </div>
+
+      <div class="hidden md:block overflow-x-auto">
       <table class="w-full text-left border-collapse">
         <thead>
           <tr class="border-b border-slate-100 dark:border-zinc-800/80 bg-slate-50/30 dark:bg-zinc-900/20 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500">
@@ -283,6 +311,7 @@ const handleDeleteSubject = async (id: string) => {
           </tr>
         </tbody>
       </table>
+      </div>
       <AppPagination
         v-if="subjectsMeta"
         v-model:page="page"

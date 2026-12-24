@@ -201,8 +201,42 @@ const handleCloneSubmit = async () => {
       </div>
     </div>
 
-    <!-- Academic Years Table -->
-    <div class="bg-white dark:bg-zinc-900/60 border border-slate-200/60 dark:border-zinc-800/80 rounded-xl overflow-hidden shadow-sm">
+    <!-- Academic Years List (Mobile Cards) & Table (Desktop) -->
+    <div class="bg-white dark:bg-zinc-900/60 border border-slate-200/60 dark:border-zinc-800/80 rounded-2xl overflow-hidden shadow-sm">
+      <div class="md:hidden divide-y divide-slate-100 dark:divide-zinc-800/80">
+        <div v-for="year in academicYears" :key="'my-' + year.id" class="p-4 space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-900 dark:text-blue-400 flex items-center justify-center shrink-0">
+                <Calendar :size="18" />
+              </div>
+              <div class="min-w-0">
+                <p class="font-bold text-sm text-slate-900 dark:text-zinc-100 font-mono">{{ year.name }}</p>
+                <p class="text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums mt-0.5">{{ year.start_date }} – {{ year.end_date }}</p>
+              </div>
+            </div>
+            <span v-if="year.is_active" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 shrink-0">Aktif</span>
+            <span v-else class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-zinc-800 text-slate-500 border border-slate-200 dark:border-zinc-700 shrink-0">Nonaktif</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button v-if="!year.is_active" type="button" @click="handleActivateYear(year.id)" class="flex-1 min-h-[40px] px-3 rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 text-xs font-bold flex items-center justify-center gap-1">
+              <Play :size="13" /> Aktifkan
+            </button>
+            <button type="button" @click="openCloneModal(year.id)" class="flex-1 min-h-[40px] px-3 rounded-xl bg-blue-50 text-blue-900 dark:bg-blue-950/40 dark:text-blue-300 text-xs font-bold flex items-center justify-center gap-1">
+              <Copy :size="13" /> Salin Kelas
+            </button>
+            <button type="button" @click="openEditModal(year)" aria-label="Ubah tahun ajaran" class="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-zinc-800">
+              <Edit2 :size="16" />
+            </button>
+            <button type="button" @click="handleDeleteYear(year.id)" :disabled="year.is_active" aria-label="Hapus tahun ajaran" class="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 disabled:opacity-30">
+              <Trash2 :size="16" />
+            </button>
+          </div>
+        </div>
+        <div v-if="academicYears.length === 0" class="p-10 text-center text-slate-400 text-xs font-semibold">Belum ada data Tahun Ajaran.</div>
+      </div>
+
+      <div class="hidden md:block overflow-x-auto">
       <table class="w-full text-left border-collapse">
         <thead>
           <tr class="border-b border-slate-100 dark:border-zinc-800/80 bg-slate-50/30 dark:bg-zinc-900/20 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500">
@@ -259,6 +293,7 @@ const handleCloneSubmit = async () => {
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
 
     <!-- Create Modal -->
