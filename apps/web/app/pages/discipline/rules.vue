@@ -144,9 +144,34 @@ const handleDeleteRule = async (id: string) => {
       </div>
     </div>
 
-    <!-- Rules Table -->
+    <!-- Rules List (Mobile Cards) & Table (Desktop) -->
     <BaseCard class="overflow-hidden border-slate-200/60 dark:border-zinc-800/80 shadow-sm">
-      <div class="overflow-x-auto">
+      <div class="md:hidden divide-y divide-slate-100 dark:divide-zinc-800/60 -mx-4 sm:mx-0">
+        <div v-for="rule in pointRules" :key="'mr-' + rule.id" class="p-4 flex items-start justify-between gap-3">
+          <div class="min-w-0 space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-mono text-[10px] font-bold text-slate-500">{{ rule.rule_code }}</span>
+              <span v-if="rule.category === 'violation'" class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-400">Pelanggaran</span>
+              <span v-else class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">Prestasi</span>
+            </div>
+            <p class="font-bold text-sm text-slate-900 dark:text-zinc-100 leading-snug">{{ rule.name }}</p>
+            <p class="font-mono tabular-nums text-xs font-extrabold" :class="rule.category === 'violation' ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'">
+              {{ rule.category === 'violation' ? '-' : '+' }}{{ rule.point_value }} poin
+            </p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" @click="openEditModal(rule)" aria-label="Edit aturan" class="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-500 hover:bg-blue-50 dark:hover:bg-blue-950/20">
+              <Edit2 :size="16" />
+            </button>
+            <button type="button" @click="handleDeleteRule(rule.id)" aria-label="Hapus aturan" class="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/20">
+              <Trash2 :size="16" />
+            </button>
+          </div>
+        </div>
+        <div v-if="pointRules.length === 0" class="py-10 text-center text-xs text-slate-500">Belum ada aturan poin.</div>
+      </div>
+
+      <div class="hidden md:block overflow-x-auto">
         <table class="w-full text-sm text-left">
           <thead class="text-xs text-slate-500 dark:text-zinc-400 bg-slate-50 dark:bg-zinc-900/50 border-b border-slate-200 dark:border-zinc-800">
             <tr>

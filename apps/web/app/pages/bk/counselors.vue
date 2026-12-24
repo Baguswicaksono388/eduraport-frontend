@@ -139,9 +139,32 @@ const confirmDeleteCounselor = async () => {
       </div>
     </div>
 
-    <!-- List Guru BK -->
+    <!-- List Guru BK (Mobile Cards & Desktop Table) -->
     <BaseCard class="overflow-hidden border-slate-200/60 dark:border-zinc-800/80 shadow-sm">
-      <div class="overflow-x-auto">
+      <div class="md:hidden divide-y divide-slate-100 dark:divide-zinc-800/60 -mx-4 sm:mx-0">
+        <div v-for="counselor in counselors" :key="'mc-' + counselor.id" class="p-4 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="font-bold text-sm text-slate-900 dark:text-zinc-100 truncate">{{ counselor.teacher_name || '-' }}</p>
+            <p class="text-[11px] text-slate-500 tabular-nums mt-0.5">{{ counselor.nip || 'Tanpa NIP' }}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              @click="handleToggleStatus(counselor)"
+              class="min-h-[36px] px-2.5 rounded-full text-[11px] font-bold border"
+              :class="counselor.is_active ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20' : 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/20'"
+            >
+              {{ counselor.is_active ? 'Aktif' : 'Nonaktif' }}
+            </button>
+            <button type="button" @click="handleDeleteCounselor(counselor)" aria-label="Hapus guru BK" class="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10">
+              <Trash2 class="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+        <div v-if="counselors.length === 0" class="py-10 text-center text-xs text-slate-500">Belum ada data Guru BK.</div>
+      </div>
+
+      <div class="hidden md:block overflow-x-auto">
         <table class="w-full text-sm text-left">
           <thead class="text-xs text-slate-500 dark:text-zinc-400 bg-slate-50 dark:bg-zinc-900/50 border-b border-slate-200 dark:border-zinc-800">
             <tr>

@@ -410,6 +410,60 @@ const menuGroups = computed(() => {
   return groups
 })
 
+const getMobileShortLabel = (label: string) => {
+  const map: Record<string, string> = {
+    'Foundation Workspace': 'Yayasan',
+    'Platform Cockpit': 'Cockpit',
+    'Portal Orang Tua': 'Beranda',
+    'Dashboard Eksekutif': 'Analitik',
+    'Kelola Paket & Layanan': 'Paket',
+    'QR Scanner PWA': 'Scan QR',
+    'Unit Sekolah': 'Sekolah',
+    'Master Akademik': 'Akademik',
+    'Data Siswa': 'Siswa',
+    'Data Orang Tua': 'Wali',
+    'Pengumuman Sekolah': 'Info',
+    'Absensi Siswa': 'Absensi',
+    'Analitik & Audit Absensi': 'Audit Absen',
+    'Izin Siswa (Wali Murid)': 'Izin Siswa',
+    'Pengaturan Absensi': 'Atur Absen',
+    'PPDB Online': 'PPDB',
+    'Guru & Staf': 'Guru',
+    'Absensi Guru & Staf': 'Absen Guru',
+    'Jadwal Pelajaran': 'Jadwal',
+    'Cuti & Izin Guru': 'Cuti Guru',
+    'Dashboard BK': 'BK',
+    'Data Guru BK': 'Guru BK',
+    'Sesi Konseling': 'Konseling',
+    'Rekap Poin Siswa': 'Poin',
+    'Aturan Poin': 'Aturan',
+    'AI Asisten Guru': 'AI Asisten',
+    'Skema Penilaian': 'Skema',
+    'Penilaian TK & Anekdot': 'Nilai TK',
+    'Input Nilai Mapel': 'Input Nilai',
+    'Analitik & Rekap': 'Rekap Nilai',
+    'Rapor Wali Kelas': 'Wali Kelas',
+    'Tahfidz & Pesantren': 'Tahfidz',
+    'Template Rapor': 'Template',
+    'Cetak Rapor': 'Rapor',
+    'Keuangan & SPP': 'Keuangan',
+    'Inventaris Aset': 'Aset',
+    'WA Gateway': 'WhatsApp',
+    'Beranda Portal': 'Beranda',
+    'Kehadiran Anak': 'Presensi',
+    'Nilai & Akademik': 'Nilai',
+    'Tahfidz & Ibadah': 'Tahfidz',
+    'Tagihan & SPP': 'Tagihan',
+    'Dompet Digital': 'Dompet',
+    'Permohonan Izin / Sakit': 'Izin',
+    'Konsultasi Guru (PTM)': 'PTM',
+    'Pesan Guru': 'Pesan',
+    'Pengaturan Notifikasi': 'Notifikasi',
+    'Log Keamanan': 'Keamanan'
+  }
+  return map[label] || label
+}
+
 const filteredMenuGroups = computed(() => {
   const query = menuSearchQuery.value.trim().toLowerCase()
 
@@ -440,7 +494,7 @@ const filteredMenuGroups = computed(() => {
 <template>
   <div class="min-h-dvh bg-slate-50/50 dark:bg-zinc-950 text-slate-800 dark:text-zinc-100 flex font-sans">
     
-    <!-- Mobile Sidebar Drawer -->
+    <!-- Native Mobile App "Semua Menu" Bottom Sheet -->
     <Transition
       enter-active-class="transition-opacity duration-200 ease-out"
       enter-from-class="opacity-0"
@@ -452,161 +506,141 @@ const filteredMenuGroups = computed(() => {
       <div
         v-if="isMobileMenuOpen"
         @click="isMobileMenuOpen = false"
-        class="lg:hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs"
+        class="lg:hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs"
         aria-hidden="true"
       ></div>
     </Transition>
 
     <Transition
-      enter-active-class="transition-transform duration-200 ease-out"
-      enter-from-class="-translate-x-full"
-      enter-to-class="translate-x-0"
-      leave-active-class="transition-transform duration-150 ease-in"
-      leave-from-class="translate-x-0"
-      leave-to-class="-translate-x-full"
+      enter-active-class="transition-transform duration-250 ease-out"
+      enter-from-class="translate-y-full"
+      enter-to-class="translate-y-0"
+      leave-active-class="transition-transform duration-200 ease-in"
+      leave-from-class="translate-y-0"
+      leave-to-class="translate-y-full"
     >
-      <aside
+      <section
         v-if="isMobileMenuOpen"
         role="dialog"
         aria-modal="true"
-        aria-label="Menu Navigasi"
-        class="lg:hidden fixed inset-y-0 left-0 z-50 flex flex-col w-72 max-w-[85vw] h-full bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 px-5 pt-[calc(1rem+env(safe-area-inset-top,0px))] pb-[calc(1rem+env(safe-area-inset-bottom,0px))] shadow-2xl border-r border-slate-200 dark:border-slate-800"
+        aria-label="Semua Menu"
+        class="lg:hidden fixed inset-x-0 bottom-0 z-50 flex flex-col max-h-[90dvh] rounded-t-3xl bg-[#F7F6F1] dark:bg-[#0D1117] text-[#0F172A] dark:text-slate-100 shadow-2xl border-t border-[#DEDAD0] dark:border-[#252D3D] pb-[env(safe-area-inset-bottom,0px)]"
       >
-        <!-- Close Button -->
-        <button 
-          type="button"
-          @click="isMobileMenuOpen = false" 
-          aria-label="Tutup menu navigasi"
-          class="absolute top-[calc(0.75rem+env(safe-area-inset-top,0px))] right-3 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 active:bg-slate-200/70 transition-colors"
-        >
-          <X :size="20" />
-        </button>
-
-        <!-- Logo / School Branding -->
-        <div class="flex items-center gap-3 mb-5 px-1">
-          <div class="w-10 h-10 bg-blue-900 dark:bg-blue-600 rounded-lg flex items-center justify-center shadow-sm shrink-0">
-            <GraduationCap class="text-white" :size="20" />
-          </div>
-          <div class="min-w-0">
-            <h1 class="text-base font-bold tracking-tight text-slate-900 dark:text-white leading-tight truncate">EduRaport</h1>
-            <span v-if="!isSoloTeacher" class="text-[9px] uppercase tracking-wider text-amber-500 font-bold block">Portal E-Raport</span>
-            <B2cSoloBadge v-if="isSoloTeacher" class="mt-0.5" />
-          </div>
+        <!-- Grab Handle -->
+        <div class="pt-2.5 pb-1 flex justify-center shrink-0">
+          <span class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700" aria-hidden="true"></span>
         </div>
 
-        <!-- Quick Menu Search -->
-        <div class="mb-3 px-1">
+        <!-- Sheet Header -->
+        <div class="flex items-center justify-between px-4 pb-2 shrink-0">
+          <h2 class="text-base font-bold text-[#0F2942] dark:text-slate-100">Semua Menu</h2>
+          <button
+            type="button"
+            @click="isMobileMenuOpen = false"
+            aria-label="Tutup menu"
+            class="min-h-[44px] min-w-[44px] -mr-2 flex items-center justify-center rounded-full text-slate-500 hover:bg-slate-200/70 dark:text-slate-400 dark:hover:bg-slate-800 transition-colors"
+          >
+            <X :size="20" />
+          </button>
+        </div>
+
+        <!-- Scrollable Sheet Body -->
+        <div class="flex-1 overflow-y-auto px-4 pb-5 space-y-4">
+          <!-- Profile Card -->
+          <div class="bg-[#FDFCF9] dark:bg-[#131820] border border-[#DEDAD0] dark:border-[#252D3D] rounded-2xl p-3.5 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-[#0F2942] text-white flex items-center justify-center font-bold text-sm uppercase shrink-0">
+              {{ user?.full_name?.substring(0, 2) || 'GU' }}
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-bold text-[#0F172A] dark:text-slate-100 truncate">{{ user?.full_name || 'Guest User' }}</p>
+              <p class="text-[11px] uppercase tracking-wider text-[#64748B] dark:text-slate-400 font-semibold">{{ user?.role || 'Guest' }}</p>
+            </div>
+            <button
+              v-if="canInstall"
+              type="button"
+              @click="openPwaPrompt(); isMobileMenuOpen = false"
+              class="min-h-[38px] px-3 rounded-xl bg-[#0F2942] dark:bg-[#1D4ED8] text-white text-[11px] font-bold flex items-center gap-1.5 shrink-0 active:scale-95 transition"
+            >
+              <Smartphone :size="14" /> Pasang
+            </button>
+          </div>
+
+          <!-- Search Input -->
           <div class="relative">
-            <Search :size="13" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 pointer-events-none" />
-            <input 
+            <Search :size="15" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748B] pointer-events-none" />
+            <input
               v-model="menuSearchQuery"
               type="text"
-              placeholder="Cari menu & fitur..."
-              class="w-full pl-8 pr-10 py-2.5 sm:py-1.5 text-base sm:text-xs rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-700 transition-all"
+              placeholder="Cari menu..."
+              class="w-full min-h-[44px] pl-10 pr-10 py-2 text-base rounded-2xl bg-[#FDFCF9] dark:bg-[#131820] border border-[#DEDAD0] dark:border-[#252D3D] text-[#0F172A] dark:text-slate-100 placeholder:text-[#64748B] focus:outline-none focus:border-[#1D4ED8]"
             />
-            <button 
+            <button
               v-if="menuSearchQuery"
               @click="menuSearchQuery = ''"
               type="button"
-              aria-label="Hapus pencarian menu"
-              class="absolute right-0 top-1/2 -translate-y-1/2 min-h-[40px] min-w-[40px] flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded"
+              aria-label="Hapus pencarian"
+              class="absolute right-1 top-1/2 -translate-y-1/2 min-h-[40px] min-w-[40px] flex items-center justify-center text-[#64748B] rounded-full"
             >
-              <X :size="14" />
+              <X :size="16" />
             </button>
           </div>
-        </div>
 
-        <!-- Navigation Links -->
-        <nav class="flex-1 overflow-y-auto pr-1 pb-4">
-          <div v-if="filteredMenuGroups.length === 0" class="text-center py-8 px-3">
-            <p class="text-xs text-slate-400 dark:text-slate-500">Tidak ada menu untuk "{{ menuSearchQuery }}"</p>
-            <button 
-              @click="menuSearchQuery = ''"
-              class="mt-2 text-xs font-semibold text-blue-800 dark:text-blue-400 hover:underline"
-            >
+          <!-- Empty Search -->
+          <div v-if="filteredMenuGroups.length === 0" class="text-center py-8">
+            <p class="text-xs text-[#64748B]">Tidak ada menu untuk "{{ menuSearchQuery }}"</p>
+            <button type="button" @click="menuSearchQuery = ''" class="mt-2 text-xs font-bold text-[#1D4ED8] dark:text-blue-400">
               Reset Pencarian
             </button>
           </div>
 
-          <div v-for="(group, gIdx) in filteredMenuGroups" :key="gIdx" class="mb-3.5">
-            <div class="px-2.5 mb-1.5">
-              <h3 class="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ group.title }}</h3>
-            </div>
-            <div class="space-y-1">
-              <template v-for="(item, iIdx) in group.items" :key="item.to">
-                <NuxtLink 
-                  :to="item.to"
-                  :target="item.external ? '_blank' : undefined"
-                  @click="isMobileMenuOpen = false"
-                  class="group relative flex flex-col gap-0.5 px-3 py-2 rounded-xl transition-all duration-200"
-                  :class="item.customClass || 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/90 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/60'"
-                  active-class="!bg-blue-900 dark:!bg-blue-600 !text-white shadow-sm"
-                >
-                  <div class="flex items-center justify-between w-full gap-1.5">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                      <component :is="item.icon" :size="16" class="shrink-0 transition-transform group-hover:scale-110" /> 
-                      <span class="text-xs font-semibold tracking-wide truncate">{{ item.label }}</span>
-                    </div>
-                    <span 
-                      v-if="item.badge" 
-                      class="text-[9px] font-bold px-1.5 py-0.5 rounded border shrink-0 transition-colors uppercase tracking-wider leading-none"
-                      :class="[
-                        getBadgeClass(item.badge),
-                        'group-[.router-link-active]:!bg-white/20 group-[.router-link-active]:!text-white group-[.router-link-active]:!border-white/30'
-                      ]"
-                    >
-                      {{ item.badge }}
-                    </span>
-                  </div>
-                  <p 
-                    v-if="item.subtitle" 
-                    class="text-[10px] pl-[26px] truncate leading-tight transition-colors text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300 group-[.router-link-active]:!text-blue-100"
-                  >
-                    {{ item.subtitle }}
-                  </p>
-                </NuxtLink>
-              </template>
+          <!-- Grouped 4-Column Icon Grids (Native App Style) -->
+          <div
+            v-for="(group, gIdx) in filteredMenuGroups"
+            :key="gIdx"
+            class="bg-[#FDFCF9] dark:bg-[#131820] border border-[#DEDAD0] dark:border-[#252D3D] rounded-2xl p-3.5"
+          >
+            <h3 class="text-[11px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider mb-3 px-1">
+              {{ group.title }}
+            </h3>
+            <div class="grid grid-cols-4 gap-y-3 gap-x-1">
+              <NuxtLink
+                v-for="item in group.items"
+                :key="item.to"
+                :to="item.to"
+                :target="item.external ? '_blank' : undefined"
+                @click="isMobileMenuOpen = false"
+                class="flex flex-col items-center justify-start gap-1.5 py-1.5 px-1 rounded-xl active:scale-95 hover:bg-[#EFECE4]/60 dark:hover:bg-[#1A202B] transition min-h-[72px]"
+                active-class="!bg-blue-50 dark:!bg-blue-950/50 text-[#1D4ED8] dark:text-blue-300"
+              >
+                <div class="w-11 h-11 rounded-2xl bg-[#F7F6F1] dark:bg-[#1A202B] border border-[#DEDAD0]/70 dark:border-[#252D3D] flex items-center justify-center text-[#0F2942] dark:text-blue-300 shrink-0">
+                  <component :is="item.icon" :size="20" />
+                </div>
+                <span class="text-[11px] font-semibold text-center leading-tight line-clamp-2 text-[#0F172A] dark:text-slate-200">
+                  {{ getMobileShortLabel(item.label) }}
+                </span>
+              </NuxtLink>
             </div>
           </div>
-        </nav>
 
-        <!-- Sidebar Footer -->
-        <div class="pt-6 border-t border-slate-200 dark:border-slate-800">
-          <div class="flex items-center justify-between mb-4 px-2">
-            <div class="truncate pr-2">
-              <p class="text-xs font-bold text-slate-900 dark:text-white truncate">{{ user?.full_name || 'Guest User' }}</p>
-              <p class="text-[9px] uppercase tracking-wider text-slate-500 font-bold">{{ user?.role || 'Guest' }}</p>
-            </div>
-            <div class="w-8 h-8 rounded-full bg-blue-900/10 dark:bg-blue-400/10 border border-blue-900/20 dark:border-blue-400/20 flex items-center justify-center text-[10px] font-bold text-blue-900 dark:text-blue-400 uppercase">
-              {{ user?.full_name?.substring(0, 2) || 'GU' }}
-            </div>
+          <!-- Account Actions Row -->
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button
+              type="button"
+              @click="showChangePasswordModal = true; isMobileMenuOpen = false"
+              class="min-h-[46px] px-4 rounded-2xl bg-[#FDFCF9] dark:bg-[#131820] border border-[#DEDAD0] dark:border-[#252D3D] text-xs font-bold text-[#0F172A] dark:text-slate-200 flex items-center justify-center gap-2 active:scale-[0.98] transition"
+            >
+              <Key :size="15" /> Ubah Password
+            </button>
+            <button
+              type="button"
+              @click="logout(); isMobileMenuOpen = false"
+              class="min-h-[46px] px-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50 text-xs font-bold text-rose-700 dark:text-rose-400 flex items-center justify-center gap-2 active:scale-[0.98] transition"
+            >
+              <LogOut :size="15" /> Keluar
+            </button>
           </div>
-          <!-- PWA Install Action in Mobile Drawer -->
-          <button 
-            v-if="canInstall"
-            type="button"
-            @click="openPwaPrompt(); isMobileMenuOpen = false" 
-            class="flex w-full items-center gap-2.5 px-3.5 min-h-[44px] rounded-xl bg-blue-900 dark:bg-blue-600 text-white hover:bg-blue-800 dark:hover:bg-blue-500 active:scale-[0.99] transition text-xs font-bold mb-2 cursor-pointer select-none"
-          >
-            <Smartphone :size="16" class="text-blue-200" />
-            <span class="flex-1 text-left">Pasang di HP</span>
-          </button>
-          <button 
-            @click="showChangePasswordModal = true; isMobileMenuOpen = false" 
-            class="flex w-full items-center gap-3 px-4 min-h-[44px] rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/60 transition-colors text-xs font-bold mb-1"
-          >
-            <Key :size="16" />
-            <span>Ubah Password</span>
-          </button>
-          <button 
-            @click="logout(); isMobileMenuOpen = false" 
-            class="flex w-full items-center gap-3 px-4 min-h-[44px] rounded-lg text-slate-600 hover:text-rose-600 hover:bg-rose-50 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-rose-500/10 transition-colors text-xs font-bold"
-          >
-            <LogOut :size="16" />
-            <span>Keluar Portal</span>
-          </button>
         </div>
-      </aside>
+      </section>
     </Transition>
 
     <!-- Sidebar for Desktop -->
