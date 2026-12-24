@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Users, Plus, Trash2, Edit2, School, Search, Download, Upload, FileSpreadsheet, X, CheckCircle, AlertCircle, LayoutGrid, History, TrendingUp, QrCode, Printer, RefreshCw, AlertTriangle } from 'lucide-vue-next'
+import { Users, Plus, Trash2, Edit2, School, Search, Download, Upload, FileSpreadsheet, X, CheckCircle, AlertCircle, LayoutGrid, History, TrendingUp, QrCode, Printer, RefreshCw, AlertTriangle, SlidersHorizontal, MoreHorizontal } from 'lucide-vue-next'
 import QrcodeVue from 'qrcode.vue'
 import { BaseCard, BaseButton, BaseModal, BaseInput, BaseDateInput } from '@eduraport/ui'
 import { useStudent } from '../../composables/useStudent'
@@ -529,99 +529,132 @@ const filteredStudents = computed(() => {
 // Stats
 const studentsWithClass = computed(() => students.value.filter(s => s.class_id).length)
 const studentsWithoutClass = computed(() => students.value.filter(s => !s.class_id).length)
+const showMobileFilters = ref(false)
+const showMobileMoreActions = ref(false)
 </script>
 
 <template>
-  <div class="space-y-8 animate-in fade-in duration-500">
-    <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>
+  <div class="space-y-3 sm:space-y-6 animate-in fade-in duration-500">
+    <!-- Header: Compact on Mobile (1 Primary + Overflow) -->
+    <div class="flex items-center justify-between gap-2">
+      <div class="hidden sm:block">
         <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">Kelola Siswa</h2>
         <p class="text-xs text-slate-500 dark:text-zinc-400">Kelola profil murid, penempatan kelas, data fisik, dan detail orang tua siswa.</p>
       </div>
-      <div class="flex items-center gap-2 flex-wrap">
-        <BaseButton variant="outline" @click="handleDownloadTemplate" :disabled="!selectedSchoolId || downloadLoading" class="py-2.5 px-4 text-xs font-bold">
-          <Download class="mr-1.5" :size="14" />
-          {{ downloadLoading ? 'Mengunduh...' : 'Unduh Template' }}
-        </BaseButton>
-        <BaseButton variant="outline" @click="showImportModal = true" :disabled="!selectedSchoolId" class="py-2.5 px-4 text-xs font-bold">
-          <Upload class="mr-1.5" :size="14" /> Import Excel
-        </BaseButton>
-        <BaseButton variant="outline" @click="openMassPromotionModal()" :disabled="!selectedSchoolId" class="py-2.5 px-4 text-xs font-bold border-blue-200 text-blue-900 hover:bg-blue-50/60 dark:border-blue-800 dark:text-blue-400 dark:hover:bg-blue-950/40">
-          <TrendingUp class="mr-1.5" :size="14" /> Naik Kelas Massal
-        </BaseButton>
-        <BaseButton variant="primary" @click="showCreateModal = true; resetCreateForm()" :disabled="!selectedSchoolId" class="py-2.5 px-4 text-xs font-bold">
-          <Plus class="mr-1.5" :size="14" /> Siswa Baru
+      <div class="flex items-center gap-2 w-full sm:w-auto sm:flex-wrap justify-between sm:justify-end">
+        <!-- Mobile Overflow Button -->
+        <button
+          type="button"
+          @click="showMobileMoreActions = !showMobileMoreActions"
+          :aria-expanded="showMobileMoreActions"
+          class="sm:hidden min-h-[42px] px-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs font-bold text-slate-700 dark:text-zinc-200 flex items-center gap-1.5"
+        >
+          <MoreHorizontal :size="16" /> Lainnya
+        </button>
+
+        <!-- Desktop Secondary Actions -->
+        <div class="hidden sm:flex items-center gap-2 flex-wrap">
+          <BaseButton variant="outline" @click="handleDownloadTemplate" :disabled="!selectedSchoolId || downloadLoading" class="py-2.5 px-4 text-xs font-bold">
+            <Download class="mr-1.5" :size="14" />
+            {{ downloadLoading ? 'Mengunduh...' : 'Unduh Template' }}
+          </BaseButton>
+          <BaseButton variant="outline" @click="showImportModal = true" :disabled="!selectedSchoolId" class="py-2.5 px-4 text-xs font-bold">
+            <Upload class="mr-1.5" :size="14" /> Import Excel
+          </BaseButton>
+          <BaseButton variant="outline" @click="openMassPromotionModal()" :disabled="!selectedSchoolId" class="py-2.5 px-4 text-xs font-bold border-blue-200 text-blue-900 hover:bg-blue-50/60 dark:border-blue-800 dark:text-blue-400 dark:hover:bg-blue-950/40">
+            <TrendingUp class="mr-1.5" :size="14" /> Naik Kelas Massal
+          </BaseButton>
+        </div>
+
+        <BaseButton variant="primary" @click="showCreateModal = true; resetCreateForm()" :disabled="!selectedSchoolId" class="min-h-[42px] sm:min-h-0 py-2.5 px-4 text-xs font-bold">
+          <Plus class="mr-1.5" :size="15" /> Siswa Baru
         </BaseButton>
       </div>
     </div>
 
-    <!-- Stats Cards -->
-    <div class="grid grid-cols-3 gap-4" v-if="selectedSchoolId">
-      <div class="bg-white/80 dark:bg-zinc-900/80 rounded-xl border border-slate-200/60 dark:border-zinc-800 p-4 backdrop-blur-md">
-        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500">Total Siswa</p>
-        <p class="text-3xl font-black text-slate-900 dark:text-zinc-100 mt-1">{{ totalStudents }}</p>
+    <!-- Mobile Secondary Actions Tray -->
+    <div v-if="showMobileMoreActions" class="sm:hidden grid grid-cols-3 gap-2">
+      <button type="button" @click="handleDownloadTemplate(); showMobileMoreActions = false" :disabled="!selectedSchoolId || downloadLoading" class="min-h-[42px] px-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-[11px] font-bold text-slate-700 dark:text-zinc-200 flex items-center justify-center gap-1 disabled:opacity-40">
+        <Download :size="13" /> Template
+      </button>
+      <button type="button" @click="showImportModal = true; showMobileMoreActions = false" :disabled="!selectedSchoolId" class="min-h-[42px] px-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-[11px] font-bold text-slate-700 dark:text-zinc-200 flex items-center justify-center gap-1 disabled:opacity-40">
+        <Upload :size="13" /> Import
+      </button>
+      <button type="button" @click="openMassPromotionModal(); showMobileMoreActions = false" :disabled="!selectedSchoolId" class="min-h-[42px] px-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 text-[11px] font-bold text-blue-900 dark:text-blue-300 flex items-center justify-center gap-1 disabled:opacity-40">
+        <TrendingUp :size="13" /> Naik Kelas
+      </button>
+    </div>
+
+    <!-- Stats Strip (Compact 3-Col Hairline on Mobile, Cards on Desktop) -->
+    <div v-if="selectedSchoolId" class="bg-white/80 dark:bg-zinc-900/80 rounded-2xl border border-slate-200/60 dark:border-zinc-800 grid grid-cols-3 divide-x divide-slate-200/70 dark:divide-zinc-800 overflow-hidden sm:bg-transparent sm:dark:bg-transparent sm:border-0 sm:divide-x-0 sm:gap-4">
+      <div class="p-2.5 sm:p-4 text-center sm:text-left sm:bg-white/80 sm:dark:bg-zinc-900/80 sm:rounded-xl sm:border sm:border-slate-200/60 sm:dark:border-zinc-800">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">Total</p>
+        <p class="font-mono tabular-nums text-lg sm:text-3xl font-black text-slate-900 dark:text-zinc-100 sm:mt-1">{{ totalStudents }}</p>
       </div>
-      <div class="bg-emerald-50/80 dark:bg-emerald-950/30 rounded-xl border border-emerald-100 dark:border-emerald-900/50 p-4 backdrop-blur-md">
-        <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-500">Sudah di Kelas</p>
-        <p class="text-3xl font-black text-emerald-700 dark:text-emerald-400 mt-1">{{ studentsWithClass }}</p>
+      <div class="p-2.5 sm:p-4 text-center sm:text-left sm:bg-emerald-50/80 sm:dark:bg-emerald-950/30 sm:rounded-xl sm:border sm:border-emerald-100 sm:dark:border-emerald-900/50">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Di Kelas</p>
+        <p class="font-mono tabular-nums text-lg sm:text-3xl font-black text-emerald-700 dark:text-emerald-400 sm:mt-1">{{ studentsWithClass }}</p>
       </div>
-      <div class="bg-amber-50/80 dark:bg-amber-950/30 rounded-xl border border-amber-100 dark:border-amber-900/50 p-4 backdrop-blur-md">
-        <p class="text-[10px] font-bold uppercase tracking-widest text-amber-500">Belum di Kelas</p>
-        <p class="text-3xl font-black text-amber-700 dark:text-amber-400 mt-1">{{ studentsWithoutClass }}</p>
+      <div class="p-2.5 sm:p-4 text-center sm:text-left sm:bg-amber-50/80 sm:dark:bg-amber-950/30 sm:rounded-xl sm:border sm:border-amber-100 sm:dark:border-amber-900/50">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Belum</p>
+        <p class="font-mono tabular-nums text-lg sm:text-3xl font-black text-amber-700 dark:text-amber-400 sm:mt-1">{{ studentsWithoutClass }}</p>
       </div>
     </div>
 
-    <!-- Filters Bar -->
-    <div class="flex flex-col md:flex-row gap-4 bg-white/80 dark:bg-zinc-900/80 p-4 rounded-lg border border-slate-200/60 dark:border-zinc-800 shadow-[0_2px_12px_-3px_rgba(0,0,0,0.03)] backdrop-blur-md">
-      <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Foundation Selection -->
-        <div class="flex flex-col gap-1.5">
+    <!-- Search + Collapsible Filter Bar -->
+    <div class="bg-white/80 dark:bg-zinc-900/80 p-3 sm:p-4 rounded-2xl border border-slate-200/60 dark:border-zinc-800 shadow-[0_2px_12px_-3px_rgba(0,0,0,0.03)] space-y-3">
+      <!-- Top Row: Search + Mobile Filter Toggle -->
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1">
+          <Search class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" :size="15" />
+          <input 
+            v-model="searchQuery"
+            type="text" 
+            placeholder="Cari nama, NIS, atau NISN..." 
+            class="w-full min-h-[42px] bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl pl-9 pr-3 py-2 text-base sm:text-xs font-semibold transition-all outline-none focus:border-blue-900"
+          />
+        </div>
+        <button
+          type="button"
+          @click="showMobileFilters = !showMobileFilters"
+          class="md:hidden min-h-[42px] px-3.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 shrink-0 transition-colors"
+          :class="showMobileFilters ? 'bg-blue-900 text-white border-blue-900' : 'bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-200 border-slate-200 dark:border-zinc-800'"
+        >
+          <SlidersHorizontal :size="14" /> Filter
+        </button>
+      </div>
+
+      <!-- Filter Selects (Hidden on mobile until toggled) -->
+      <div :class="[showMobileFilters ? 'grid' : 'hidden md:grid', 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1 border-t md:border-t-0 border-slate-100 dark:border-zinc-800']">
+        <div class="flex flex-col gap-1">
           <label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-400 pl-1">Yayasan</label>
-          <select v-model="selectedFoundationId" class="bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 py-2 text-xs font-semibold outline-none transition-all focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10 text-slate-900 dark:text-zinc-100">
+          <select v-model="selectedFoundationId" class="min-h-[42px] bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl px-3 py-2 text-base sm:text-xs font-semibold outline-none focus:border-blue-900 text-slate-900 dark:text-zinc-100">
             <option v-for="f in foundations" :key="f.id" :value="f.id">{{ f.name }}</option>
           </select>
         </div>
 
-        <!-- School Selection -->
-        <div class="flex flex-col gap-1.5">
+        <div class="flex flex-col gap-1">
           <label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-400 pl-1">Unit Sekolah</label>
-          <select v-model="selectedSchoolId" class="bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 py-2 text-xs font-semibold outline-none transition-all focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10 text-slate-900 dark:text-zinc-100">
+          <select v-model="selectedSchoolId" class="min-h-[42px] bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl px-3 py-2 text-base sm:text-xs font-semibold outline-none focus:border-blue-900 text-slate-900 dark:text-zinc-100">
             <option v-for="s in schools" :key="s.id" :value="s.id">{{ s.name }} ({{ s.level }})</option>
           </select>
         </div>
 
-        <!-- Academic Year filter -->
-        <div class="flex flex-col gap-1.5">
+        <div class="flex flex-col gap-1">
           <label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-400 pl-1">Tahun Ajaran</label>
-          <select v-model="selectedAcademicYearId" class="bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 py-2 text-xs font-semibold outline-none transition-all focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10 text-slate-900 dark:text-zinc-100">
+          <select v-model="selectedAcademicYearId" class="min-h-[42px] bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl px-3 py-2 text-base sm:text-xs font-semibold outline-none focus:border-blue-900 text-slate-900 dark:text-zinc-100">
             <option value="">Semua Tahun Ajaran</option>
             <option v-for="y in academicYears" :key="y.id" :value="y.id">{{ y.name }}</option>
           </select>
         </div>
 
-        <!-- Class filter -->
-        <div class="flex flex-col gap-1.5">
+        <div class="flex flex-col gap-1">
           <label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-400 pl-1">Filter Kelas</label>
-          <select v-model="selectedClassFilter" class="bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 py-2 text-xs font-semibold outline-none transition-all focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10 text-slate-900 dark:text-zinc-100">
+          <select v-model="selectedClassFilter" class="min-h-[42px] bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl px-3 py-2 text-base sm:text-xs font-semibold outline-none focus:border-blue-900 text-slate-900 dark:text-zinc-100">
             <option value="">Semua Kelas</option>
             <option value="__none__">— Belum di Kelas —</option>
             <option v-for="c in filteredClasses" :key="c.id" :value="c.id">{{ c.class_name }} ({{ c.level }})</option>
           </select>
-        </div>
-      </div>
-
-      <!-- Search Input -->
-      <div class="flex flex-col gap-1.5 md:w-72 justify-end">
-        <label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-400 pl-1 invisible">Cari</label>
-        <div class="relative">
-          <Search class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" :size="14" />
-          <input 
-            v-model="searchQuery"
-            type="text" 
-            placeholder="Cari siswa, NIS, NISN, atau RFID..." 
-            class="w-full bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg pl-9 pr-4 py-2 text-xs font-semibold transition-all outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10"
-          />
         </div>
       </div>
     </div>

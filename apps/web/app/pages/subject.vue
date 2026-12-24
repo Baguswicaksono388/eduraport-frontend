@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useSchoolContext } from '../composables/useSchoolContext'
-import { BookOpen, Plus, Trash2, Edit2, ShieldAlert, CheckCircle2, Bookmark } from 'lucide-vue-next'
+import { BookOpen, Plus, Trash2, Edit2, ShieldAlert, CheckCircle2, Bookmark, SlidersHorizontal, ChevronDown } from 'lucide-vue-next'
 import { BaseCard, BaseButton, BaseModal, BaseInput } from '@eduraport/ui'
 import { useSubject } from '../composables/useSubject'
 import { useSchool } from '../composables/useSchool'
@@ -22,6 +22,8 @@ const { curriculumCategories, fetchCurriculumCategories, fetchSchools } = useSch
 const { page, itemPerPage } = usePagination(10)
 
 const typeFilter = ref('') // all
+const showMobileFilters = ref(false)
+const activeSchoolLabel = computed(() => filteredSchools.value.find((s: any) => s.id === selectedSchoolId.value)?.name || 'Pilih Sekolah')
 
 const filteredSchools = computed(() => {
   return schools.value.filter(s => s.level !== 'TK')
@@ -192,30 +194,40 @@ const handleDeleteSubject = async (id: string) => {
       </div>
     </div>
 
-    <!-- Filters and Selection -->
-    <div v-if="!isSchoolLocked" class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-white dark:bg-zinc-900/60 border border-slate-200/60 dark:border-zinc-800/80 rounded-xl p-5 shadow-sm">
-      <div class="flex flex-col gap-1.5">
-        <label class="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest px-1">Yayasan</label>
-        <select v-model="selectedFoundationId" class="w-full bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm font-medium outline-none transition-all focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10 text-slate-900 dark:text-zinc-100">
-          <option value="" disabled>Pilih Yayasan</option>
-          <option v-for="found in foundations" :key="found.id" :value="found.id">{{ found.name }}</option>
-        </select>
-      </div>
-
-      <div class="flex flex-col gap-1.5">
-        <label class="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest px-1">Unit Sekolah</label>
-        <select v-model="selectedSchoolId" :disabled="!selectedFoundationId" class="w-full bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm font-medium outline-none transition-all focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10 text-slate-900 dark:text-zinc-100">
-          <option value="" disabled>Pilih Unit Sekolah</option>
-          <option v-for="school in filteredSchools" :key="school.id" :value="school.id">{{ school.name }}</option>
-        </select>
-      </div>
-
-      <div class="flex flex-col gap-1.5">
-        <label class="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest px-1">Tipe Mapel</label>
-        <select v-model="typeFilter" class="w-full bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm font-medium outline-none transition-all focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10 text-slate-900 dark:text-zinc-100">
-          <option value="">Semua Tipe</option>
-          <option v-for="cat in curriculumCategories" :key="cat.id" :value="cat.id">{{ cat.name }}</option>
-        </select>
+    <!-- Filters: Compact Collapsible Bar (Mobile) + Grid (Desktop) -->
+    <div v-if="!isSchoolLocked" class="bg-white dark:bg-zinc-900/60 border border-slate-200/60 dark:border-zinc-800/80 rounded-2xl shadow-sm overflow-hidden">
+      <button type="button" @click="showMobileFilters = !showMobileFilters" class="md:hidden w-full min-h-[46px] px-4 py-2 flex items-center justify-between gap-2 text-left">
+        <span class="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-zinc-100 truncate">
+          <SlidersHorizontal :size="14" class="text-blue-900 dark:text-blue-400 shrink-0" />
+          {{ activeSchoolLabel }}
+        </span>
+        <span class="flex items-center gap-1 text-[11px] font-semibold text-blue-900 dark:text-blue-400 shrink-0">
+          {{ showMobileFilters ? 'Tutup' : 'Filter' }}
+          <ChevronDown :size="14" class="transition-transform" :class="{ 'rotate-180': showMobileFilters }" />
+        </span>
+      </button>
+      <div :class="[showMobileFilters ? 'grid' : 'hidden md:grid', 'grid-cols-1 md:grid-cols-3 gap-3 p-4 border-t md:border-t-0 border-slate-100 dark:border-zinc-800']">
+        <div class="flex flex-col gap-1">
+          <label class="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest px-1">Yayasan</label>
+          <select v-model="selectedFoundationId" class="w-full min-h-[42px] bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl px-3 py-2 text-base sm:text-sm font-medium outline-none text-slate-900 dark:text-zinc-100">
+            <option value="" disabled>Pilih Yayasan</option>
+            <option v-for="found in foundations" :key="found.id" :value="found.id">{{ found.name }}</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest px-1">Unit Sekolah</label>
+          <select v-model="selectedSchoolId" :disabled="!selectedFoundationId" class="w-full min-h-[42px] bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl px-3 py-2 text-base sm:text-sm font-medium outline-none text-slate-900 dark:text-zinc-100">
+            <option value="" disabled>Pilih Unit Sekolah</option>
+            <option v-for="school in filteredSchools" :key="school.id" :value="school.id">{{ school.name }}</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest px-1">Tipe Mapel</label>
+          <select v-model="typeFilter" class="w-full min-h-[42px] bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl px-3 py-2 text-base sm:text-sm font-medium outline-none text-slate-900 dark:text-zinc-100">
+            <option value="">Semua Tipe</option>
+            <option v-for="cat in curriculumCategories" :key="cat.id" :value="cat.id">{{ cat.name }}</option>
+          </select>
+        </div>
       </div>
     </div>
 
