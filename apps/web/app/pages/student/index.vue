@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Users, Plus, Trash2, Edit2, School, Search, Download, Upload, FileSpreadsheet, X, CheckCircle, AlertCircle, LayoutGrid, History, TrendingUp, QrCode, Printer, RefreshCw, AlertTriangle, SlidersHorizontal, MoreHorizontal } from 'lucide-vue-next'
+import { Users, Plus, Trash2, Edit2, School, Search, Download, Upload, FileSpreadsheet, X, CheckCircle, AlertCircle, LayoutGrid, History, TrendingUp, QrCode, Printer, RefreshCw, AlertTriangle, SlidersHorizontal, MoreHorizontal, ChevronDown } from 'lucide-vue-next'
 import QrcodeVue from 'qrcode.vue'
 import { BaseCard, BaseButton, BaseModal, BaseInput, BaseDateInput } from '@eduraport/ui'
 import { useStudent } from '../../composables/useStudent'
@@ -531,28 +531,32 @@ const studentsWithClass = computed(() => students.value.filter(s => s.class_id).
 const studentsWithoutClass = computed(() => students.value.filter(s => !s.class_id).length)
 const showMobileFilters = ref(false)
 const showMobileMoreActions = ref(false)
+const activeFilterSummary = computed(() => {
+  const s = schools.value.find((x: any) => x.id === selectedSchoolId.value)?.name || 'Pilih Sekolah'
+  const y = academicYears.value.find((x: any) => x.id === selectedAcademicYearId.value)?.name || ''
+  return y ? s + ' · ' + y : s
+})
 </script>
 
 <template>
   <div class="space-y-3 sm:space-y-6 animate-in fade-in duration-500">
-    <!-- Header: Compact on Mobile (1 Primary + Overflow) -->
-    <div class="flex items-center justify-between gap-2">
-      <div class="hidden sm:block">
-        <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">Kelola Siswa</h2>
-        <p class="text-xs text-slate-500 dark:text-zinc-400">Kelola profil murid, penempatan kelas, data fisik, dan detail orang tua siswa.</p>
+    <!-- Header (Consistent with /class) -->
+    <div class="flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <h2 class="hidden sm:block text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">Kelola Siswa</h2>
+        <p class="text-xs text-slate-500 dark:text-zinc-400 truncate">{{ totalStudents }} siswa terdaftar</p>
       </div>
-      <div class="flex items-center gap-2 w-full sm:w-auto sm:flex-wrap justify-between sm:justify-end">
-        <!-- Mobile Overflow Button -->
+      <div class="flex items-center gap-2 shrink-0 sm:flex-wrap">
         <button
           type="button"
           @click="showMobileMoreActions = !showMobileMoreActions"
           :aria-expanded="showMobileMoreActions"
-          class="sm:hidden min-h-[42px] px-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs font-bold text-slate-700 dark:text-zinc-200 flex items-center gap-1.5"
+          aria-label="Aksi lainnya"
+          class="sm:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-200"
         >
-          <MoreHorizontal :size="16" /> Lainnya
+          <MoreHorizontal :size="18" />
         </button>
 
-        <!-- Desktop Secondary Actions -->
         <div class="hidden sm:flex items-center gap-2 flex-wrap">
           <BaseButton variant="outline" @click="handleDownloadTemplate" :disabled="!selectedSchoolId || downloadLoading" class="py-2.5 px-4 text-xs font-bold">
             <Download class="mr-1.5" :size="14" />
@@ -566,7 +570,7 @@ const showMobileMoreActions = ref(false)
           </BaseButton>
         </div>
 
-        <BaseButton variant="primary" @click="showCreateModal = true; resetCreateForm()" :disabled="!selectedSchoolId" class="min-h-[42px] sm:min-h-0 py-2.5 px-4 text-xs font-bold">
+        <BaseButton variant="primary" @click="showCreateModal = true; resetCreateForm()" :disabled="!selectedSchoolId" class="min-h-[44px] sm:min-h-0 py-2.5 px-4 text-xs font-bold">
           <Plus class="mr-1.5" :size="15" /> Siswa Baru
         </BaseButton>
       </div>
@@ -586,7 +590,7 @@ const showMobileMoreActions = ref(false)
     </div>
 
     <!-- Stats Strip (Compact 3-Col Hairline on Mobile, Cards on Desktop) -->
-    <div v-if="selectedSchoolId" class="bg-white/80 dark:bg-zinc-900/80 rounded-2xl border border-slate-200/60 dark:border-zinc-800 grid grid-cols-3 divide-x divide-slate-200/70 dark:divide-zinc-800 overflow-hidden sm:bg-transparent sm:dark:bg-transparent sm:border-0 sm:divide-x-0 sm:gap-4">
+    <div v-if="selectedSchoolId" class="bg-white dark:bg-zinc-900/60 rounded-2xl border border-slate-200/60 dark:border-zinc-800/80 grid grid-cols-3 divide-x divide-slate-200/70 dark:divide-zinc-800 overflow-hidden sm:bg-transparent sm:dark:bg-transparent sm:border-0 sm:divide-x-0 sm:gap-4">
       <div class="p-2.5 sm:p-4 text-center sm:text-left sm:bg-white/80 sm:dark:bg-zinc-900/80 sm:rounded-xl sm:border sm:border-slate-200/60 sm:dark:border-zinc-800">
         <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">Total</p>
         <p class="font-mono tabular-nums text-lg sm:text-3xl font-black text-slate-900 dark:text-zinc-100 sm:mt-1">{{ totalStudents }}</p>
@@ -601,11 +605,27 @@ const showMobileMoreActions = ref(false)
       </div>
     </div>
 
-    <!-- Search + Collapsible Filter Bar -->
-    <div class="bg-white/80 dark:bg-zinc-900/80 p-3 sm:p-4 rounded-2xl border border-slate-200/60 dark:border-zinc-800 shadow-[0_2px_12px_-3px_rgba(0,0,0,0.03)] space-y-3">
-      <!-- Top Row: Search + Mobile Filter Toggle -->
-      <div class="flex items-center gap-2">
-        <div class="relative flex-1">
+    <!-- Filters: Exact same Collapsible Bar Pattern as /class -->
+    <div class="bg-white dark:bg-zinc-900/60 rounded-2xl border border-slate-200/60 dark:border-zinc-800/80 shadow-sm overflow-hidden">
+      <!-- Mobile Filter Toggle Pill (100% consistent with /class) -->
+      <button
+        type="button"
+        @click="showMobileFilters = !showMobileFilters"
+        class="md:hidden w-full min-h-[48px] px-4 py-2.5 flex items-center justify-between gap-2 text-left active:bg-slate-50 dark:active:bg-zinc-800/60 transition-colors"
+      >
+        <div class="flex items-center gap-2 min-w-0">
+          <SlidersHorizontal :size="15" class="text-blue-900 dark:text-blue-400 shrink-0" />
+          <span class="text-xs font-bold text-slate-800 dark:text-zinc-100 truncate">{{ activeFilterSummary }}</span>
+        </div>
+        <div class="flex items-center gap-1 shrink-0 text-[11px] font-semibold text-blue-900 dark:text-blue-400">
+          <span>{{ showMobileFilters ? 'Tutup' : 'Filter' }}</span>
+          <ChevronDown :size="15" class="transition-transform duration-200" :class="{ 'rotate-180': showMobileFilters }" />
+        </div>
+      </button>
+
+      <!-- Always-compact Search row -->
+      <div class="px-3 pb-3 pt-0 md:pt-3 border-t md:border-t-0 border-slate-100 dark:border-zinc-800/60">
+        <div class="relative mt-2.5 md:mt-0">
           <Search class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" :size="15" />
           <input 
             v-model="searchQuery"
@@ -614,18 +634,10 @@ const showMobileMoreActions = ref(false)
             class="w-full min-h-[42px] bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl pl-9 pr-3 py-2 text-base sm:text-xs font-semibold transition-all outline-none focus:border-blue-900"
           />
         </div>
-        <button
-          type="button"
-          @click="showMobileFilters = !showMobileFilters"
-          class="md:hidden min-h-[42px] px-3.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 shrink-0 transition-colors"
-          :class="showMobileFilters ? 'bg-blue-900 text-white border-blue-900' : 'bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-200 border-slate-200 dark:border-zinc-800'"
-        >
-          <SlidersHorizontal :size="14" /> Filter
-        </button>
       </div>
 
       <!-- Filter Selects (Hidden on mobile until toggled) -->
-      <div :class="[showMobileFilters ? 'grid' : 'hidden md:grid', 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1 border-t md:border-t-0 border-slate-100 dark:border-zinc-800']">
+      <div :class="[showMobileFilters ? 'grid' : 'hidden md:grid', 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 px-4 pb-4 pt-2 border-t border-slate-100 dark:border-zinc-800/60']">
         <div class="flex flex-col gap-1">
           <label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-400 pl-1">Yayasan</label>
           <select v-model="selectedFoundationId" class="min-h-[42px] bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl px-3 py-2 text-base sm:text-xs font-semibold outline-none focus:border-blue-900 text-slate-900 dark:text-zinc-100">
