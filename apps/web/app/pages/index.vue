@@ -57,7 +57,7 @@ onMounted(async () => {
         </h2>
         
         <p v-if="user?.role === 'parent'" class="text-slate-300 text-sm max-w-xl font-medium leading-relaxed">
-          Pantau perkembangan akademik, kehadiran, dan ekstrakurikuler putra/putri Anda dengan mudah melalui portal terintegrasi.
+          Ringkasan nilai, kehadiran, dan tagihan anak Anda.
         </p>
         <p v-else class="text-slate-300 text-sm max-w-xl font-medium leading-relaxed">
           Kelola administrasi unit sekolah, konfigurasi data siswa, dan akses rekapitulasi nilai E-Raport dengan mudah melalui portal terintegrasi.

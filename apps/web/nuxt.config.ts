@@ -48,8 +48,8 @@ export default defineNuxtConfig({
       name: 'EduRaport - Sistem Informasi & Rapor Sekolah',
       short_name: 'EduRaport',
       description: 'Portal Rapor, Akademik, Presensi, dan Keuangan Sekolah Terpadu',
-      theme_color: '#1E3A8A',
-      background_color: '#F8FAFC',
+      theme_color: '#0F2942',
+      background_color: '#F7F6F1',
       display: 'standalone',
       orientation: 'portrait-primary',
       icons: [
@@ -133,8 +133,9 @@ export default defineNuxtConfig({
     head: {
       title: 'EduRaport - Sistem E-Raport & Manajemen Keuangan Sekolah',
       meta: [
+        { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
         { name: 'description', content: 'EduRaport is an integrated digital report card and financial management system for schools.' },
-        { name: 'theme-color', content: '#1E3A8A' },
+        { name: 'theme-color', content: '#0F2942' },
         { name: 'mobile-web-app-capable', content: 'yes' },
         { name: 'apple-mobile-web-app-capable', content: 'yes' },
         { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },

@@ -1179,7 +1179,49 @@ const exportReport = (format: 'pdf' | 'xlsx') => {
           </div>
 
           <div v-else class="bg-white dark:bg-zinc-900 border border-slate-200/60 dark:border-zinc-800/80 rounded-2xl overflow-hidden shadow-sm">
-            <div class="overflow-x-auto">
+            <!-- Mobile Bills Card List -->
+            <div class="md:hidden divide-y divide-slate-100 dark:divide-zinc-800">
+              <div v-for="student in groupedBills" :key="'mb-' + student.student_id" class="p-4 space-y-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <p class="font-bold text-sm text-slate-900 dark:text-zinc-100 truncate">{{ student.student_name }}</p>
+                    <p class="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5">{{ student.class_name || 'Tanpa kelas' }}</p>
+                  </div>
+                  <span
+                    class="px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0"
+                    :class="student.status === 'paid'
+                      ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20'
+                      : 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20'"
+                  >
+                    {{ student.status === 'paid' ? 'Lunas' : 'Belum Lunas' }}
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 text-xs bg-slate-50/70 dark:bg-zinc-950/50 rounded-xl p-3 border border-slate-100 dark:border-zinc-800">
+                  <div>
+                    <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Total Tagihan</p>
+                    <p class="font-mono tabular-nums font-bold text-slate-800 dark:text-zinc-200 mt-0.5">{{ formatNumber(student.total_amount) }}</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Sisa</p>
+                    <p class="font-mono tabular-nums font-bold mt-0.5" :class="student.unpaid_amount > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'">
+                      {{ formatNumber(student.unpaid_amount) }}
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  @click="openCashierDrawer(student)"
+                  class="w-full min-h-[44px] px-4 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/50 dark:hover:bg-blue-950/80 text-blue-900 dark:text-blue-300 text-xs font-bold transition-colors active:scale-[0.99]"
+                >
+                  Rincian & Bayar
+                </button>
+              </div>
+            </div>
+
+            <!-- Desktop Bills Table -->
+            <div class="hidden md:block overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr class="border-b border-slate-100 dark:border-zinc-800 bg-slate-50/30 dark:bg-zinc-900/20 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500">
@@ -1284,7 +1326,96 @@ const exportReport = (format: 'pdf' | 'xlsx') => {
             </div>
 
             <div class="bg-white dark:bg-zinc-900 border border-slate-200/60 dark:border-zinc-800/80 rounded-2xl overflow-hidden shadow-sm">
-            <div class="overflow-x-auto">
+            <!-- Mobile Journals Card List -->
+            <div class="md:hidden divide-y divide-slate-100 dark:divide-zinc-800">
+              <div v-for="j in journalsList" :key="'mj-' + j.id" class="p-4 space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="font-bold text-sm text-slate-900 dark:text-zinc-100 leading-snug" :class="{ 'line-through opacity-50': j.reversed_by_tx }">
+                      {{ j.description }}
+                    </p>
+                    <p class="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 tabular-nums">{{ formatDate(j.date) }}</p>
+                  </div>
+                  <span
+                    class="px-2 py-0.5 rounded text-[9px] font-extrabold uppercase shrink-0"
+                    :class="[
+                      j.origin === 'auto' ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400' :
+                      j.origin === 'reversal' ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400' :
+                      'bg-blue-600/10 text-blue-900 dark:text-blue-400'
+                    ]"
+                  >
+                    {{ j.origin === 'auto' ? 'Otomatis' : j.origin === 'reversal' ? 'Koreksi' : 'Manual' }}
+                  </span>
+                </div>
+
+                <div class="flex items-center flex-wrap gap-1.5">
+                  <span class="font-mono bg-slate-100 dark:bg-zinc-800 px-2 py-0.5 rounded text-[10px] text-slate-700 dark:text-zinc-300">
+                    {{ j.account_code }} - {{ j.account_name }}
+                  </span>
+                  <span
+                    v-if="j.funding_source"
+                    class="px-2 py-0.5 rounded text-[9px] font-extrabold uppercase border"
+                    :class="j.funding_source?.startsWith('bos') ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'"
+                  >
+                    {{ j.funding_source?.replace('_', ' ') }}
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 pt-1 border-t border-slate-100 dark:border-zinc-800">
+                  <div class="flex items-center gap-4 text-xs">
+                    <div v-if="Number(j.debit) > 0">
+                      <span class="text-[9px] uppercase font-bold text-slate-400 block">Debit</span>
+                      <span class="font-mono tabular-nums font-bold text-slate-900 dark:text-zinc-100" :class="{ 'line-through opacity-50': j.reversed_by_tx }">{{ formatNumber(j.debit) }}</span>
+                    </div>
+                    <div v-if="Number(j.credit) > 0">
+                      <span class="text-[9px] uppercase font-bold text-slate-400 block">Kredit</span>
+                      <span class="font-mono tabular-nums font-bold text-slate-900 dark:text-zinc-100" :class="{ 'line-through opacity-50': j.reversed_by_tx }">{{ formatNumber(j.credit) }}</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" @click="openJournalDetail(j)" class="min-h-[40px] px-3 rounded-lg text-xs font-bold text-blue-900 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40">
+                      Detail
+                    </button>
+                    <button
+                      v-if="j.origin !== 'reversal' && !j.reversed_by_tx"
+                      type="button"
+                      @click="promptReverseJournal(j)"
+                      class="min-h-[40px] px-3 rounded-lg text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30"
+                    >
+                      Koreksi
+                    </button>
+                  </div>
+                </div>
+                <p v-if="j.reversed_by_tx" class="text-[10px] text-rose-500">Dibatalkan oleh {{ j.reversed_by_tx }}</p>
+              </div>
+
+              <!-- Mobile Page Total Summary -->
+              <div class="p-4 bg-slate-50/70 dark:bg-zinc-950/60 space-y-2 text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-slate-700 dark:text-zinc-300 uppercase text-[10px]">Total Halaman Ini</span>
+                  <span
+                    class="text-[10px] font-bold"
+                    :class="journalsPageTotal.debit === journalsPageTotal.credit ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'"
+                  >
+                    {{ journalsPageTotal.debit === journalsPageTotal.credit ? 'Seimbang' : 'Tidak Seimbang' }}
+                  </span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 font-mono tabular-nums">
+                  <div>
+                    <span class="text-[9px] font-sans uppercase font-bold text-slate-400 block">Debit</span>
+                    <span class="font-extrabold text-slate-900 dark:text-zinc-100">{{ formatNumber(journalsPageTotal.debit) }}</span>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-[9px] font-sans uppercase font-bold text-slate-400 block">Kredit</span>
+                    <span class="font-extrabold text-slate-900 dark:text-zinc-100">{{ formatNumber(journalsPageTotal.credit) }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Desktop Journals Table -->
+            <div class="hidden md:block overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr class="border-b border-slate-100 dark:border-zinc-800 bg-slate-50/30 dark:bg-zinc-900/20 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500">
@@ -1401,7 +1532,53 @@ const exportReport = (format: 'pdf' | 'xlsx') => {
             </button>
           </div>
           <div class="bg-white dark:bg-zinc-900 border border-slate-200/60 dark:border-zinc-800/80 rounded-2xl overflow-hidden shadow-sm">
-            <div class="overflow-x-auto">
+            <!-- Mobile COA Card List -->
+            <div class="md:hidden divide-y divide-slate-100 dark:divide-zinc-800">
+              <div v-for="acc in accountsList" :key="'ma-' + acc.id" class="p-4 space-y-2.5">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="font-mono text-xs font-extrabold text-blue-900 dark:text-blue-400">{{ acc.account_code }}</span>
+                      <span v-if="acc.is_system" class="text-[9px] bg-slate-100 dark:bg-zinc-800 text-slate-500 px-1.5 py-0.5 rounded uppercase font-bold">Sistem</span>
+                    </div>
+                    <p class="font-bold text-sm text-slate-900 dark:text-zinc-100 mt-0.5 truncate">{{ acc.name }}</p>
+                    <p v-if="acc.bank_account_number" class="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 font-mono">
+                      {{ acc.bank_account_number }}<span v-if="acc.bank_account_name" class="font-sans"> · {{ acc.bank_account_name }}</span>
+                    </p>
+                  </div>
+                  <span
+                    class="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase shrink-0"
+                    :class="[
+                      acc.type === 'asset' ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-500/20' :
+                      acc.type === 'liability' ? 'bg-rose-500/10 text-rose-600 border border-rose-500/20' :
+                      acc.type === 'equity' ? 'bg-indigo-500/10 text-indigo-600 border border-indigo-500/20' :
+                      acc.type === 'revenue' ? 'bg-blue-600/10 text-blue-900 border border-blue-500/20' :
+                      'bg-amber-500/10 text-amber-600 border border-amber-500/20'
+                    ]"
+                  >
+                    {{ acc.type }}
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100 dark:border-zinc-800">
+                  <div>
+                    <span class="text-[9px] uppercase font-bold text-slate-400 block">Saldo</span>
+                    <span class="font-mono tabular-nums text-sm font-extrabold text-slate-900 dark:text-zinc-100">{{ formatNumber(acc.balance) }}</span>
+                  </div>
+                  <div v-if="!acc.is_system && !acc.is_archived" class="flex items-center gap-1 shrink-0">
+                    <button type="button" @click="openEditAccount(acc)" class="min-h-[40px] px-3 rounded-lg text-xs font-bold text-blue-900 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40">
+                      Edit
+                    </button>
+                    <button type="button" @click="handleArchiveAccount(acc)" class="min-h-[40px] px-3 rounded-lg text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30">
+                      Arsipkan
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Desktop COA Table -->
+            <div class="hidden md:block overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr class="border-b border-slate-100 dark:border-zinc-800 bg-slate-50/30 dark:bg-zinc-900/20 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500">

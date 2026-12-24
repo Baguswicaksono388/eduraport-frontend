@@ -15,6 +15,7 @@ const { fetchParentDashboard } = useParent()
 const loading = ref(true)
 const dashboardData = ref<any>(null)
 const selectedChildId = ref<string>('')
+const showAllActions = ref(false)
 
 const studentsList = computed(() => {
   if (!dashboardData.value?.students) return []
@@ -108,6 +109,10 @@ const quickActions = [
   { label: 'Notifikasi', to: '/parent/notification-preferences', icon: Bell, color: 'text-slate-600 bg-slate-100 dark:bg-zinc-800' },
   { label: 'Log Keamanan', to: '/parent/security-log', icon: ShieldCheck, color: 'text-slate-600 bg-slate-100 dark:bg-zinc-800' }
 ]
+
+const visibleQuickActions = computed(() => {
+  return showAllActions.value ? quickActions : quickActions.slice(0, 6)
+})
 </script>
 
 <template>
@@ -132,7 +137,7 @@ const quickActions = [
             :key="student.id"
             @click="selectChild(student.id)"
             :class="[
-              'px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 border shrink-0',
+              'px-4 min-h-[44px] py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 border shrink-0 active:scale-[0.98]',
               selectedChildId === student.id
                 ? 'bg-blue-900 dark:bg-blue-600 text-white border-blue-900 dark:border-blue-600 shadow-sm'
                 : 'bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-zinc-800 hover:border-blue-300'
@@ -145,17 +150,27 @@ const quickActions = [
         </div>
       </div>
 
-      <!-- Quick Action Bar -->
+      <!-- Quick Action Bar (Progressive Disclosure on Mobile) -->
       <div class="space-y-2">
-        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest pl-1">Menu & Akses Cepat</label>
-        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
+        <div class="flex items-center justify-between pl-1">
+          <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Akses Cepat</label>
+          <button
+            v-if="quickActions.length > 6"
+            type="button"
+            @click="showAllActions = !showAllActions"
+            class="text-xs font-semibold text-blue-900 dark:text-blue-400 hover:underline min-h-[36px] px-2 -mr-2"
+          >
+            {{ showAllActions ? 'Ringkas' : 'Lihat semua' }}
+          </button>
+        </div>
+        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5 sm:gap-3">
           <NuxtLink
-            v-for="action in quickActions"
+            v-for="action in visibleQuickActions"
             :key="action.to"
             :to="action.to"
-            class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-blue-600/60 p-3 rounded-xl flex flex-col items-center justify-center text-center group hover:shadow-sm transition-all"
+            class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-blue-600/60 active:scale-95 p-3 rounded-xl flex flex-col items-center justify-center text-center group hover:shadow-sm transition-all min-h-[84px]"
           >
-            <div :class="['p-2.5 rounded-xl mb-2 group-hover:scale-105 transition-transform', action.color]">
+            <div :class="['p-2.5 rounded-xl mb-1.5 group-hover:scale-105 transition-transform', action.color]">
               <component :is="action.icon" :size="20" />
             </div>
             <span class="text-[11px] font-bold text-slate-800 dark:text-zinc-200 line-clamp-1 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition">
@@ -228,7 +243,7 @@ const quickActions = [
                 <p class="text-xs font-bold text-slate-800 dark:text-zinc-200">{{ bill.title || bill.description || bill.name || 'Tagihan Sekolah' }}</p>
                 <p class="text-[9px] text-rose-500 mt-0.5">Jatuh Tempo: {{ bill.due_date ? new Date(bill.due_date).toLocaleDateString('id-ID') : '-' }}</p>
               </div>
-              <p class="text-sm font-black text-rose-600">Rp {{ Number(bill.amount || bill.remaining_amount || 0).toLocaleString('id-ID') }}</p>
+              <p class="text-sm font-black text-rose-600 tabular-nums shrink-0">Rp {{ Number(bill.amount || bill.remaining_amount || 0).toLocaleString('id-ID') }}</p>
             </div>
           </div>
           <div v-else class="flex items-center gap-2 text-emerald-600 bg-emerald-50 dark:bg-emerald-500/10 p-3 rounded-lg text-xs font-semibold">

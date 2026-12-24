@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { GraduationCap, LogOut, LayoutDashboard, School, Users, Calendar, LayoutGrid, BookOpen, Clock, Trophy, UserCheck, ClipboardCheck, FileSpreadsheet, DollarSign, LayoutTemplate, Key, BarChart3, UserPlus, Landmark, Menu, X, CalendarRange, Smartphone, Settings, Sparkles, Sun, Moon, Boxes, ShieldAlert, HeartHandshake, Scale, Activity, Crown, Library, MessageSquare, FileText, Wallet, BookMarked, Bell, ShieldCheck, CalendarCheck, Search } from 'lucide-vue-next'
+import { GraduationCap, LogOut, LayoutDashboard, School, Users, Calendar, LayoutGrid, BookOpen, Clock, Trophy, UserCheck, ClipboardCheck, FileSpreadsheet, DollarSign, LayoutTemplate, Key, BarChart3, UserPlus, Landmark, Menu, X, CalendarRange, Smartphone, Settings, Sparkles, Sun, Moon, Boxes, ShieldAlert, HeartHandshake, Scale, Activity, Crown, Library, MessageSquare, FileText, Wallet, BookMarked, Bell, ShieldCheck, CalendarCheck, Search, ChevronLeft } from 'lucide-vue-next'
 import { BaseModal, BaseButton, BaseInput, AppBottomNav, type NavItem } from '@eduraport/ui'
 import B2cSoloBadge from '../components/b2c/SoloBadge.vue'
 import B2cPaywallModal from '../components/b2c/PaywallModal.vue'
@@ -35,12 +35,34 @@ const router = useRouter()
 const isFullScreenPage = computed(() => route.path.includes('/ai-asisten'))
 
 const mobileNavItems = computed<NavItem[]>(() => {
-  if (user.value?.role === 'parent') {
+  const role = user.value?.role
+
+  if (role === 'parent') {
     return [
       { id: 'home', label: 'Beranda', to: '/', icon: LayoutDashboard, active: route.path === '/' },
       { id: 'grades', label: 'Nilai', to: '/parent/grades', icon: Trophy, active: route.path.startsWith('/parent/grades') },
       { id: 'attendance', label: 'Presensi', to: '/parent/attendance', icon: CalendarCheck, active: route.path.startsWith('/parent/attendance') },
       { id: 'bills', label: 'Tagihan', to: '/parent/bills', icon: DollarSign, active: route.path.startsWith('/parent/bills') },
+      { id: 'menu', label: 'Menu', icon: Menu, active: isMobileMenuOpen.value }
+    ]
+  }
+
+  if (role === 'treasurer') {
+    return [
+      { id: 'home', label: 'Beranda', to: '/', icon: LayoutDashboard, active: route.path === '/' },
+      { id: 'financial', label: 'Keuangan', to: '/financial', icon: DollarSign, active: route.path === '/financial' },
+      { id: 'assets', label: 'Aset', to: '/financial/assets', icon: Boxes, active: route.path.startsWith('/financial/assets') },
+      { id: 'students', label: 'Siswa', to: '/student', icon: Users, active: route.path === '/student' },
+      { id: 'menu', label: 'Menu', icon: Menu, active: isMobileMenuOpen.value }
+    ]
+  }
+
+  if (['principal', 'super_admin', 'owner'].includes(role || '')) {
+    return [
+      { id: 'home', label: 'Beranda', to: '/', icon: LayoutDashboard, active: route.path === '/' },
+      { id: 'dashboard', label: 'Analitik', to: '/dashboard', icon: BarChart3, active: route.path.startsWith('/dashboard') },
+      { id: 'attendance', label: 'Absensi', to: '/attendance-analytics', icon: ClipboardCheck, active: route.path.startsWith('/attendance-analytics') },
+      { id: 'report', label: 'Rapor', to: '/report', icon: FileText, active: route.path.startsWith('/report') },
       { id: 'menu', label: 'Menu', icon: Menu, active: isMobileMenuOpen.value }
     ]
   }
@@ -53,6 +75,19 @@ const mobileNavItems = computed<NavItem[]>(() => {
     { id: 'menu', label: 'Menu', icon: Menu, active: isMobileMenuOpen.value }
   ]
 })
+
+const showMobileBackButton = computed(() => {
+  const rootPaths = mobileNavItems.value.map(i => i.to).filter(Boolean) as string[]
+  return !rootPaths.includes(route.path)
+})
+
+const handleMobileBack = () => {
+  if (import.meta.client && window.history.length > 1) {
+    router.back()
+  } else {
+    router.push('/')
+  }
+}
 
 const handleMobileNavSelect = (item: NavItem) => {
   if (item.id === 'menu') {
@@ -69,6 +104,84 @@ const isPaywallVisible = computed(() => {
 
 const showChangePasswordModal = ref(false)
 const isMobileMenuOpen = ref(false)
+
+// Close mobile drawer on route change and lock background scroll while open
+watch(() => route.fullPath, () => {
+  isMobileMenuOpen.value = false
+})
+
+watch(isMobileMenuOpen, (open) => {
+  if (import.meta.client) {
+    document.body.style.overflow = open ? 'hidden' : ''
+  }
+})
+
+const handleDrawerKeydown = (e: KeyboardEvent) => {
+  if (e.key === 'Escape' && isMobileMenuOpen.value) {
+    isMobileMenuOpen.value = false
+  }
+}
+
+onMounted(() => {
+  if (import.meta.client) {
+    window.addEventListener('keydown', handleDrawerKeydown)
+  }
+})
+
+onBeforeUnmount(() => {
+  if (import.meta.client) {
+    document.body.style.overflow = ''
+    window.removeEventListener('keydown', handleDrawerKeydown)
+  }
+})
+
+const currentPageTitle = computed(() => {
+  const path = route.path
+  if (path === '/') return user.value?.role === 'parent' ? 'Beranda Portal' : 'Beranda'
+  if (path.startsWith('/dashboard')) return 'Dashboard'
+  if (path.startsWith('/parent/attendance')) return 'Kehadiran Anak'
+  if (path.startsWith('/parent/grades')) return 'Nilai & Akademik'
+  if (path.startsWith('/parent/bills')) return 'Tagihan SPP'
+  if (path.startsWith('/parent/schedule')) return 'Jadwal Pelajaran'
+  if (path.startsWith('/parent/leave')) return 'Izin & Sakit'
+  if (path.startsWith('/parent/messages')) return 'Pesan Guru'
+  if (path.startsWith('/parent/wallet')) return 'Dompet Digital'
+  if (path.startsWith('/parent/pesantren')) return 'Tahfidz & Ibadah'
+  if (path.startsWith('/parent/meetings')) return 'Konsultasi Guru'
+  if (path.startsWith('/parent/announcements')) return 'Pengumuman'
+  if (path.startsWith('/parent/notification-preferences')) return 'Notifikasi'
+  if (path.startsWith('/parent/security-log')) return 'Log Keamanan'
+  if (path.startsWith('/parent')) return 'Portal Wali Murid'
+  if (path.startsWith('/gradebook/input')) return 'Input Nilai'
+  if (path.startsWith('/gradebook/scheme')) return 'Skema Nilai'
+  if (path.startsWith('/gradebook/analytics')) return 'Analitik Nilai'
+  if (path.startsWith('/student/attendance')) return 'Absensi Siswa'
+  if (path.startsWith('/student')) return 'Data Siswa'
+  if (path.startsWith('/teacher/attendance')) return 'Absensi Guru'
+  if (path.startsWith('/teacher/pesantren')) return 'Tahfidz & Pesantren'
+  if (path.startsWith('/teacher')) return 'Guru & Staf'
+  if (path.startsWith('/schedule')) return 'Jadwal Pelajaran'
+  if (path.startsWith('/homeroom')) return 'Wali Kelas'
+  if (path.startsWith('/report/template')) return 'Template Rapor'
+  if (path.startsWith('/report')) return 'Rapor'
+  if (path.startsWith('/financial/assets')) return 'Inventaris Aset'
+  if (path.startsWith('/financial')) return 'Keuangan & SPP'
+  if (path.startsWith('/attendance-analytics')) return 'Analitik Absensi'
+  if (path.startsWith('/attendance-settings')) return 'Pengaturan Absensi'
+  if (path.startsWith('/announcement')) return 'Pengumuman'
+  if (path.startsWith('/master-akademik')) return 'Master Akademik'
+  if (path.startsWith('/school')) return 'Unit Sekolah'
+  if (path.startsWith('/ppdb')) return 'PPDB Online'
+  if (path.startsWith('/leave')) return 'Cuti & Izin'
+  if (path.startsWith('/bk')) return 'Bimbingan Konseling'
+  if (path.startsWith('/discipline')) return 'Kedisiplinan'
+  if (path.startsWith('/wa')) return 'WA Gateway'
+  if (path.startsWith('/ai-asisten')) return 'AI Asisten'
+  if (path.startsWith('/b2c/subscription')) return 'Paket & Layanan'
+  if (path.startsWith('/admin')) return 'Platform Cockpit'
+  if (path.startsWith('/foundation')) return 'Yayasan'
+  return 'EduRaport'
+})
 const changePasswordForm = ref({
   old_password: '',
   new_password: '',
@@ -321,24 +434,48 @@ const filteredMenuGroups = computed(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-50/50 dark:bg-zinc-950 text-slate-800 dark:text-zinc-100 flex font-sans">
+  <div class="min-h-dvh bg-slate-50/50 dark:bg-zinc-950 text-slate-800 dark:text-zinc-100 flex font-sans">
     
     <!-- Mobile Sidebar Drawer -->
-    <div v-if="isMobileMenuOpen" class="lg:hidden fixed inset-0 z-50 flex">
-      <!-- Backdrop -->
-      <div 
-        @click="isMobileMenuOpen = false" 
-        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity duration-300"
+    <Transition
+      enter-active-class="transition-opacity duration-200 ease-out"
+      enter-from-class="opacity-0"
+      enter-to-class="opacity-100"
+      leave-active-class="transition-opacity duration-150 ease-in"
+      leave-from-class="opacity-100"
+      leave-to-class="opacity-0"
+    >
+      <div
+        v-if="isMobileMenuOpen"
+        @click="isMobileMenuOpen = false"
+        class="lg:hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs"
+        aria-hidden="true"
       ></div>
+    </Transition>
 
-      <!-- Drawer Content -->
-      <aside class="relative flex flex-col w-72 max-w-[85vw] h-full bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 p-5 shadow-2xl z-50 border-r border-slate-200 dark:border-slate-800 transition-transform duration-300">
+    <Transition
+      enter-active-class="transition-transform duration-200 ease-out"
+      enter-from-class="-translate-x-full"
+      enter-to-class="translate-x-0"
+      leave-active-class="transition-transform duration-150 ease-in"
+      leave-from-class="translate-x-0"
+      leave-to-class="-translate-x-full"
+    >
+      <aside
+        v-if="isMobileMenuOpen"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu Navigasi"
+        class="lg:hidden fixed inset-y-0 left-0 z-50 flex flex-col w-72 max-w-[85vw] h-full bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 px-5 pt-[calc(1rem+env(safe-area-inset-top,0px))] pb-[calc(1rem+env(safe-area-inset-bottom,0px))] shadow-2xl border-r border-slate-200 dark:border-slate-800"
+      >
         <!-- Close Button -->
         <button 
+          type="button"
           @click="isMobileMenuOpen = false" 
-          class="absolute top-4 right-4 p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors"
+          aria-label="Tutup menu navigasi"
+          class="absolute top-[calc(0.75rem+env(safe-area-inset-top,0px))] right-3 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 active:bg-slate-200/70 transition-colors"
         >
-          <X :size="18" />
+          <X :size="20" />
         </button>
 
         <!-- Logo / School Branding -->
@@ -361,15 +498,16 @@ const filteredMenuGroups = computed(() => {
               v-model="menuSearchQuery"
               type="text"
               placeholder="Cari menu & fitur..."
-              class="w-full pl-8 pr-7 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-700 transition-all"
+              class="w-full pl-8 pr-10 py-2.5 sm:py-1.5 text-base sm:text-xs rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-700 transition-all"
             />
             <button 
               v-if="menuSearchQuery"
               @click="menuSearchQuery = ''"
               type="button"
-              class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5 rounded"
+              aria-label="Hapus pencarian menu"
+              class="absolute right-0 top-1/2 -translate-y-1/2 min-h-[40px] min-w-[40px] flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded"
             >
-              <X :size="12" />
+              <X :size="14" />
             </button>
           </div>
         </div>
@@ -444,29 +582,28 @@ const filteredMenuGroups = computed(() => {
             v-if="canInstall"
             type="button"
             @click="openPwaPrompt(); isMobileMenuOpen = false" 
-            class="flex w-full items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-blue-900 to-indigo-900 text-white hover:from-blue-800 hover:to-indigo-800 transition-all text-xs font-black mb-2 shadow-sm cursor-pointer select-none"
+            class="flex w-full items-center gap-2.5 px-3.5 min-h-[44px] rounded-xl bg-blue-900 dark:bg-blue-600 text-white hover:bg-blue-800 dark:hover:bg-blue-500 active:scale-[0.99] transition text-xs font-bold mb-2 cursor-pointer select-none"
           >
             <Smartphone :size="16" class="text-blue-200" />
-            <span class="flex-1 text-left">Pasang Aplikasi HP (PWA)</span>
-            <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/20 text-white font-extrabold uppercase">Instal</span>
+            <span class="flex-1 text-left">Pasang di HP</span>
           </button>
           <button 
             @click="showChangePasswordModal = true; isMobileMenuOpen = false" 
-            class="flex w-full items-center gap-3 px-4 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/60 transition-colors text-xs font-bold mb-1"
+            class="flex w-full items-center gap-3 px-4 min-h-[44px] rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/60 transition-colors text-xs font-bold mb-1"
           >
             <Key :size="16" />
             <span>Ubah Password</span>
           </button>
           <button 
             @click="logout(); isMobileMenuOpen = false" 
-            class="flex w-full items-center gap-3 px-4 py-2.5 rounded-lg text-slate-600 hover:text-rose-600 hover:bg-rose-50 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-rose-500/10 transition-colors text-xs font-bold"
+            class="flex w-full items-center gap-3 px-4 min-h-[44px] rounded-lg text-slate-600 hover:text-rose-600 hover:bg-rose-50 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-rose-500/10 transition-colors text-xs font-bold"
           >
             <LogOut :size="16" />
             <span>Keluar Portal</span>
           </button>
         </div>
       </aside>
-    </div>
+    </Transition>
 
     <!-- Sidebar for Desktop -->
     <aside class="hidden lg:flex fixed left-0 top-0 bottom-0 w-72 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 flex-col p-5 z-50 border-r border-slate-200 dark:border-slate-800">
@@ -589,22 +726,40 @@ const filteredMenuGroups = computed(() => {
     <div class="flex-1 lg:pl-72 flex flex-col min-w-0">
       
       <!-- Top header bar for desktop/mobile (thin bottom border, glassmorphism) -->
-      <header class="sticky top-0 z-40 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-md border-b border-slate-200/50 dark:border-zinc-900/80 px-6 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-3">
+      <header class="sticky top-0 z-40 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-slate-200/60 dark:border-zinc-900/80 px-3 sm:px-6 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2 lg:py-4 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
           <button 
+            v-if="showMobileBackButton"
+            type="button" 
+            @click="handleMobileBack" 
+            aria-label="Kembali"
+            class="lg:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-zinc-800 active:scale-95 transition shrink-0"
+          >
+            <ChevronLeft :size="22" />
+          </button>
+          <button 
+            v-else
             type="button" 
             @click="isMobileMenuOpen = true" 
-            class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+            aria-label="Buka menu navigasi"
+            class="lg:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-zinc-800 active:bg-slate-200/70 transition-colors shrink-0"
           >
             <Menu :size="20" />
           </button>
-          <h2 class="text-xs font-bold tracking-widest text-slate-400 dark:text-zinc-500 uppercase">EduRaport Terintegrasi</h2>
+          <h2 class="lg:hidden text-base font-bold text-slate-900 dark:text-slate-100 truncate">
+            {{ currentPageTitle }}
+          </h2>
+          <h2 class="hidden lg:block text-xs font-bold tracking-widest text-slate-400 dark:text-zinc-500 uppercase">
+            EduRaport Terintegrasi
+          </h2>
         </div>
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 shrink-0">
           <ClientOnly>
             <button 
+              type="button"
               @click="toggleTheme" 
-              class="p-2 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors border border-slate-200 dark:border-zinc-700"
+              :aria-label="colorMode === 'dark' ? 'Ganti ke tema terang' : 'Ganti ke tema gelap'"
+              class="min-h-[44px] min-w-[44px] lg:min-h-0 lg:min-w-0 lg:p-2 flex items-center justify-center rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 hover:bg-slate-200 dark:hover:bg-zinc-700 active:scale-95 transition border border-slate-200 dark:border-zinc-700"
               title="Toggle Tema"
             >
               <Sun v-if="colorMode === 'dark'" :size="16" />
@@ -612,18 +767,18 @@ const filteredMenuGroups = computed(() => {
             </button>
           </ClientOnly>
           
-          <span v-if="activeAcademicYear" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 border border-amber-500/20">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
-            Tahun Ajaran {{ activeAcademicYear.name }}
+          <span v-if="activeAcademicYear" class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20 whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+            <span class="hidden sm:inline">Tahun Ajaran </span>{{ activeAcademicYear.name }}
           </span>
-          <span v-else class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200">
+          <span v-else class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200">
             Tidak Ada Tahun Ajaran Aktif
           </span>
         </div>
       </header>
 
       <!-- Main Content Area -->
-      <main :class="['flex-1 p-6 md:p-8 w-full pb-24 lg:pb-8', isFullScreenPage ? '' : 'max-w-7xl mx-auto']">
+      <main :class="['flex-1 p-4 sm:p-6 md:p-8 w-full pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] lg:pb-8', isFullScreenPage ? '' : 'max-w-7xl mx-auto']">
         <template v-if="!isPaywallVisible">
           <slot />
         </template>

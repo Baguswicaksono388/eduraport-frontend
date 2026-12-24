@@ -30,11 +30,11 @@ watch(isOnline, (online, wasOnline) => {
         v-if="!isOnline"
         role="status"
         aria-live="polite"
-        class="fixed top-0 inset-x-0 z-50 bg-amber-600 text-white px-4 py-2 text-xs font-semibold shadow-md flex items-center justify-between gap-3 safe-top"
+        class="fixed top-0 inset-x-0 z-50 bg-amber-700 text-white px-4 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2 text-xs font-semibold shadow-md flex items-center justify-between gap-3"
       >
         <div class="flex items-center gap-2 max-w-xl mx-auto w-full">
-          <WifiOff :size="16" class="shrink-0 animate-pulse" />
-          <span>Mode Offline: Anda tetap dapat melihat data yang sudah dimuat. Draf tersimpan di perangkat.</span>
+          <WifiOff :size="16" class="shrink-0" />
+          <span>Sedang offline. Perubahan disimpan sementara di perangkat.</span>
         </div>
       </aside>
     </Transition>
@@ -52,11 +52,11 @@ watch(isOnline, (online, wasOnline) => {
         v-if="showBackOnline"
         role="status"
         aria-live="polite"
-        class="fixed top-0 inset-x-0 z-50 bg-emerald-700 text-white px-4 py-2 text-xs font-semibold shadow-md flex items-center justify-between gap-3 safe-top"
+        class="fixed top-0 inset-x-0 z-50 bg-emerald-700 text-white px-4 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2 text-xs font-semibold shadow-md flex items-center justify-between gap-3"
       >
         <div class="flex items-center gap-2 max-w-xl mx-auto w-full">
           <Wifi :size="16" class="shrink-0" />
-          <span>Koneksi kembali terhubung. Data siap disinkronkan.</span>
+          <span>Kembali online.</span>
         </div>
       </aside>
     </Transition>

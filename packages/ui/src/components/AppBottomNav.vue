@@ -37,6 +37,7 @@ const handleClick = (item: NavItem) => {
         :key="item.id"
         type="button"
         @click="handleClick(item)"
+        :aria-current="(modelValue === item.id || item.active) ? 'page' : undefined"
         class="relative flex flex-col items-center justify-center flex-1 h-full min-h-[44px] min-w-[44px] px-1 py-1 rounded-xl transition-all duration-150 active:scale-95 group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
         :class="[
           (modelValue === item.id || item.active)
@@ -44,6 +45,13 @@ const handleClick = (item: NavItem) => {
             : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 font-normal'
         ]"
       >
+        <!-- Subtle top active indicator (native mobile app cue) -->
+        <span
+          v-if="modelValue === item.id || item.active"
+          class="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-blue-900 dark:bg-blue-400"
+          aria-hidden="true"
+        ></span>
+
         <!-- Icon & Badge Container -->
         <div class="relative flex items-center justify-center w-8 h-8 rounded-lg transition-colors"
           :class="[

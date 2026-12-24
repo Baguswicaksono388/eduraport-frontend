@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Download, X, Smartphone, Share2, MoreVertical, PlusSquare, Sparkles, Check, ChevronRight } from 'lucide-vue-next'
+import { Download, X, Smartphone, Share2, MoreVertical, PlusSquare } from 'lucide-vue-next'
 import { BaseButton } from '@eduraport/ui'
 import { usePwaInstall } from '../../composables/usePwaInstall'
 
@@ -32,34 +32,29 @@ onMounted(() => {
     >
       <div
         v-if="showPrompt && !isInstalled && !showInstructions"
-        class="fixed bottom-20 left-3 right-3 sm:left-auto sm:right-6 sm:bottom-6 sm:w-96 z-50 bg-white dark:bg-zinc-900 border border-blue-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-4 flex flex-col gap-3 ring-1 ring-black/5"
+        class="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] left-3 right-3 sm:left-auto sm:right-6 sm:bottom-6 sm:w-88 z-50 bg-[#FDFCF9] dark:bg-[#131820] border border-[#DEDAD0] dark:border-[#252D3D] rounded-xl shadow-lg p-4 flex flex-col gap-3"
         role="dialog"
         aria-modal="true"
-        aria-label="Unduh Aplikasi EduRaport"
+        aria-label="Pasang EduRaport"
       >
         <!-- Header: App Icon, Title, and Close Button -->
         <div class="flex items-start justify-between gap-2.5">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white flex items-center justify-center font-black text-base shadow-md shrink-0 border border-blue-400/30">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-lg bg-[#0F2942] text-[#F7F6F1] flex items-center justify-center font-serif font-bold text-sm shrink-0 overflow-hidden border border-[#DEDAD0] dark:border-[#252D3D]">
               <img
                 src="/pwa-192x192.png"
                 alt="EduRaport"
-                class="w-full h-full object-cover rounded-xl"
+                class="w-full h-full object-cover"
                 @error="($event.target as HTMLElement).style.display = 'none'"
               />
               <span class="sr-only">EduRaport Logo</span>
             </div>
-            <div>
-              <div class="flex items-center gap-1.5">
-                <h4 class="text-sm font-black text-slate-900 dark:text-zinc-100 leading-tight">
-                  Pasang EduRaport PWA
-                </h4>
-                <span class="px-1.5 py-0.2 rounded text-[9px] font-extrabold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 uppercase tracking-wider">
-                  Mobile
-                </span>
-              </div>
-              <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5 leading-snug">
-                Akses instan dari layar HP tanpa buka browser, lebih cepat & hemat kuota.
+            <div class="min-w-0">
+              <h4 class="font-serif text-sm font-bold text-[#0F2942] dark:text-slate-100 leading-tight">
+                Pasang EduRaport
+              </h4>
+              <p class="text-xs text-[#475569] dark:text-slate-400 mt-0.5 leading-snug">
+                Buka langsung dari layar utama HP.
               </p>
             </div>
           </div>
@@ -67,43 +62,29 @@ onMounted(() => {
           <button
             type="button"
             @click="dismissPrompt"
-            class="text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 transition cursor-pointer shrink-0"
-            aria-label="Tutup prompt"
+            class="text-[#64748B] hover:text-[#0F172A] dark:text-slate-400 dark:hover:text-slate-200 min-h-[44px] min-w-[44px] -mr-2 -mt-2 flex items-center justify-center rounded-lg hover:bg-[#EFECE4] dark:hover:bg-[#1A202B] transition cursor-pointer shrink-0"
+            aria-label="Tutup"
           >
-            <X :size="16" />
+            <X :size="18" />
           </button>
         </div>
 
-        <!-- Value Proposition Chips -->
-        <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
-          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">
-            <Sparkles :size="10" />
-            <span>Tanpa Unduh AppStore</span>
-          </span>
-          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60">
-            <span>⚡ Cepat & Ringan</span>
-          </span>
-          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">
-            <span>📱 Layar Penuh</span>
-          </span>
-        </div>
-
         <!-- Action Buttons -->
-        <div class="flex items-center gap-2 pt-1">
+        <div class="flex items-center gap-2 pt-0.5">
           <button
             type="button"
             @click="dismissPrompt"
-            class="flex-1 py-2 px-3 text-xs font-semibold text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800 rounded-xl transition text-center cursor-pointer min-h-[40px]"
+            class="flex-1 py-2.5 px-3 text-xs font-semibold text-[#475569] dark:text-slate-300 bg-[#F7F6F1] dark:bg-[#1A202B] hover:bg-[#EFECE4] dark:hover:bg-[#252D3D] border border-[#DEDAD0] dark:border-[#2C3545] rounded-lg transition text-center cursor-pointer min-h-[44px]"
           >
-            Nanti Saja
+            Nanti
           </button>
           <button
             type="button"
             @click="installApp"
-            class="flex-2 py-2.5 px-4 text-xs font-black text-white bg-blue-900 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 rounded-xl shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer min-h-[40px] select-none"
+            class="flex-1 py-2.5 px-4 text-xs font-bold text-white bg-[#0F2942] hover:bg-[#163A5C] dark:bg-[#1D4ED8] dark:hover:bg-[#2563EB] rounded-lg transition flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px] active:scale-[0.99] select-none"
           >
             <Download :size="14" />
-            <span>Pasang Sekarang</span>
+            <span>Pasang</span>
           </button>
         </div>
       </div>
@@ -117,7 +98,7 @@ onMounted(() => {
       aria-modal="true"
     >
       <div
-        class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-2xl w-full max-w-sm p-5 space-y-4 animate-in slide-in-from-bottom duration-200"
+        class="bg-[#FDFCF9] dark:bg-[#131820] rounded-xl border border-[#DEDAD0] dark:border-[#252D3D] shadow-xl w-full max-w-sm p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] space-y-4 animate-in slide-in-from-bottom duration-200"
       >
         <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-zinc-800">
           <div class="flex items-center gap-2">
@@ -136,9 +117,10 @@ onMounted(() => {
           <button
             type="button"
             @click="dismissPrompt"
-            class="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 rounded-lg cursor-pointer"
+            aria-label="Tutup panduan"
+            class="min-h-[44px] min-w-[44px] -mr-2 flex items-center justify-center text-[#64748B] hover:text-[#0F172A] dark:text-slate-400 dark:hover:text-slate-200 rounded-lg cursor-pointer"
           >
-            <X :size="16" />
+            <X :size="18" />
           </button>
         </div>
 
@@ -211,9 +193,9 @@ onMounted(() => {
         <button
           type="button"
           @click="dismissPrompt"
-          class="w-full py-2.5 px-4 text-xs font-bold text-white bg-blue-900 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 rounded-xl shadow-md transition cursor-pointer text-center"
+          class="w-full min-h-[44px] py-2.5 px-4 text-xs font-bold text-white bg-[#0F2942] hover:bg-[#163A5C] dark:bg-[#1D4ED8] dark:hover:bg-[#2563EB] rounded-lg transition cursor-pointer text-center"
         >
-          Saya Mengerti
+          Mengerti
         </button>
       </div>
     </div>

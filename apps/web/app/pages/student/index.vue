@@ -626,9 +626,75 @@ const studentsWithoutClass = computed(() => students.value.filter(s => !s.class_
       </div>
     </div>
 
-    <!-- Students Table -->
+    <!-- Students Table (Desktop) & Card List (Mobile) -->
     <div class="bg-white/80 dark:bg-zinc-900/80 rounded-lg border border-slate-200/60 dark:border-zinc-800 overflow-hidden shadow-[0_2px_12px_-3px_rgba(0,0,0,0.03)] backdrop-blur-md">
-      <div class="overflow-x-auto">
+      <!-- Mobile Card List -->
+      <div class="md:hidden divide-y divide-slate-100 dark:divide-zinc-800">
+        <div
+          v-for="student in (selectedClassFilter === '__none__' ? students.filter(s => !s.class_id) : filteredStudents)"
+          :key="'m-' + student.id"
+          class="p-4 space-y-3"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-blue-50/80 dark:bg-blue-950/50 text-blue-900 dark:text-blue-300 flex items-center justify-center font-bold text-sm shrink-0">
+                {{ student.full_name[0] }}
+              </div>
+              <div class="min-w-0">
+                <p class="font-bold text-sm text-slate-900 dark:text-zinc-100 truncate">{{ student.full_name }}</p>
+                <p class="text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums truncate">
+                  NIS: {{ student.student_number || '-' }} · NISN: {{ student.national_student_number || '-' }}
+                </p>
+              </div>
+            </div>
+            <span
+              class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border shrink-0"
+              :class="student.status === 'active'
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-900'
+                : 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-900'"
+            >
+              {{ student.status }}
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span v-if="student.class_name" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-300 border border-blue-100 dark:border-blue-900/40">
+                <LayoutGrid :size="11" />
+                {{ student.class_name }}
+              </span>
+              <span v-else class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/20 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-900/50">
+                Belum di Kelas
+              </span>
+              <span v-if="student.gender" class="text-[11px] text-slate-500 dark:text-zinc-400 font-medium">
+                {{ student.gender }}
+              </span>
+            </div>
+
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" @click="openQrModal(student)" aria-label="Kartu QR presensi" class="min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-500 hover:text-emerald-600 active:bg-slate-100 dark:active:bg-zinc-800 rounded-lg transition-colors">
+                <QrCode :size="17" />
+              </button>
+              <button type="button" @click="openHistoryModal(student)" aria-label="Riwayat akademik" class="min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-500 hover:text-blue-600 active:bg-slate-100 dark:active:bg-zinc-800 rounded-lg transition-colors">
+                <History :size="17" />
+              </button>
+              <button type="button" @click="openEditModal(student)" aria-label="Edit siswa" class="min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-500 hover:text-blue-900 active:bg-slate-100 dark:active:bg-zinc-800 rounded-lg transition-colors">
+                <Edit2 :size="17" />
+              </button>
+              <button type="button" @click="handleDeleteStudent(student.id)" aria-label="Hapus siswa" class="min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-500 hover:text-rose-600 active:bg-slate-100 dark:active:bg-zinc-800 rounded-lg transition-colors">
+                <Trash2 :size="17" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div v-if="(selectedClassFilter === '__none__' ? students.filter(s => !s.class_id) : filteredStudents).length === 0" class="text-center py-12 px-4 text-sm text-slate-400 font-medium">
+          Belum ada data siswa.
+        </div>
+      </div>
+
+      <!-- Desktop Table -->
+      <div class="hidden md:block overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="border-b border-slate-200/50 dark:border-zinc-850 bg-slate-50/60 dark:bg-zinc-900/60 text-[10px] font-bold uppercase tracking-wider text-slate-500">

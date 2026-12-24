@@ -25,6 +25,7 @@ definePageMeta({
 })
 
 const { isSchoolLocked, selectedFoundationId, selectedSchoolId, foundations, schools, initContext, onFoundationChange } = useSchoolContext()
+const expandedMobileStudentId = ref<string | null>(null)
 const { classes, fetchClasses } = useClass()
 const { subjects, fetchSubjects } = useSubject()
 const { academicYears, fetchAcademicYears } = useAcademicYear()
@@ -1409,9 +1410,98 @@ const handleRegenerateDescription = async (studentId: string, finalGradeId: stri
         </div>
       </div>
 
-      <!-- Matrix Table Card -->
+      <!-- Matrix Table Card (Desktop) & Accordion Cards (Mobile) -->
       <div class="bg-white dark:bg-zinc-900 border border-slate-200/60 dark:border-zinc-800/80 rounded-2xl overflow-hidden shadow-sm">
-        <div class="overflow-x-auto">
+        <!-- Mobile Accordion Score Cards -->
+        <div class="md:hidden divide-y divide-slate-100 dark:divide-zinc-800">
+          <div v-for="row in matrix" :key="'gm-' + row.student.id" class="bg-white dark:bg-zinc-900">
+            <button
+              type="button"
+              @click="expandedMobileStudentId = expandedMobileStudentId === row.student.id ? null : row.student.id"
+              class="w-full px-4 py-3.5 min-h-[60px] flex items-center justify-between gap-3 text-left active:bg-slate-50 dark:active:bg-zinc-800/60 transition-colors"
+            >
+              <div class="min-w-0">
+                <p class="font-bold text-sm text-slate-900 dark:text-zinc-100 truncate">{{ row.student.full_name }}</p>
+                <p class="text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums mt-0.5">NIS: {{ row.student.student_number || '-' }}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-black tabular-nums border"
+                  :class="row.calculated.final_score !== null
+                    ? (kkm !== null && row.calculated.final_score < kkm
+                      ? 'bg-rose-50 text-rose-600 border-rose-200 dark:bg-rose-950/30 dark:text-rose-400 dark:border-rose-900'
+                      : 'bg-blue-50 text-blue-900 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-900')
+                    : 'bg-slate-50 text-slate-400 border-slate-200 dark:bg-zinc-800 dark:text-zinc-500 dark:border-zinc-700'"
+                >
+                  {{ row.calculated.final_score !== null ? Number(row.calculated.final_score).toFixed(1) : '-' }}
+                </span>
+                <ChevronRight
+                  :size="18"
+                  class="text-slate-400 transition-transform duration-200"
+                  :class="{ 'rotate-90': expandedMobileStudentId === row.student.id }"
+                />
+              </div>
+            </button>
+
+            <div
+              v-if="expandedMobileStudentId === row.student.id"
+              class="px-4 pb-4 pt-1 space-y-2.5 bg-slate-50/70 dark:bg-zinc-950/50 border-t border-slate-100 dark:border-zinc-800"
+            >
+              <div
+                v-for="comp in components"
+                :key="'gmc-' + row.student.id + '-' + comp.id"
+                class="flex items-center justify-between gap-3 py-1"
+              >
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-slate-800 dark:text-zinc-200 truncate">
+                    {{ comp.name }}
+                    <span v-if="comp.is_remedial_slot" class="ml-1 text-[10px] font-bold text-amber-600 dark:text-amber-400">(Rem)</span>
+                  </p>
+                  <p class="text-[10px] text-slate-400">Bobot {{ Number(comp.weight_in_group) }}%</p>
+                </div>
+
+                <div v-if="row.scores && row.scores[comp.id]" class="flex items-center gap-2 shrink-0">
+                  <input
+                    v-if="comp.type !== 'observasi' && comp.type !== 'sikap'"
+                    v-model="row.scores[comp.id].score"
+                    @blur="handleCellSave(row.student.id, comp.id)"
+                    :disabled="row.scores[comp.id].status === 'final'"
+                    type="number"
+                    inputmode="decimal"
+                    step="0.01"
+                    min="0"
+                    :max="Number(comp.max_score)"
+                    placeholder="-"
+                    class="w-20 min-h-[44px] bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 rounded-lg px-2 py-1 text-base font-bold text-center tabular-nums outline-none focus:border-blue-900 disabled:opacity-60"
+                    :class="{
+                      'text-rose-600 border-rose-300 dark:border-rose-800': kkm !== null && row.scores[comp.id].score !== null && Number(row.scores[comp.id].score) < kkm
+                    }"
+                  />
+                  <select
+                    v-else
+                    v-model="row.scores[comp.id].grade_letter"
+                    @change="handleCellSave(row.student.id, comp.id)"
+                    :disabled="row.scores[comp.id].status === 'final'"
+                    class="w-20 min-h-[44px] bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 rounded-lg px-2 py-1 text-base font-bold text-center outline-none focus:border-blue-900 disabled:opacity-60 text-slate-900 dark:text-zinc-100"
+                  >
+                    <option :value="null">-</option>
+                    <option value="BB">BB</option>
+                    <option value="MB">MB</option>
+                    <option value="BSH">BSH</option>
+                    <option value="BSB">BSB</option>
+                  </select>
+                  <div class="w-4 flex items-center justify-center">
+                    <Loader2 v-if="savingState[row.student.id + '-' + comp.id] === 'saving'" class="text-blue-600 animate-spin" :size="14" />
+                    <Check v-else-if="savingState[row.student.id + '-' + comp.id] === 'saved'" class="text-emerald-500" :size="14" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Matrix Table -->
+        <div class="hidden md:block overflow-x-auto">
           <table class="w-full text-left border-collapse min-w-[800px]">
             <thead>
               <!-- Header Row 1: Groups -->
