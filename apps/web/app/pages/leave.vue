@@ -1144,6 +1144,24 @@ const filteredTeachersForQuota = computed(() => {
 
       <!-- Tab 3: Leave Types CRUD -->
       <div v-if="activeTab === 'types'" class="bg-white dark:bg-zinc-900 border border-slate-200/60 dark:border-zinc-800/80 rounded-2xl overflow-hidden shadow-sm">
+        <div class="md:hidden divide-y divide-slate-100 dark:divide-zinc-800">
+          <div v-for="item in leaveTypes" :key="'mlt-' + item.id" class="p-4 flex items-center justify-between gap-3">
+            <div class="min-w-0 space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-mono text-[10px] font-bold text-slate-500">{{ item.code }}</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold" :class="item.is_active ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'">{{ item.is_active ? 'Aktif' : 'Nonaktif' }}</span>
+              </div>
+              <p class="font-bold text-sm text-slate-900 dark:text-zinc-100 truncate">{{ item.name }}</p>
+              <p class="text-[11px] text-slate-500">{{ item.quota_default }} hari/tahun · {{ item.is_deduct_annual ? 'Potong cuti' : 'Tidak potong' }}</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" @click="openEditType(item)" aria-label="Edit jenis izin" class="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-zinc-800"><Edit2 :size="16" /></button>
+              <button type="button" @click="handleDeleteLeaveType(item.id)" aria-label="Hapus jenis izin" class="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30"><Trash2 :size="16" /></button>
+            </div>
+          </div>
+          <div v-if="leaveTypes.length === 0" class="p-10 text-center text-xs text-slate-400">Belum ada data Jenis Izin.</div>
+        </div>
+        <div class="hidden md:block overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="border-b border-slate-100 dark:border-zinc-800 bg-slate-50/40 dark:bg-zinc-900/30 text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-400">
@@ -1204,6 +1222,7 @@ const filteredTeachersForQuota = computed(() => {
             </tr>
           </tbody>
         </table>
+        </div>
       </div>
 
       <!-- Tab 4: Substitution Recap -->
@@ -1252,8 +1271,19 @@ const filteredTeachersForQuota = computed(() => {
           </div>
         </div>
 
-        <!-- Table list -->
+        <!-- List (Mobile Cards & Desktop Table) -->
         <div class="bg-white dark:bg-zinc-900 border border-slate-200/60 dark:border-zinc-800/80 rounded-2xl overflow-hidden shadow-sm">
+          <div class="md:hidden divide-y divide-slate-100 dark:divide-zinc-800">
+            <div v-for="item in substitutionRecapList" :key="'mr-' + item.teacher_id" class="p-4 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-bold text-sm text-slate-900 dark:text-zinc-100 truncate">{{ item.teacher_name }}</p>
+                <p class="text-[11px] text-slate-500 tabular-nums mt-0.5">{{ item.substitution_count }} sesi · {{ formatCurrency(item.rate_per_substitution) }}/sesi</p>
+              </div>
+              <p class="font-mono tabular-nums text-sm font-extrabold text-emerald-600 dark:text-emerald-400 shrink-0">{{ formatCurrency(item.total_payout) }}</p>
+            </div>
+            <div v-if="substitutionRecapList.length === 0" class="p-10 text-center text-xs text-slate-400">Tidak ada rekap substitusi bulan ini.</div>
+          </div>
+          <div class="hidden md:block overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="border-b border-slate-100 dark:border-zinc-800 bg-slate-50/40 dark:bg-zinc-900/30 text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-400">
@@ -1287,12 +1317,36 @@ const filteredTeachersForQuota = computed(() => {
               </tr>
             </tbody>
           </table>
+          </div>
         </div>
       </div>
 
       <!-- Tab 5: Replacement Tasks -->
       <div v-if="activeTab === 'replacements'" class="space-y-4">
         <div class="bg-white dark:bg-zinc-900 border border-slate-200/60 dark:border-zinc-800/80 rounded-2xl overflow-hidden shadow-sm">
+          <div class="md:hidden divide-y divide-slate-100 dark:divide-zinc-800">
+            <div v-for="item in paginatedReplacements" :key="'mrep-' + item.slotKey" class="p-4 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[11px] font-bold text-slate-500 tabular-nums">{{ item.date }} · {{ item.start_time }} - {{ item.end_time }}</p>
+                  <p class="font-bold text-sm text-slate-900 dark:text-zinc-100 mt-0.5 truncate">{{ item.subject_name }}</p>
+                  <p class="text-[11px] text-slate-500 truncate">Pengganti: {{ item.substitute_teacher_name || '-' }} · Ganti: {{ item.original_teacher_name }}</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-600/10 text-blue-900 dark:text-blue-400 shrink-0">{{ item.class_name }}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold" :class="item.status === 'confirmed' || item.status === 'covered' ? 'bg-emerald-100 text-emerald-700' : item.status === 'assigned' ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-500'">
+                  {{ item.status === 'confirmed' || item.status === 'covered' ? 'Diterima' : item.status === 'assigned' ? 'Menunggu' : item.status }}
+                </span>
+                <div v-if="item.status === 'assigned'" class="flex items-center gap-2">
+                  <button type="button" @click="handleConfirmReplacement(item.substitution_id)" class="min-h-[38px] px-3 rounded-lg bg-emerald-600 text-white text-xs font-bold">Terima</button>
+                  <button type="button" @click="openDeclineReplacement(item.substitution_id)" class="min-h-[38px] px-3 rounded-lg border border-rose-200 text-rose-600 text-xs font-bold">Tolak</button>
+                </div>
+              </div>
+            </div>
+            <div v-if="myReplacements.length === 0" class="p-10 text-center text-xs text-slate-400">Tidak ada tugas pengganti.</div>
+          </div>
+          <div class="hidden md:block overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="border-b border-slate-100 dark:border-zinc-800 bg-slate-50/40 dark:bg-zinc-900/30 text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-400">
@@ -1376,6 +1430,7 @@ const filteredTeachersForQuota = computed(() => {
               </tr>
             </tbody>
           </table>
+          </div>
         </div>
         <AppPagination
           v-if="myReplacements.length > 0"

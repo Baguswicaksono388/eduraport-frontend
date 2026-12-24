@@ -706,7 +706,17 @@ const getTKGradeLabel = (grade: string) => {
 
               <div class="overflow-hidden rounded-xl border border-slate-100 dark:border-zinc-850">
                 <div class="max-h-[300px] overflow-y-auto pr-1">
-                  <table class="w-full text-left border-collapse text-xs">
+                  <div class="md:hidden divide-y divide-slate-100 dark:divide-zinc-800">
+                    <div v-for="std in filteredDistributionStudents" :key="'mdist-' + std.student_id" class="p-3 flex items-center justify-between gap-2">
+                      <span class="text-xs font-semibold text-slate-800 dark:text-zinc-200 truncate">{{ std.full_name }}</span>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span v-if="recapData.level !== 'TK'" class="font-mono tabular-nums text-xs font-bold text-slate-700 dark:text-zinc-300">{{ std.final_score !== null ? std.final_score : '-' }}</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-black" :class="['A', 'B', 'BSB', 'BSH'].includes(std.predicate) ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400'">{{ std.predicate || '-' }}</span>
+                      </div>
+                    </div>
+                    <div v-if="filteredDistributionStudents.length === 0" class="p-6 text-center text-xs text-slate-400">Tidak ada murid.</div>
+                  </div>
+                  <table class="hidden md:table w-full text-left border-collapse text-xs">
                     <thead>
                       <tr class="bg-slate-50/50 dark:bg-zinc-950 border-b border-slate-100 dark:border-zinc-850">
                         <th class="p-3 font-bold text-slate-500">Nama Siswa</th>
