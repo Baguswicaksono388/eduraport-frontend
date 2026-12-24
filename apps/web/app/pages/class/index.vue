@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Users, Plus, Trash2, Edit2, ShieldAlert, GraduationCap, LayoutGrid, Eye, QrCode } from 'lucide-vue-next'
+import { Users, Plus, Trash2, Edit2, ShieldAlert, GraduationCap, LayoutGrid, Eye, QrCode, SlidersHorizontal, ChevronDown } from 'lucide-vue-next'
 import { BaseCard, BaseButton, BaseModal, BaseInput } from '@eduraport/ui'
 import { useAcademicYear } from '~/composables/useAcademicYear'
 import { useClass } from '~/composables/useClass'
@@ -23,6 +23,12 @@ const { academicYears, fetchAcademicYears } = useAcademicYear()
 const { classes, classesMeta, classStudents, teachers, fetchClasses, fetchClassStudents, fetchTeachers, createClass, updateClass, deleteClass } = useClass()
 const { page, itemPerPage } = usePagination(10)
 const toast = useToast()
+const showMobileFilters = ref(false)
+const activeFilterSummary = computed(() => {
+  const s = schools.value.find((x: any) => x.id === selectedSchoolId.value)?.name || 'Pilih Sekolah'
+  const y = academicYears.value.find((x: any) => x.id === selectedAcademicYearId.value)?.name || ''
+  return y ? s + ' · ' + y : s
+})
 
 const classLevelOptions = computed(() => {
   const school = schools.value.find((s: any) => s.id === selectedSchoolId.value)
@@ -190,51 +196,135 @@ const viewStudents = async (cObj: any) => {
 </script>
 
 <template>
-  <div class="space-y-8 animate-in fade-in duration-500">
+  <div class="space-y-4 sm:space-y-6 animate-in fade-in duration-500">
     <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>
-        <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">Manajemen Kelas</h2>
-        <p class="text-xs text-slate-500 dark:text-zinc-400">Kelola daftar rombongan belajar, kapasitas, dan wali kelas.</p>
+    <div class="flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <h2 class="hidden sm:block text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">Manajemen Kelas</h2>
+        <p class="text-xs text-slate-500 dark:text-zinc-400 truncate">{{ classes.length }} rombel terdaftar</p>
       </div>
-      <div class="flex gap-2">
-        <BaseButton variant="primary" @click="showCreateModal = true" :disabled="!selectedAcademicYearId" class="py-2.5 px-4 text-xs font-bold">
-          <Plus class="mr-1.5" :size="14" /> Kelas Baru
-        </BaseButton>
+      <BaseButton variant="primary" @click="showCreateModal = true" :disabled="!selectedAcademicYearId" class="min-h-[44px] sm:min-h-0 py-2.5 px-4 text-xs font-bold shrink-0">
+        <Plus class="mr-1.5" :size="15" /> Kelas Baru
+      </BaseButton>
+    </div>
+
+    <!-- Filters: Compact Collapsible Bar (Mobile) + 3-Col Grid (Desktop) -->
+    <div v-if="!isSchoolLocked" class="bg-white dark:bg-zinc-900/60 border border-slate-200/60 dark:border-zinc-800/80 rounded-2xl shadow-sm overflow-hidden">
+      <!-- Mobile Filter Toggle Pill -->
+      <button
+        type="button"
+        @click="showMobileFilters = !showMobileFilters"
+        class="md:hidden w-full min-h-[48px] px-4 py-2.5 flex items-center justify-between gap-2 text-left active:bg-slate-50 dark:active:bg-zinc-800/60 transition-colors"
+      >
+        <div class="flex items-center gap-2 min-w-0">
+          <SlidersHorizontal :size="15" class="text-blue-900 dark:text-blue-400 shrink-0" />
+          <span class="text-xs font-bold text-slate-800 dark:text-zinc-100 truncate">{{ activeFilterSummary }}</span>
+        </div>
+        <div class="flex items-center gap-1 shrink-0 text-[11px] font-semibold text-blue-900 dark:text-blue-400">
+          <span>{{ showMobileFilters ? 'Tutup' : 'Filter' }}</span>
+          <ChevronDown :size="15" class="transition-transform duration-200" :class="{ 'rotate-180': showMobileFilters }" />
+        </div>
+      </button>
+
+      <!-- Filter Fields -->
+      <div :class="[showMobileFilters ? 'grid' : 'hidden md:grid', 'grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 p-4 sm:p-5 border-t md:border-t-0 border-slate-100 dark:border-zinc-800']">
+        <div class="flex flex-col gap-1">
+          <label class="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest px-1">Yayasan</label>
+          <select v-model="selectedFoundationId" class="w-full min-h-[44px] bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl px-3.5 py-2 text-base sm:text-sm font-medium outline-none transition-all focus:border-blue-900 text-slate-900 dark:text-zinc-100">
+            <option value="" disabled>Pilih Yayasan</option>
+            <option v-for="found in foundations" :key="found.id" :value="found.id">{{ found.name }}</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label class="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest px-1">Unit Sekolah</label>
+          <select v-model="selectedSchoolId" :disabled="!selectedFoundationId" class="w-full min-h-[44px] bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl px-3.5 py-2 text-base sm:text-sm font-medium outline-none transition-all focus:border-blue-900 text-slate-900 dark:text-zinc-100">
+            <option value="" disabled>Pilih Unit Sekolah</option>
+            <option v-for="school in schools" :key="school.id" :value="school.id">{{ school.name }}</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label class="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest px-1">Tahun Ajaran</label>
+          <select v-model="selectedAcademicYearId" :disabled="!selectedSchoolId" class="w-full min-h-[44px] bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl px-3.5 py-2 text-base sm:text-sm font-medium outline-none transition-all focus:border-blue-900 text-slate-900 dark:text-zinc-100">
+            <option value="" disabled>Pilih Tahun Ajaran</option>
+            <option v-for="year in academicYears" :key="year.id" :value="year.id">
+              {{ year.name }} {{ year.is_active ? '(Aktif)' : '' }}
+            </option>
+          </select>
+        </div>
       </div>
     </div>
 
-    <!-- Filters and Selection -->
-    <div v-if="!isSchoolLocked" class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-white dark:bg-zinc-900/60 border border-slate-200/60 dark:border-zinc-800/80 rounded-xl p-5 shadow-sm">
-      <div class="flex flex-col gap-1.5">
-        <label class="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest px-1">Yayasan</label>
-        <select v-model="selectedFoundationId" class="w-full bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm font-medium outline-none transition-all focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10 text-slate-900 dark:text-zinc-100">
-          <option value="" disabled>Pilih Yayasan</option>
-          <option v-for="found in foundations" :key="found.id" :value="found.id">{{ found.name }}</option>
-        </select>
+    <!-- Classes List (Mobile Cards) & Table (Desktop) -->
+    <div class="bg-white dark:bg-zinc-900/60 border border-slate-200/60 dark:border-zinc-800/80 rounded-2xl overflow-hidden shadow-sm">
+      <!-- Mobile Card List -->
+      <div class="md:hidden divide-y divide-slate-100 dark:divide-zinc-800/80">
+        <div v-for="cObj in classes" :key="'mc-' + cObj.id" class="p-4 space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/50 flex items-center justify-center text-blue-900 dark:text-blue-400 shrink-0">
+                <LayoutGrid :size="18" />
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-slate-900 dark:text-zinc-100 text-sm truncate">{{ cObj.class_name }}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 shrink-0">
+                    Tk. {{ cObj.level }}
+                  </span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-zinc-400 truncate mt-0.5">
+                  Wali: {{ cObj.homeroom_teacher_name || 'Belum ditentukan' }}
+                </p>
+              </div>
+            </div>
+            <span class="text-[11px] font-mono tabular-nums font-bold text-slate-600 dark:text-zinc-300 shrink-0 mt-0.5">
+              {{ cObj.capacity ? cObj.capacity + ' Murid' : '-' }}
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button
+              type="button"
+              @click="viewStudents(cObj)"
+              class="flex-1 min-h-[42px] px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-100 text-xs font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition"
+            >
+              <Eye :size="14" /> Siswa
+            </button>
+            <button
+              type="button"
+              @click="$router.push('/class/' + cObj.id + '/qr-cards')"
+              class="flex-1 min-h-[42px] px-3 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/50 text-blue-900 dark:text-blue-300 text-xs font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition"
+            >
+              <QrCode :size="14" /> Cetak QR
+            </button>
+            <button
+              type="button"
+              @click="openEditModal(cObj)"
+              aria-label="Edit kelas"
+              class="min-h-[42px] min-w-[42px] flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-zinc-800 transition"
+            >
+              <Edit2 :size="16" />
+            </button>
+            <button
+              type="button"
+              @click="handleDeleteClass(cObj.id)"
+              aria-label="Hapus kelas"
+              class="min-h-[42px] min-w-[42px] flex items-center justify-center rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition"
+            >
+              <Trash2 :size="16" />
+            </button>
+          </div>
+        </div>
+
+        <div v-if="classes.length === 0" class="p-10 text-center text-slate-400 dark:text-zinc-500">
+          <LayoutGrid class="mx-auto mb-2 opacity-50" :size="30" />
+          <p class="text-xs font-semibold">Belum ada data kelas.</p>
+        </div>
       </div>
 
-      <div class="flex flex-col gap-1.5">
-        <label class="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest px-1">Unit Sekolah</label>
-        <select v-model="selectedSchoolId" :disabled="!selectedFoundationId" class="w-full bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm font-medium outline-none transition-all focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10 text-slate-900 dark:text-zinc-100">
-          <option value="" disabled>Pilih Unit Sekolah</option>
-          <option v-for="school in schools" :key="school.id" :value="school.id">{{ school.name }}</option>
-        </select>
-      </div>
-
-      <div class="flex flex-col gap-1.5">
-        <label class="text-[10px] font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest px-1">Tahun Ajaran</label>
-        <select v-model="selectedAcademicYearId" :disabled="!selectedSchoolId" class="w-full bg-slate-50/50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm font-medium outline-none transition-all focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10 text-slate-900 dark:text-zinc-100">
-          <option value="" disabled>Pilih Tahun Ajaran</option>
-          <option v-for="year in academicYears" :key="year.id" :value="year.id">
-            {{ year.name }} {{ year.is_active ? '(Aktif)' : '' }}
-          </option>
-        </select>
-      </div>
-    </div>
-
-    <!-- Classes Table -->
-    <div class="bg-white dark:bg-zinc-900/60 border border-slate-200/60 dark:border-zinc-800/80 rounded-xl overflow-hidden shadow-sm">
+      <!-- Desktop Table -->
+      <div class="hidden md:block overflow-x-auto">
       <table class="w-full text-left border-collapse">
         <thead>
           <tr class="border-b border-slate-100 dark:border-zinc-800/80 bg-slate-50/30 dark:bg-zinc-900/20 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500">
@@ -288,6 +378,7 @@ const viewStudents = async (cObj: any) => {
           </tr>
         </tbody>
       </table>
+      </div>
       <AppPagination
         v-if="classesMeta"
         v-model:page="page"
